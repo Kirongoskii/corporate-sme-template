@@ -96,7 +96,7 @@ export default function EastAfricaNetwork3D({
       return;
     }
 
-    const width = container.clientWidth || 440;
+    const width = container.clientWidth || 320;
     const height = container.clientHeight || 260;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
@@ -106,7 +106,7 @@ export default function EastAfricaNetwork3D({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    camera.position.set(0, 0.16, 4.15);
+    camera.position.set(0, 0.14, 4.55);
     camera.lookAt(0, 0, 0);
 
     const ambient = new THREE.AmbientLight(0xf3efe6, 1.15);
@@ -522,22 +522,22 @@ export default function EastAfricaNetwork3D({
     REGIONAL_HUBS.find((h) => h.id === activeHubId) ?? REGIONAL_HUBS[0];
 
   return (
-    <div className="relative flex flex-col text-[#F5F2EB]">
+    <div className="relative flex min-w-0 w-full max-w-full flex-col text-[#F5F2EB]">
       {/* Seamless floating telemetry header — no heavy box frame */}
       <div className="flex items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-[#C9A465]" />
-          <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.18em] text-[#C9A465] uppercase">
-            EAC Corridor · Interactive 3D
+          <span className="font-tabular whitespace-nowrap text-[9px] tracking-[0.14em] text-[#C9A465] uppercase sm:text-[10px] sm:tracking-[0.18em]">
+            EAC Corridor · 3D
           </span>
         </div>
-        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.14em] text-[#F5F2EB]/55">
+        <span className="font-tabular whitespace-nowrap text-[9px] tracking-[0.1em] text-[#F5F2EB]/55 sm:text-[10px] sm:tracking-[0.14em]">
           {formatCoords(activeHub.lat, activeHub.lng)}
         </span>
       </div>
 
       {/* Borderless obsidian stage with subtle architectural corner ticks */}
-      <div className="relative h-[225px] w-full sm:h-[260px] lg:h-[250px] xl:h-[295px]">
+      <div className="relative h-[220px] w-full overflow-hidden sm:h-[255px] lg:h-[250px] xl:h-[295px]">
         <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#C9A465]/40" aria-hidden="true" />
         <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#C9A465]/40" aria-hidden="true" />
         <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[#C9A465]/40" aria-hidden="true" />
@@ -599,7 +599,7 @@ export default function EastAfricaNetwork3D({
             <p className="font-tabular text-[10px] tracking-[0.14em] text-[#C9A465] uppercase">
               {activeHub.country} · {activeHub.role}
             </p>
-            <p className="mt-0.5 truncate text-xs text-[#F5F2EB]/85">
+            <p className="mt-0.5 line-clamp-1 text-xs text-[#F5F2EB]/85">
               {activeHub.focus}
             </p>
           </div>

@@ -203,18 +203,18 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-7 xl:py-12">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
               {/* Left Architectural Editorial Column */}
-              <div className="animate-editorial-in lg:col-span-7">
+              <div className="animate-editorial-in min-w-0 lg:col-span-7">
                 <div className="flex items-center gap-3">
                   <span className="animate-hairline-draw h-px w-8 bg-[#C9A465]" aria-hidden="true" />
-                  <p className="font-tabular text-[10px] tracking-[0.22em] text-[#C9A465] uppercase sm:text-[11px]">
-                    Nairobi HQ · East African Corporate Advisory
+                  <p className="font-tabular text-[9px] tracking-[0.16em] text-[#C9A465] uppercase sm:text-[11px] sm:tracking-[0.22em]">
+                    Nairobi HQ · East African Advisory
                   </p>
                 </div>
 
                 <h1
                   className="mt-3.5 font-editorial font-normal tracking-[-0.02em] text-[#F5F2EB] lg:mt-4"
                   style={{
-                    fontSize: "clamp(2.45rem, 4.9vw, 4.85rem)",
+                    fontSize: "clamp(2.25rem, 4.9vw, 4.85rem)",
                     lineHeight: 0.98,
                   }}
                 >
@@ -248,36 +248,36 @@ export default function HomeClient() {
                 </div>
 
                 {/* Live East African Footprint Strip */}
-                <div className="mt-6 grid grid-cols-3 gap-4 border-t border-white/12 pt-4 lg:mt-7 lg:max-w-lg">
-                  <div>
-                    <p className="font-tabular text-lg font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
+                <div className="mt-6 grid grid-cols-3 gap-2.5 border-t border-white/12 pt-4 sm:gap-4 lg:mt-7 lg:max-w-lg">
+                  <div className="min-w-0">
+                    <p className="font-tabular text-base font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
                       6 Hubs
                     </p>
-                    <p className="mt-0.5 font-tabular text-[9px] tracking-[0.14em] text-[#C9A465] uppercase sm:text-[10px]">
-                      Regional Footprint
+                    <p className="mt-0.5 font-tabular text-[8px] tracking-[0.1em] text-[#C9A465] uppercase sm:text-[10px] sm:tracking-[0.14em]">
+                      Regional Hubs
                     </p>
                   </div>
-                  <div className="border-l border-white/12 pl-4">
-                    <p className="font-tabular text-lg font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
+                  <div className="min-w-0 border-l border-white/12 pl-2.5 sm:pl-4">
+                    <p className="font-tabular text-base font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
                       KSh 14B+
                     </p>
-                    <p className="mt-0.5 font-tabular text-[9px] tracking-[0.14em] text-[#C9A465] uppercase sm:text-[10px]">
+                    <p className="mt-0.5 font-tabular text-[8px] tracking-[0.1em] text-[#C9A465] uppercase sm:text-[10px] sm:tracking-[0.14em]">
                       Capital Advised
                     </p>
                   </div>
-                  <div className="border-l border-white/12 pl-4">
-                    <p className="font-tabular text-lg font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
+                  <div className="min-w-0 border-l border-white/12 pl-2.5 sm:pl-4">
+                    <p className="font-tabular text-base font-semibold tracking-tight text-[#F5F2EB] sm:text-xl">
                       48h SLA
                     </p>
-                    <p className="mt-0.5 font-tabular text-[9px] tracking-[0.14em] text-[#C9A465] uppercase sm:text-[10px]">
-                      Partner Proposal
+                    <p className="mt-0.5 font-tabular text-[8px] tracking-[0.1em] text-[#C9A465] uppercase sm:text-[10px] sm:tracking-[0.14em]">
+                      Partner SLA
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Right Seamless 3D Corridor Sculpture Column */}
-              <div className="animate-editorial-delay-1 lg:col-span-5">
+              <div className="animate-editorial-delay-1 min-w-0 lg:col-span-5">
                 <EastAfricaNetwork3D
                   activeHubId={activeHubId}
                   onSelectHub={setActiveHubId}
@@ -813,7 +813,7 @@ export default function HomeClient() {
                         [
                           { id: "standard", label: "Standard" },
                           { id: "accelerated", label: "Accelerated" },
-                          { id: "urgent", label: "Rapid Sprint" },
+                          { id: "urgent", label: "Rapid" },
                         ] as { id: UrgencyLevel; label: string }[]
                       ).map((u) => {
                         const active = estUrgency === u.id;
@@ -823,7 +823,7 @@ export default function HomeClient() {
                             type="button"
                             onClick={() => setEstUrgency(u.id)}
                             className={
-                              "cursor-pointer border px-2 py-2.5 text-[11px] font-medium transition-colors " +
+                              "cursor-pointer border px-1.5 py-2.5 text-[10px] font-medium transition-colors sm:text-[11px] " +
                               (active
                                 ? "border-[#0B1411] bg-[#0B1411] text-[#C9A465]"
                                 : "border-[rgba(14,22,19,0.14)] bg-white text-[#0E1613] hover:border-[#9A7B4F]")
@@ -896,7 +896,7 @@ export default function HomeClient() {
                   <p className="font-tabular text-[10px] tracking-[0.16em] text-[#F5F2EB]/55 uppercase">
                     Estimated Mandate Fee Range
                   </p>
-                  <p className="mt-1.5 font-editorial text-3xl leading-tight text-[#F5F2EB] sm:text-4xl">
+                  <p className="mt-1.5 font-editorial text-2xl leading-tight text-[#F5F2EB] sm:text-[32px]">
                     {formatKsh(estimate.minKsh)}{" "}
                     <span className="text-[#C9A465]">–</span>{" "}
                     {formatKsh(estimate.maxKsh)}
@@ -919,7 +919,7 @@ export default function HomeClient() {
                     <span className="font-tabular text-[10px] tracking-[0.14em] text-[#F5F2EB]/65 uppercase">
                       Modeled 12-Month Impact / ROI
                     </span>
-                    <span className="font-tabular text-base font-semibold text-[#C9A465]">
+                    <span className="shrink-0 whitespace-nowrap font-tabular text-base font-semibold text-[#C9A465]">
                       {formatKsh(estimate.estimatedAnnualRoiKsh)}+
                     </span>
                   </div>
