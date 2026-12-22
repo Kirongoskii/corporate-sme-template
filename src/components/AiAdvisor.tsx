@@ -101,7 +101,7 @@ export default function AiAdvisor({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed right-5 bottom-5 z-40 inline-flex cursor-pointer items-center gap-2.5 border border-[#9A7B4F]/60 bg-[#111827] px-4 py-3 text-xs font-medium tracking-[0.06em] text-[#F8F7F4] shadow-lg transition-colors hover:bg-[#1B4332]"
+          className="fixed right-4 bottom-3.5 z-40 inline-flex cursor-pointer items-center gap-2 border border-[#9A7B4F]/60 bg-[#111827] px-3 py-2 text-[11px] font-medium tracking-[0.06em] text-[#F8F7F4] shadow-lg transition-colors hover:bg-[#1B4332]"
           aria-label="Open Meridian AI Advisory Assistant"
         >
           <span className="relative flex h-2 w-2">

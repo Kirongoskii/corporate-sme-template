@@ -432,7 +432,7 @@ export default function EastAfricaNetwork3D({
       </div>
 
       {/* 3D Canvas or Architectural SVG Fallback */}
-      <div className="relative h-[260px] w-full sm:h-[295px]">
+      <div className="relative h-[220px] w-full sm:h-[228px]">
         {!webglFailed ? (
           <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D East African trade corridor globe" />
         ) : (
@@ -460,7 +460,7 @@ export default function EastAfricaNetwork3D({
       </div>
 
       {/* Synced Regional Hub Selector + Live Practice Readout */}
-      <div className="border-t border-white/10 bg-[#0D131E] px-4 py-3">
+      <div className="border-t border-white/10 bg-[#0D131E] px-4 py-2.5">
         <div className="flex flex-wrap gap-1.5">
           {REGIONAL_HUBS.map((hub) => {
             const isSelected = hub.id === activeHubId;

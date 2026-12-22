@@ -226,7 +226,7 @@ export default function AdminDashboardPage() {
               <span className="text-[11px] tracking-[0.1em] uppercase">Pipeline Value</span>
               <TrendingUp className="h-4 w-4 text-[#1B4332]" />
             </div>
-            <p className="mt-2 font-tabular text-2xl font-semibold text-[#1B4332]">
+            <p className="mt-2 whitespace-nowrap font-tabular text-xl font-semibold text-[#1B4332] sm:text-2xl">
               {formatKsh(totalPipelineKsh)}
             </p>
           </div>

@@ -163,7 +163,7 @@ export default function HomeClient() {
 
       {/* HERO SECTION — Tightly framed for 1024×540 desktop & 390×844 mobile */}
       <section className="border-b border-[rgba(17,24,39,0.12)]">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-10 lg:px-8 lg:py-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-5 sm:px-6 lg:grid-cols-[1.14fr_0.86fr] lg:items-center lg:gap-8 lg:px-8 lg:py-5">
           {/* Left Editorial Column */}
           <div className="animate-editorial-in flex flex-col justify-between">
             <div>
@@ -172,7 +172,7 @@ export default function HomeClient() {
                 <span>Delta Corner · Westlands, Nairobi</span>
               </div>
 
-              <h1 className="font-editorial text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-[#111827] sm:text-[3.25rem] lg:text-[3.5rem]">
+              <h1 className="font-editorial text-[2.6rem] leading-[1.03] tracking-[-0.015em] text-[#111827] sm:text-[3.25rem] lg:text-[3.2rem]">
                 Strategic advisory &amp;{" "}
                 <em className="text-[#1B4332]">operational precision</em> for
                 East African enterprise.
@@ -185,7 +185,7 @@ export default function HomeClient() {
               </p>
 
               {/* Primary CTAs */}
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#consult"
                   className="inline-flex items-center gap-2 border border-[#111827] bg-[#111827] px-4 py-2.5 text-xs font-medium tracking-[0.04em] text-[#F8F7F4] transition-colors hover:border-[#1B4332] hover:bg-[#1B4332]"
@@ -210,7 +210,7 @@ export default function HomeClient() {
             </div>
 
             {/* Verified Showcase Metric Ledger */}
-            <div className="mt-6 grid grid-cols-3 border-t border-[rgba(17,24,39,0.12)] pt-4">
+            <div className="mt-4 grid grid-cols-3 border-t border-[rgba(17,24,39,0.12)] pt-4">
               <div className="pr-3">
                 <p className="font-tabular text-lg font-medium text-[#111827] sm:text-xl">
                   KSh 4.8B+
