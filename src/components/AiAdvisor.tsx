@@ -115,7 +115,7 @@ export default function AiAdvisor({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#111827]/40 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-[#0D0D0D]/40 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Meridian Intake Advisor"
@@ -123,17 +123,17 @@ export default function AiAdvisor({
         if (e.target === e.currentTarget) setOpen(false);
       }}
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-[rgba(17,24,39,0.2)] bg-[#F8F7F4] shadow-2xl">
-        <div className="flex shrink-0 items-center justify-between border-b border-[rgba(17,24,39,0.12)] bg-[#111827] px-4 py-3 text-[#F8F7F4]">
+      <div className="flex h-full w-full max-w-md flex-col border-l border-[rgba(13,13,13,0.2)] bg-[#F9F8F5] shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-[rgba(13,13,13,0.12)] bg-[#0D0D0D] px-4 py-3 text-[#F9F8F5]">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center border border-[#C4A46F]/50 bg-[#1B4332]">
-              <Compass className="h-4 w-4 text-[#C4A46F]" />
+            <span className="flex h-8 w-8 items-center justify-center border border-[#9BB8EA]/50 bg-[#1D3E8A]">
+              <Compass className="h-4 w-4 text-[#9BB8EA]" />
             </span>
             <div>
               <h2 className="font-editorial text-lg leading-none">
                 Meridian Intake Advisor
               </h2>
-              <p className="mt-1 font-tabular text-[10px] tracking-[0.12em] text-[#C4A46F] uppercase">
+              <p className="mt-1 font-tabular text-[10px] tracking-[0.12em] text-[#9BB8EA] uppercase">
                 Westlands Desk · Instant Triage
               </p>
             </div>
@@ -158,8 +158,8 @@ export default function AiAdvisor({
                 className={
                   "max-w-[90%] px-3.5 py-2.5 text-[13px] leading-relaxed " +
                   (msg.role === "user"
-                    ? "bg-[#111827] text-[#F8F7F4]"
-                    : "border border-[rgba(17,24,39,0.12)] bg-white text-[#111827]")
+                    ? "bg-[#0D0D0D] text-[#F9F8F5]"
+                    : "border border-[rgba(13,13,13,0.12)] bg-white text-[#0D0D0D]")
                 }
               >
                 {msg.text}
@@ -174,7 +174,7 @@ export default function AiAdvisor({
                         setOpen(false);
                         onPrefillConsult(msg.suggestedPractice);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 bg-[#1B4332] px-3 py-1.5 text-[11px] font-medium text-[#F8F7F4] hover:bg-[#111827]"
+                      className="inline-flex cursor-pointer items-center gap-1 bg-[#1D3E8A] px-3 py-1.5 text-[11px] font-medium text-[#F9F8F5] hover:bg-[#0D0D0D]"
                     >
                       Pre-fill Consultation Brief
                       <ArrowUpRight className="h-3 w-3" />
@@ -187,7 +187,7 @@ export default function AiAdvisor({
                         setOpen(false);
                         onOpenEstimator();
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1 bg-[#1B4332] px-3 py-1.5 text-[11px] font-medium text-[#F8F7F4] hover:bg-[#111827]"
+                      className="inline-flex cursor-pointer items-center gap-1 bg-[#1D3E8A] px-3 py-1.5 text-[11px] font-medium text-[#F9F8F5] hover:bg-[#0D0D0D]"
                     >
                       Open Scope Estimator
                       <ArrowUpRight className="h-3 w-3" />
@@ -197,7 +197,7 @@ export default function AiAdvisor({
                     <Link
                       href="/portal"
                       onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1 bg-[#1B4332] px-3 py-1.5 text-[11px] font-medium text-[#F8F7F4] hover:bg-[#111827]"
+                      className="inline-flex items-center gap-1 bg-[#1D3E8A] px-3 py-1.5 text-[11px] font-medium text-[#F9F8F5] hover:bg-[#0D0D0D]"
                     >
                       Open Client Portal
                       <ArrowUpRight className="h-3 w-3" />
@@ -209,18 +209,18 @@ export default function AiAdvisor({
           ))}
 
           {loading && (
-            <div className="inline-flex items-center gap-2 border border-[rgba(17,24,39,0.12)] bg-white px-3.5 py-2 text-xs text-[#4B5563]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1B4332]" />
+            <div className="inline-flex items-center gap-2 border border-[rgba(13,13,13,0.12)] bg-white px-3.5 py-2 text-xs text-[#4A4E57]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1D3E8A]" />
               Reviewing Meridian practice benchmarks…
             </div>
           )}
         </div>
 
-        <div className="shrink-0 border-t border-[rgba(17,24,39,0.1)] bg-[#EFECE6]/70 px-4 py-2">
+        <div className="shrink-0 border-t border-[rgba(13,13,13,0.1)] bg-[#F1EFEA]/70 px-4 py-2">
           <button
             type="button"
             onClick={() => setShowPrompts((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between text-[10px] font-medium tracking-[0.12em] text-[#4B5563] uppercase hover:text-[#111827]"
+            className="flex w-full cursor-pointer items-center justify-between text-[10px] font-medium tracking-[0.12em] text-[#4A4E57] uppercase hover:text-[#0D0D0D]"
           >
             <span>Quick Inquiries</span>
             {showPrompts ? (
@@ -236,7 +236,7 @@ export default function AiAdvisor({
                   key={q}
                   type="button"
                   onClick={() => sendMessage(q)}
-                  className="cursor-pointer border border-[rgba(17,24,39,0.16)] bg-white px-2.5 py-1 text-[11px] text-[#111827] transition-colors hover:border-[#1B4332] hover:bg-[#1B4332] hover:text-[#F8F7F4]"
+                  className="cursor-pointer border border-[rgba(13,13,13,0.16)] bg-white px-2.5 py-1 text-[11px] text-[#0D0D0D] transition-colors hover:border-[#1D3E8A] hover:bg-[#1D3E8A] hover:text-[#F9F8F5]"
                 >
                   {q}
                 </button>
@@ -250,19 +250,19 @@ export default function AiAdvisor({
             e.preventDefault();
             sendMessage(input);
           }}
-          className="flex shrink-0 items-center gap-2 border-t border-[rgba(17,24,39,0.12)] bg-white p-3"
+          className="flex shrink-0 items-center gap-2 border-t border-[rgba(13,13,13,0.12)] bg-white p-3"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about fees, KRA audits, EAC expansion…"
-            className="flex-1 border border-[rgba(17,24,39,0.18)] bg-[#F8F7F4] px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#1B4332]"
+            className="flex-1 border border-[rgba(13,13,13,0.18)] bg-[#F9F8F5] px-3 py-2 text-xs text-[#0D0D0D] outline-none focus:border-[#1D3E8A]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center bg-[#111827] text-[#F8F7F4] transition-colors hover:bg-[#1B4332] disabled:opacity-40"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center bg-[#0D0D0D] text-[#F9F8F5] transition-colors hover:bg-[#1D3E8A] disabled:opacity-40"
             aria-label="Send message"
           >
             <Send className="h-4 w-4" />

@@ -23,11 +23,11 @@ export default function ScrollProgressBar() {
 
   return (
     <div
-      className="pointer-events-none fixed top-16 left-0 z-50 h-[2px] w-full bg-transparent"
+      className="pointer-events-none fixed top-[68px] left-0 z-50 h-[2px] w-full bg-transparent"
       aria-hidden="true"
     >
       <div
-        className="h-full bg-[#C9A465] transition-[width] duration-100 ease-out"
+        className="h-full bg-[#1D3E8A] transition-[width] duration-100 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

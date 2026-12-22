@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --obsidian: #0b1411;
-  --slate-forest: #111c18;
-  --forest: #1b4332;
-  --forest-light: #2d6a4f;
-  --brass: #c9a465;
-  --brass-deep: #9a7b4f;
-  --ivory: #f5f2eb;
-  --alabaster: #f7f5f0;
-  --stone: #efece5;
+  --paper: #f9f8f5;
+  --stone: #f1efea;
   --surface: #ffffff;
-  --ink: #0e1613;
-  --ink-muted: #4a5550;
-  --rule: rgba(14, 22, 19, 0.12);
-  --rule-dark: rgba(245, 242, 235, 0.12);
+  --ink: #0d0d0d;
+  --ink-muted: #4a4e57;
+  --cobalt: #1d3e8a;
+  --cobalt-dark: #142d69;
+  --cobalt-tint: #d7e2f7;
+  --rule: rgba(13, 13, 13, 0.14);
+  --rule-strong: rgba(13, 13, 13, 0.28);
+  --rule-dark: rgba(249, 248, 245, 0.14);
 }
 
 @theme inline {
@@ -25,12 +22,12 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--alabaster);
+  background-color: var(--paper);
   color: var(--ink);
 }
 
 body {
-  background-color: var(--alabaster);
+  background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -50,31 +47,23 @@ body {
   border-color: var(--rule);
 }
 
-/* Architectural obsidian-forest texture with subtle brass grid hairlines */
-.bg-obsidian-grid {
-  background-color: #0b1411;
-  background-image:
-    radial-gradient(ellipse 68% 60% at 76% 42%, rgba(27, 67, 50, 0.44), transparent 72%),
-    radial-gradient(ellipse 42% 38% at 68% 58%, rgba(201, 164, 101, 0.12), transparent 66%),
-    linear-gradient(to right, rgba(201, 164, 101, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 164, 101, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+/* Subtle Swiss editorial newsprint vertical grid backdrop */
+.bg-swiss-paper {
+  background-color: #f9f8f5;
 }
 
-/* Deep slate-forest architectural chapter backdrop */
-.bg-slate-forest-grid {
-  background-color: #111c18;
+/* High-contrast jet-black FT Special Report dark insert chapter */
+.bg-editorial-insert {
+  background-color: #0d0d0d;
   background-image:
-    radial-gradient(ellipse 55% 45% at 15% 18%, rgba(201, 164, 101, 0.08), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 88% 82%, rgba(27, 67, 50, 0.32), transparent 70%),
-    linear-gradient(to right, rgba(245, 242, 235, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 120px 100%;
+    linear-gradient(to right, rgba(249, 248, 245, 0.035) 1px, transparent 1px);
+  background-size: 120px 100%;
 }
 
 @keyframes subtleRise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -105,7 +94,7 @@ body {
 @keyframes pulseRing {
   0% {
     transform: scale(0.95);
-    opacity: 0.75;
+    opacity: 0.8;
   }
   70% {
     transform: scale(1.9);
@@ -119,25 +108,25 @@ body {
 
 /* Animations intentionally remain active regardless of OS reduced-motion flags */
 .animate-editorial-in {
-  animation: subtleRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: subtleRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-editorial-delay-1 {
-  animation: subtleRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: subtleRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 .animate-editorial-delay-2 {
-  animation: subtleRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: subtleRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 .animate-hairline-draw {
   transform-origin: left center;
-  animation: hairlineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hairlineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-metric-bar {
   transform-origin: left center;
-  animation: barGrow 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: barGrow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-beacon-ring {

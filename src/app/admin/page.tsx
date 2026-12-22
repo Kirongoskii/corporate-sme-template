@@ -159,22 +159,22 @@ export default function AdminDashboardPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#111827]">
+    <div className="min-h-screen bg-[#F9F8F5] text-[#0D0D0D]">
       <SiteHeader currentPath="/admin" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[rgba(17,24,39,0.12)] pb-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[rgba(13,13,13,0.12)] pb-6 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="font-tabular text-[11px] tracking-[0.16em] text-[#9A7B4F] uppercase">
+              <span className="font-tabular text-[11px] tracking-[0.16em] text-[#1D3E8A] uppercase">
                 Executive CRM &amp; Pipeline Operations
               </span>
-              <span className="shrink-0 whitespace-nowrap border border-[#1B4332]/30 bg-[#1B4332]/10 px-2 py-0.5 font-tabular text-[10px] text-[#1B4332]">
+              <span className="shrink-0 whitespace-nowrap border border-[#1D3E8A]/30 bg-[#1D3E8A]/10 px-2 py-0.5 font-tabular text-[10px] text-[#1D3E8A]">
                 Live Demo · Supabase
               </span>
             </div>
-            <h1 className="mt-1.5 font-editorial text-3xl text-[#111827] sm:text-4xl">
+            <h1 className="mt-1.5 font-editorial text-3xl text-[#0D0D0D] sm:text-4xl">
               Meridian Partner Desk
             </h1>
           </div>
@@ -183,7 +183,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={loadData}
-              className="inline-flex cursor-pointer items-center gap-1.5 border border-[rgba(17,24,39,0.2)] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:bg-[#EFECE6]"
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-[rgba(13,13,13,0.2)] bg-white px-3.5 py-2 text-xs font-medium text-[#0D0D0D] hover:bg-[#F1EFEA]"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Refresh
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex cursor-pointer items-center gap-1.5 bg-[#111827] px-3.5 py-2 text-xs font-medium text-[#F8F7F4] hover:bg-[#1B4332]"
+              className="inline-flex cursor-pointer items-center gap-1.5 bg-[#0D0D0D] px-3.5 py-2 text-xs font-medium text-[#F9F8F5] hover:bg-[#1D3E8A]"
             >
               <Download className="h-3.5 w-3.5" />
               Export CSV
@@ -201,56 +201,56 @@ export default function AdminDashboardPage() {
 
         {/* 4 Live KPI Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
-            <div className="flex items-center justify-between text-[#4B5563]">
+          <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[#4A4E57]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Total Leads</span>
-              <Users className="h-4 w-4 text-[#9A7B4F]" />
+              <Users className="h-4 w-4 text-[#1D3E8A]" />
             </div>
-            <p className="mt-2 font-tabular text-2xl font-semibold text-[#111827]">
+            <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
               {leads.length}
             </p>
           </div>
 
-          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
-            <div className="flex items-center justify-between text-[#4B5563]">
+          <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[#4A4E57]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Discovery Queue</span>
-              <Calendar className="h-4 w-4 text-[#9A7B4F]" />
+              <Calendar className="h-4 w-4 text-[#1D3E8A]" />
             </div>
-            <p className="mt-2 font-tabular text-2xl font-semibold text-[#111827]">
+            <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
               {discoveryCount}
             </p>
           </div>
 
-          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
-            <div className="flex items-center justify-between text-[#4B5563]">
+          <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[#4A4E57]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Pipeline Value</span>
-              <TrendingUp className="h-4 w-4 text-[#1B4332]" />
+              <TrendingUp className="h-4 w-4 text-[#1D3E8A]" />
             </div>
-            <p className="mt-2 whitespace-nowrap font-tabular text-[15px] font-semibold text-[#1B4332] sm:text-xl lg:text-2xl">
+            <p className="mt-2 whitespace-nowrap font-tabular text-[15px] font-semibold text-[#1D3E8A] sm:text-xl lg:text-2xl">
               {formatKsh(totalPipelineKsh)}
             </p>
           </div>
 
-          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
-            <div className="flex items-center justify-between text-[#4B5563]">
+          <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[#4A4E57]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Active Engagements</span>
-              <Briefcase className="h-4 w-4 text-[#9A7B4F]" />
+              <Briefcase className="h-4 w-4 text-[#1D3E8A]" />
             </div>
-            <p className="mt-2 font-tabular text-2xl font-semibold text-[#111827]">
+            <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
               {projects.length}
             </p>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="mt-8 flex border-b border-[rgba(17,24,39,0.14)]">
+        <div className="mt-8 flex border-b border-[rgba(13,13,13,0.14)]">
           <button
             type="button"
             onClick={() => setTab("leads")}
             className={`cursor-pointer border-b-2 px-5 py-3 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
               tab === "leads"
-                ? "border-[#1B4332] text-[#111827]"
-                : "border-transparent text-[#4B5563] hover:text-[#111827]"
+                ? "border-[#1D3E8A] text-[#0D0D0D]"
+                : "border-transparent text-[#4A4E57] hover:text-[#0D0D0D]"
             }`}
           >
             Leads &amp; Consultations ({leads.length})
@@ -260,8 +260,8 @@ export default function AdminDashboardPage() {
             onClick={() => setTab("projects")}
             className={`cursor-pointer border-b-2 px-5 py-3 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
               tab === "projects"
-                ? "border-[#1B4332] text-[#111827]"
-                : "border-transparent text-[#4B5563] hover:text-[#111827]"
+                ? "border-[#1D3E8A] text-[#0D0D0D]"
+                : "border-transparent text-[#4A4E57] hover:text-[#0D0D0D]"
             }`}
           >
             Client Engagements ({projects.length})
@@ -269,7 +269,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {loading ? (
-          <div className="mt-6 border border-[rgba(17,24,39,0.12)] bg-white p-8 text-sm text-[#4B5563]">
+          <div className="mt-6 border border-[rgba(13,13,13,0.12)] bg-white p-8 text-sm text-[#4A4E57]">
             Syncing with Supabase…
           </div>
         ) : tab === "leads" ? (
@@ -284,8 +284,8 @@ export default function AdminDashboardPage() {
                     onClick={() => setStageFilter(st)}
                     className={`cursor-pointer border px-3 py-1.5 text-xs font-medium transition-colors ${
                       stageFilter === st
-                        ? "border-[#111827] bg-[#111827] text-[#F8F7F4]"
-                        : "border-[rgba(17,24,39,0.16)] bg-white text-[#111827] hover:border-[#111827]"
+                        ? "border-[#0D0D0D] bg-[#0D0D0D] text-[#F9F8F5]"
+                        : "border-[rgba(13,13,13,0.16)] bg-white text-[#0D0D0D] hover:border-[#0D0D0D]"
                     }`}
                   >
                     {st}
@@ -293,22 +293,22 @@ export default function AdminDashboardPage() {
                 ))}
               </div>
               <div className="relative w-full md:w-72">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4B5563]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#4A4E57]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search company, contact, or ref…"
-                  className="w-full border border-[rgba(17,24,39,0.18)] bg-white py-2 pr-3 pl-9 text-xs text-[#111827] outline-none focus:border-[#1B4332]"
+                  className="w-full border border-[rgba(13,13,13,0.18)] bg-white py-2 pr-3 pl-9 text-xs text-[#0D0D0D] outline-none focus:border-[#1D3E8A]"
                 />
               </div>
             </div>
 
             {/* Leads Table */}
-            <div className="overflow-x-auto border border-[rgba(17,24,39,0.14)] bg-white">
+            <div className="overflow-x-auto border border-[rgba(13,13,13,0.14)] bg-white">
               <table className="w-full min-w-[820px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[rgba(17,24,39,0.12)] bg-[#EFECE6]/70 font-tabular text-[10px] tracking-[0.12em] text-[#4B5563] uppercase">
+                  <tr className="border-b border-[rgba(13,13,13,0.12)] bg-[#F1EFEA]/70 font-tabular text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
                     <th className="px-4 py-3">Ref</th>
                     <th className="px-4 py-3">Organization &amp; Contact</th>
                     <th className="px-4 py-3">Practice Area</th>
@@ -318,34 +318,34 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[rgba(17,24,39,0.1)]">
+                <tbody className="divide-y divide-[rgba(13,13,13,0.1)]">
                   {filteredLeads.map((lead) => (
-                    <tr key={lead.id} className="hover:bg-[#F8F7F4]">
-                      <td className="whitespace-nowrap px-4 py-3.5 font-tabular font-medium text-[#1B4332]">
+                    <tr key={lead.id} className="hover:bg-[#F9F8F5]">
+                      <td className="whitespace-nowrap px-4 py-3.5 font-tabular font-medium text-[#1D3E8A]">
                         {lead.ref_code}
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="font-semibold text-[#111827]">
+                        <p className="font-semibold text-[#0D0D0D]">
                           {lead.company_name}
                         </p>
-                        <p className="text-[11px] text-[#4B5563]">
+                        <p className="text-[11px] text-[#4A4E57]">
                           {lead.contact_name} · {lead.phone}
                         </p>
                       </td>
-                      <td className="px-4 py-3.5 text-[#111827]">
+                      <td className="px-4 py-3.5 text-[#0D0D0D]">
                         {lead.practice_area}
                       </td>
-                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap text-[#4B5563]">
+                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap text-[#4A4E57]">
                         {lead.preferred_date}
                         <span className="block text-[10px]">
                           {lead.preferred_slot}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap font-medium text-[#111827]">
+                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap font-medium text-[#0D0D0D]">
                         {formatKsh(lead.estimated_ksh)}
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="inline-block whitespace-nowrap border border-[#9A7B4F]/40 bg-[#F8F7F4] px-2 py-0.5 font-tabular text-[10px] font-medium text-[#111827]">
+                        <span className="inline-block whitespace-nowrap border border-[#1D3E8A]/40 bg-[#F9F8F5] px-2 py-0.5 font-tabular text-[10px] font-medium text-[#0D0D0D]">
                           {lead.stage}
                         </span>
                       </td>
@@ -354,7 +354,7 @@ export default function AdminDashboardPage() {
                           type="button"
                           disabled={updatingId === lead.id}
                           onClick={() => advanceStage(lead)}
-                          className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-[#111827] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:bg-[#111827] hover:text-[#F8F7F4] disabled:opacity-40"
+                          className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-[#0D0D0D] bg-white px-2.5 py-1 text-[11px] font-medium text-[#0D0D0D] hover:bg-[#0D0D0D] hover:text-[#F9F8F5] disabled:opacity-40"
                         >
                           Advance
                           <ArrowRight className="h-3 w-3" />
@@ -366,7 +366,7 @@ export default function AdminDashboardPage() {
                     <tr>
                       <td
                         colSpan={7}
-                        className="px-4 py-8 text-center text-[#4B5563]"
+                        className="px-4 py-8 text-center text-[#4A4E57]"
                       >
                         No leads match this filter.
                       </td>
@@ -381,37 +381,37 @@ export default function AdminDashboardPage() {
             {projects.map((p) => (
               <div
                 key={p.code}
-                className="flex flex-col justify-between border border-[rgba(17,24,39,0.14)] bg-white p-5"
+                className="flex flex-col justify-between border border-[rgba(13,13,13,0.14)] bg-white p-5"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-tabular text-xs font-semibold text-[#1B4332]">
+                    <span className="font-tabular text-xs font-semibold text-[#1D3E8A]">
                       {p.code}
                     </span>
                     <Link
                       href={`/portal?code=${p.code}`}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#9A7B4F] hover:text-[#111827]"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1D3E8A] hover:text-[#0D0D0D]"
                     >
                       Open Portal
                       <ArrowUpRight className="h-3 w-3" />
                     </Link>
                   </div>
-                  <h3 className="mt-2 font-editorial text-xl text-[#111827]">
+                  <h3 className="mt-2 font-editorial text-xl text-[#0D0D0D]">
                     {p.client_name}
                   </h3>
-                  <p className="text-xs text-[#4B5563]">{p.engagement_title}</p>
+                  <p className="text-xs text-[#4A4E57]">{p.engagement_title}</p>
 
                   {/* Progress Adjustment */}
-                  <div className="mt-4 border-y border-[rgba(17,24,39,0.1)] py-3">
+                  <div className="mt-4 border-y border-[rgba(13,13,13,0.1)] py-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#4B5563]">Phase: {p.status}</span>
-                      <span className="font-tabular font-semibold text-[#1B4332]">
+                      <span className="text-[#4A4E57]">Phase: {p.status}</span>
+                      <span className="font-tabular font-semibold text-[#1D3E8A]">
                         {p.progress_pct}%
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 w-full bg-[#EFECE6]">
+                    <div className="mt-2 h-1.5 w-full bg-[#F1EFEA]">
                       <div
-                        className="h-full bg-[#1B4332]"
+                        className="h-full bg-[#1D3E8A]"
                         style={{ width: `${p.progress_pct}%` }}
                       />
                     </div>
@@ -424,7 +424,7 @@ export default function AdminDashboardPage() {
                             progress_pct: Math.max(0, p.progress_pct - 10),
                           })
                         }
-                        className="flex-1 cursor-pointer border border-[rgba(17,24,39,0.18)] py-1 font-tabular text-[11px] hover:bg-[#EFECE6] disabled:opacity-40"
+                        className="flex-1 cursor-pointer border border-[rgba(13,13,13,0.18)] py-1 font-tabular text-[11px] hover:bg-[#F1EFEA] disabled:opacity-40"
                       >
                         -10%
                       </button>
@@ -436,7 +436,7 @@ export default function AdminDashboardPage() {
                             progress_pct: Math.min(100, p.progress_pct + 10),
                           })
                         }
-                        className="flex-1 cursor-pointer border border-[#1B4332] bg-[#1B4332] py-1 font-tabular text-[11px] text-white hover:bg-[#111827] disabled:opacity-40"
+                        className="flex-1 cursor-pointer border border-[#1D3E8A] bg-[#1D3E8A] py-1 font-tabular text-[11px] text-white hover:bg-[#0D0D0D] disabled:opacity-40"
                       >
                         +10% Progress
                       </button>
@@ -466,10 +466,10 @@ export default function AdminDashboardPage() {
                             deliverables: nextDeliverables,
                           });
                         }}
-                        className="flex w-full cursor-pointer items-center justify-between gap-2 border border-[rgba(17,24,39,0.1)] px-2.5 py-1.5 text-left text-[11px] hover:bg-[#F8F7F4]"
+                        className="flex w-full cursor-pointer items-center justify-between gap-2 border border-[rgba(13,13,13,0.1)] px-2.5 py-1.5 text-left text-[11px] hover:bg-[#F9F8F5]"
                       >
-                        <span className="truncate text-[#111827]">{d.title}</span>
-                        <span className="shrink-0 font-tabular text-[10px] text-[#1B4332]">
+                        <span className="truncate text-[#0D0D0D]">{d.title}</span>
+                        <span className="shrink-0 font-tabular text-[10px] text-[#1D3E8A]">
                           {d.status === "completed" ? (
                             <CheckCircle2 className="h-3.5 w-3.5" />
                           ) : (
@@ -497,7 +497,7 @@ export default function AdminDashboardPage() {
                       setPartnerNotes((prev) => ({ ...prev, [p.code]: "" }))
                     );
                   }}
-                  className="mt-4 flex gap-1.5 border-t border-[rgba(17,24,39,0.1)] pt-3"
+                  className="mt-4 flex gap-1.5 border-t border-[rgba(13,13,13,0.1)] pt-3"
                 >
                   <input
                     type="text"
@@ -509,12 +509,12 @@ export default function AdminDashboardPage() {
                       }))
                     }
                     placeholder="Post partner update to /portal…"
-                    className="flex-1 border border-[rgba(17,24,39,0.18)] bg-[#F8F7F4] px-2.5 py-1.5 text-xs outline-none focus:border-[#1B4332]"
+                    className="flex-1 border border-[rgba(13,13,13,0.18)] bg-[#F9F8F5] px-2.5 py-1.5 text-xs outline-none focus:border-[#1D3E8A]"
                   />
                   <button
                     type="submit"
                     disabled={updatingId === p.code}
-                    className="cursor-pointer bg-[#111827] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#1B4332]"
+                    className="cursor-pointer bg-[#0D0D0D] px-3 py-1.5 text-[11px] font-medium text-white hover:bg-[#1D3E8A]"
                   >
                     Post
                   </button>
