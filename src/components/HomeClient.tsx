@@ -201,7 +201,7 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left 7 Columns — Monumental Editorial Headline + Metrics Strip */}
-              <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-7 lg:pr-10 xl:py-9">
+              <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-5 lg:pr-10 xl:py-8">
                 <div>
                   <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.02em] text-[#0D0D0D] sm:text-[58px] lg:text-[62px] xl:text-[72px]">
                     Strategic Advisory Across Six East African Corridors.
@@ -225,7 +225,7 @@ export default function HomeClient() {
                 </div>
 
                 {/* Horizontal 1px-Divided 3-Column Tabular Metrics Strip */}
-                <div className="animate-editorial-delay-2 mt-6 border-t border-[rgba(13,13,13,0.22)] pt-4">
+                <div className="animate-editorial-delay-2 mt-5 border-t border-[rgba(13,13,13,0.22)] pt-3.5">
                   <div className="grid grid-cols-3 divide-x divide-[rgba(13,13,13,0.16)]">
                     <div className="pr-3 sm:pr-4">
                       <div className="flex items-center gap-1.5">
@@ -270,7 +270,7 @@ export default function HomeClient() {
               </div>
 
               {/* Right 5 Columns — Light-Mode 3D Architectural Wireframe Blueprint Globe */}
-              <div className="flex flex-col justify-center border-t border-[rgba(13,13,13,0.14)] py-5 lg:col-span-5 lg:border-t-0 lg:py-5 lg:pl-8">
+              <div className="flex flex-col justify-center border-t border-[rgba(13,13,13,0.14)] py-5 lg:col-span-5 lg:border-t-0 lg:py-4 lg:pl-8">
                 <EastAfricaNetwork3D
                   activeHubId={activeHubId}
                   onSelectHub={setActiveHubId}

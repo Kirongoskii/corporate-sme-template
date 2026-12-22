@@ -613,7 +613,7 @@ export default function EastAfricaNetwork3D({
   return (
     <div className="relative flex flex-col">
       {/* Interactive Light-Mode 3D Blueprint Globe Stage */}
-      <div className="relative h-[285px] w-full select-none sm:h-[330px] lg:h-[345px]">
+      <div className="relative h-[280px] w-full select-none sm:h-[310px] lg:h-[292px] xl:h-[340px]">
         {webglFailed ? (
           <div className="flex h-full items-center justify-center border border-[rgba(13,13,13,0.14)] bg-[#F9F8F5] px-6 text-center font-tabular text-xs text-[#4A4E57]">
             East Africa Trade Corridor Blueprint · 6 Regional Hubs Active
@@ -657,6 +657,9 @@ export default function EastAfricaNetwork3D({
                     fontSize={canvasSize.w < 340 ? "8.5" : "9.5"}
                     fontWeight={lbl.isHq || isSelected ? "700" : "600"}
                     letterSpacing="0.11em"
+                    stroke="#F9F8F5"
+                    strokeWidth="3"
+                    paintOrder="stroke"
                     className="font-sans"
                   >
                     {lbl.name}
@@ -669,7 +672,7 @@ export default function EastAfricaNetwork3D({
       </div>
 
       {/* Swiss Hairline Corridor Readout & Hub Switcher */}
-      <div className="border-t border-[rgba(13,13,13,0.14)] pt-3">
+      <div className="border-t border-[rgba(13,13,13,0.14)] pt-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 bg-[#1D3E8A]" aria-hidden="true" />
@@ -688,7 +691,7 @@ export default function EastAfricaNetwork3D({
         </p>
 
         {/* Compact 6-Hub Swiss Selector Strip */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
+        <div className="mt-2 flex flex-wrap gap-1.5">
           {REGIONAL_HUBS.map((hub) => {
             const isSelected = hub.id === activeHubId;
             return (
