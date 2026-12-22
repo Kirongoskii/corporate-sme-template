@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight, MessageSquare } from "lucide-react";
 
@@ -14,6 +14,22 @@ export default function SiteHeader({
   onOpenAdvisor,
 }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+
+  useEffect(() => {
+    if (currentPath !== "/") {
+      setScrolledPastHero(true);
+      return;
+    }
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [currentPath]);
+
+  const isDark = currentPath === "/" && !scrolledPastHero;
 
   const handleAdvisorClick = () => {
     setMobileOpen(false);
@@ -25,17 +41,41 @@ export default function SiteHeader({
   };
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-[rgba(17,24,39,0.12)] bg-[#F8F7F4]/95 backdrop-blur-sm">
+    <header
+      className={
+        "sticky top-0 z-50 h-16 border-b backdrop-blur-md transition-colors duration-300 " +
+        (isDark
+          ? "border-white/10 bg-[#0B1411]/88 text-[#F5F2EB]"
+          : "border-[rgba(14,22,19,0.12)] bg-[#F7F5F0]/95 text-[#0E1613]")
+      }
+    >
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center border border-[#111827] bg-[#1B4332] font-editorial text-lg text-[#F8F7F4]">
+          <span
+            className={
+              "flex h-8 w-8 items-center justify-center border font-editorial text-lg transition-colors " +
+              (isDark
+                ? "border-[#C9A465]/65 bg-[#1B4332]/85 text-[#F5F2EB]"
+                : "border-[#0E1613] bg-[#0B1411] text-[#C9A465]")
+            }
+          >
             M
           </span>
           <div className="leading-tight">
-            <span className="block text-xs font-semibold tracking-[0.2em] text-[#111827] uppercase">
+            <span
+              className={
+                "block text-xs font-semibold tracking-[0.22em] uppercase transition-colors " +
+                (isDark ? "text-[#F5F2EB]" : "text-[#0E1613]")
+              }
+            >
               Meridian
             </span>
-            <span className="block text-[10px] tracking-[0.16em] text-[#4B5563] uppercase">
+            <span
+              className={
+                "block text-[10px] tracking-[0.18em] uppercase transition-colors " +
+                (isDark ? "text-[#C9A465]" : "text-[#4A5550]")
+              }
+            >
               East Africa
             </span>
           </div>
@@ -44,34 +84,77 @@ export default function SiteHeader({
         <nav className="hidden items-center gap-4 lg:gap-6 md:flex" aria-label="Primary navigation">
           {currentPath === "/" ? (
             <>
-              <a href="#practices" className="text-xs font-medium tracking-[0.04em] text-[#4B5563] transition-colors hover:text-[#111827]">
+              <a
+                href="#practices"
+                className={
+                  "text-xs font-medium tracking-[0.05em] transition-colors " +
+                  (isDark
+                    ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                    : "text-[#4A5550] hover:text-[#0E1613]")
+                }
+              >
                 Practices
               </a>
-              <a href="#work" className="text-xs font-medium tracking-[0.04em] text-[#4B5563] transition-colors hover:text-[#111827]">
+              <a
+                href="#work"
+                className={
+                  "text-xs font-medium tracking-[0.05em] transition-colors " +
+                  (isDark
+                    ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                    : "text-[#4A5550] hover:text-[#0E1613]")
+                }
+              >
                 Mandates
               </a>
-              <a href="#estimator" className="text-xs font-medium tracking-[0.04em] text-[#4B5563] transition-colors hover:text-[#111827]">
+              <a
+                href="#estimator"
+                className={
+                  "text-xs font-medium tracking-[0.05em] transition-colors " +
+                  (isDark
+                    ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                    : "text-[#4A5550] hover:text-[#0E1613]")
+                }
+              >
                 Estimator
               </a>
-              <a href="#consult" className="text-xs font-medium tracking-[0.04em] text-[#4B5563] transition-colors hover:text-[#111827]">
+              <a
+                href="#consult"
+                className={
+                  "text-xs font-medium tracking-[0.05em] transition-colors " +
+                  (isDark
+                    ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                    : "text-[#4A5550] hover:text-[#0E1613]")
+                }
+              >
                 Consultation
               </a>
             </>
           ) : (
-            <Link href="/" className="text-xs font-medium tracking-[0.04em] text-[#4B5563] transition-colors hover:text-[#111827]">
+            <Link
+              href="/"
+              className="text-xs font-medium tracking-[0.05em] text-[#4A5550] transition-colors hover:text-[#0E1613]"
+            >
               Advisory Home
             </Link>
           )}
 
-          <span className="h-4 w-px bg-[rgba(17,24,39,0.16)]" aria-hidden="true" />
+          <span
+            className={
+              "h-4 w-px transition-colors " +
+              (isDark ? "bg-white/15" : "bg-[rgba(14,22,19,0.16)]")
+            }
+            aria-hidden="true"
+          />
 
           <Link
             href="/portal"
             className={
-              "whitespace-nowrap text-xs font-medium tracking-[0.04em] transition-colors " +
+              "whitespace-nowrap text-xs font-medium tracking-[0.05em] transition-colors " +
               (currentPath === "/portal"
                 ? "text-[#1B4332] underline underline-offset-4"
-                : "text-[#4B5563] hover:text-[#111827]")
+                : isDark
+                  ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                  : "text-[#4A5550] hover:text-[#0E1613]")
             }
           >
             Client Portal
@@ -79,10 +162,12 @@ export default function SiteHeader({
           <Link
             href="/admin"
             className={
-              "whitespace-nowrap text-xs font-medium tracking-[0.04em] transition-colors " +
+              "whitespace-nowrap text-xs font-medium tracking-[0.05em] transition-colors " +
               (currentPath === "/admin"
                 ? "text-[#1B4332] underline underline-offset-4"
-                : "text-[#4B5563] hover:text-[#111827]")
+                : isDark
+                  ? "text-[#F5F2EB]/72 hover:text-[#C9A465]"
+                  : "text-[#4A5550] hover:text-[#0E1613]")
             }
           >
             CRM Desk
@@ -92,20 +177,30 @@ export default function SiteHeader({
             <button
               type="button"
               onClick={handleAdvisorClick}
-              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#9A7B4F]/55 bg-white px-3 py-2 text-xs font-medium text-[#111827] transition-colors hover:border-[#1B4332] hover:bg-[#EFECE6]"
+              className={
+                "inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border px-3 py-2 text-xs font-medium transition-colors " +
+                (isDark
+                  ? "border-[#C9A465]/45 bg-white/[0.04] text-[#F5F2EB] hover:border-[#C9A465] hover:bg-[#C9A465]/15"
+                  : "border-[#9A7B4F]/55 bg-white text-[#0E1613] hover:border-[#1B4332] hover:bg-[#EFECE5]")
+              }
               aria-label="Open Meridian AI Advisory Desk"
             >
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#1B4332]" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#1B4332]" />
+                <span className="animate-beacon-ring absolute inline-flex h-full w-full rounded-full bg-[#C9A465]" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C9A465]" />
               </span>
-              <span>Advisory Desk</span>
+              Advisory Desk
             </button>
           )}
 
           <Link
             href={currentPath === "/" ? "#consult" : "/#consult"}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#111827] bg-[#111827] px-3.5 py-2 text-xs font-medium text-[#F8F7F4] transition-colors hover:border-[#1B4332] hover:bg-[#1B4332]"
+            className={
+              "inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 text-xs font-semibold tracking-[0.03em] transition-colors " +
+              (isDark
+                ? "bg-[#F5F2EB] text-[#0B1411] hover:bg-[#C9A465]"
+                : "bg-[#0B1411] text-[#F5F2EB] hover:bg-[#1B4332]")
+            }
           >
             Book Call
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -117,59 +212,85 @@ export default function SiteHeader({
             <button
               type="button"
               onClick={handleAdvisorClick}
-              className="inline-flex h-10 cursor-pointer items-center gap-1.5 border border-[#9A7B4F]/55 bg-white px-2.5 text-[11px] font-medium text-[#111827]"
+              className={
+                "inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-medium transition-colors " +
+                (isDark
+                  ? "border-[#C9A465]/50 bg-white/[0.05] text-[#F5F2EB]"
+                  : "border-[#9A7B4F]/55 bg-white text-[#0E1613]")
+              }
               aria-label="Open Meridian AI Advisory Desk"
             >
-              <MessageSquare className="h-3.5 w-3.5 text-[#1B4332]" />
-              <span>Advisor</span>
+              <MessageSquare className="h-3.5 w-3.5 text-[#C9A465]" />
+              Advisor
             </button>
           )}
+
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[rgba(17,24,39,0.15)] text-[#111827]"
+            className={
+              "inline-flex h-9 w-9 cursor-pointer items-center justify-center border transition-colors " +
+              (isDark
+                ? "border-white/20 text-[#F5F2EB]"
+                : "border-[rgba(14,22,19,0.16)] text-[#0E1613]")
+            }
             aria-label="Toggle navigation menu"
-            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-[rgba(17,24,39,0.15)] bg-[#F8F7F4] px-4 py-4 md:hidden">
+        <div
+          className={
+            "border-b px-4 py-4 md:hidden " +
+            (isDark
+              ? "border-white/10 bg-[#0B1411] text-[#F5F2EB]"
+              : "border-[rgba(14,22,19,0.12)] bg-[#F7F5F0] text-[#0E1613]")
+          }
+        >
           <div className="flex flex-col gap-3 text-sm">
             {currentPath === "/" ? (
               <>
-                <a href="#practices" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
-                  Practices
+                <a href="#practices" onClick={() => setMobileOpen(false)} className="py-1 opacity-85 hover:opacity-100">
+                  Practice Areas
                 </a>
-                <a href="#work" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
+                <a href="#work" onClick={() => setMobileOpen(false)} className="py-1 opacity-85 hover:opacity-100">
                   Selected Mandates
                 </a>
-                <a href="#estimator" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
-                  Scope &amp; ROI Estimator
+                <a href="#estimator" onClick={() => setMobileOpen(false)} className="py-1 opacity-85 hover:opacity-100">
+                  Engagement Scope Estimator
                 </a>
-                <a href="#consult" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
-                  Consultation Scheduler
+                <a href="#consult" onClick={() => setMobileOpen(false)} className="py-1 opacity-85 hover:opacity-100">
+                  Schedule Consultation
                 </a>
               </>
             ) : (
-              <Link href="/" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
+              <Link href="/" onClick={() => setMobileOpen(false)} className="py-1 opacity-85">
                 Advisory Home
               </Link>
             )}
-            <div className="my-1 border-t border-[rgba(17,24,39,0.12)]" />
-            <Link href="/portal" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#1B4332]">
+            <div className={"my-1 border-t " + (isDark ? "border-white/10" : "border-[rgba(14,22,19,0.12)]")} />
+            <Link
+              href="/portal"
+              onClick={() => setMobileOpen(false)}
+              className={"py-1 font-medium " + (isDark ? "text-[#C9A465]" : "text-[#1B4332]")}
+            >
               Client Engagement Portal
             </Link>
-            <Link href="/admin" onClick={() => setMobileOpen(false)} className="py-1 font-medium text-[#111827]">
+            <Link href="/admin" onClick={() => setMobileOpen(false)} className="py-1 font-medium">
               Executive CRM Desk
             </Link>
             <Link
               href={currentPath === "/" ? "#consult" : "/#consult"}
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-1.5 bg-[#111827] px-4 py-2.5 text-xs font-medium text-[#F8F7F4]"
+              className={
+                "mt-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold " +
+                (isDark
+                  ? "bg-[#C9A465] text-[#0B1411]"
+                  : "bg-[#0B1411] text-[#F5F2EB]")
+              }
             >
               Book a Discovery Call
               <ArrowUpRight className="h-3.5 w-3.5" />

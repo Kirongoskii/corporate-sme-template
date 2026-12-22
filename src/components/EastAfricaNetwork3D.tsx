@@ -133,9 +133,9 @@ export default function EastAfricaNetwork3D({
     // 1. Brushed obsidian-slate architectural sphere core
     const coreGeo = new THREE.SphereGeometry(RADIUS * 0.985, 56, 56);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x131d28,
-      roughness: 0.62,
-      metalness: 0.28,
+      color: 0x0f1c18,
+      roughness: 0.56,
+      metalness: 0.34,
     });
     globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
@@ -144,7 +144,7 @@ export default function EastAfricaNetwork3D({
     const rimMat = new THREE.MeshBasicMaterial({
       color: 0x2d6a4f,
       transparent: true,
-      opacity: 0.09,
+      opacity: 0.16,
       side: THREE.BackSide,
     });
     globeGroup.add(new THREE.Mesh(rimGeo, rimMat));
@@ -191,25 +191,27 @@ export default function EastAfricaNetwork3D({
     }
 
     // 4. Sculptural brushed-brass armillary orbital rings
-    const armillary1Geo = new THREE.TorusGeometry(RADIUS * 1.19, 0.0045, 16, 128);
+    const armillary1Geo = new THREE.TorusGeometry(RADIUS * 1.19, 0.006, 16, 128);
     const armillary1Mat = new THREE.MeshStandardMaterial({
-      color: 0xc4a46f,
-      roughness: 0.3,
-      metalness: 0.8,
+      color: 0xd8b67a,
+      emissive: 0x5c441e,
+      emissiveIntensity: 0.35,
+      roughness: 0.24,
+      metalness: 0.86,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.82,
     });
     const armillary1 = new THREE.Mesh(armillary1Geo, armillary1Mat);
     armillary1.rotation.set(Math.PI * 0.42, 0.25, -0.18);
     scene.add(armillary1);
 
-    const armillary2Geo = new THREE.TorusGeometry(RADIUS * 1.29, 0.0028, 12, 128);
+    const armillary2Geo = new THREE.TorusGeometry(RADIUS * 1.3, 0.0035, 12, 128);
     const armillary2Mat = new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      roughness: 0.45,
-      metalness: 0.6,
+      color: 0xc9a465,
+      roughness: 0.35,
+      metalness: 0.72,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.42,
     });
     const armillary2 = new THREE.Mesh(armillary2Geo, armillary2Mat);
     armillary2.rotation.set(Math.PI * 0.56, -0.35, 0.22);
@@ -520,42 +522,57 @@ export default function EastAfricaNetwork3D({
     REGIONAL_HUBS.find((h) => h.id === activeHubId) ?? REGIONAL_HUBS[0];
 
   return (
-    <div className="relative flex flex-col border border-[rgba(17,24,39,0.16)] bg-[#0E1722] text-[#F8F7F4]">
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5 sm:px-4">
-        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.14em] text-[#C4A46F] uppercase sm:text-[11px]">
-          EAC Corridor · 3D
-        </span>
-        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.1em] text-white/60 sm:text-[11px]">
+    <div className="relative flex flex-col text-[#F5F2EB]">
+      {/* Seamless floating telemetry header — no heavy box frame */}
+      <div className="flex items-center justify-between gap-2 pb-1">
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#C9A465]" />
+          <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.18em] text-[#C9A465] uppercase">
+            EAC Corridor · Interactive 3D
+          </span>
+        </div>
+        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.14em] text-[#F5F2EB]/55">
           {formatCoords(activeHub.lat, activeHub.lng)}
         </span>
       </div>
 
-      <div className="relative h-[225px] w-full sm:h-[250px] lg:h-[245px]">
+      {/* Borderless obsidian stage with subtle architectural corner ticks */}
+      <div className="relative h-[225px] w-full sm:h-[260px] lg:h-[250px] xl:h-[295px]">
+        <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-[#C9A465]/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-[#C9A465]/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-[#C9A465]/40" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-0 right-0 h-3 w-3 border-b border-r border-[#C9A465]/40" aria-hidden="true" />
+
         {webglFailed ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <p className="font-editorial text-xl text-[#F8F7F4]">
+            <p className="font-editorial text-xl text-[#F5F2EB]">
               East African Corridor Network
             </p>
-            <p className="mt-1 text-xs text-white/65">
+            <p className="mt-1 text-xs text-[#F5F2EB]/65">
               Nairobi HQ · Mombasa · Kigali · Kampala · Dar es Salaam · Addis Ababa
             </p>
           </div>
         ) : (
-          <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D East African corridor network" />
+          <div
+            ref={mountRef}
+            className="h-full w-full cursor-grab active:cursor-grabbing"
+            aria-label="Interactive 3D East African corridor network"
+          />
         )}
 
         {hoveredHub && (
-          <div className="pointer-events-none absolute top-3 left-3 border border-[#C4A46F]/50 bg-[#0E1722]/90 px-2.5 py-1 font-tabular text-[10px] tracking-[0.1em] text-[#F8F7F4] uppercase">
+          <div className="pointer-events-none absolute top-3 left-3 border border-[#C9A465]/55 bg-[#0B1411]/90 px-2.5 py-1 font-tabular text-[10px] tracking-[0.12em] text-[#F5F2EB] uppercase backdrop-blur-sm">
             {hoveredHub}
           </div>
         )}
 
-        <div className="pointer-events-none absolute bottom-2.5 left-3.5 font-tabular text-[9px] tracking-[0.12em] text-white/45 uppercase sm:text-[10px]">
-          Drag to rotate · Select any hub
+        <div className="pointer-events-none absolute bottom-2 right-3 font-tabular text-[9px] tracking-[0.14em] text-[#F5F2EB]/40 uppercase">
+          Drag to orbit · Click hub
         </div>
       </div>
 
-      <div className="border-t border-white/10 px-3.5 py-3 sm:px-4">
+      {/* Minimal architectural hub selector & active mandate readout */}
+      <div className="mt-2 border-t border-white/10 pt-2.5">
         <div className="flex flex-wrap gap-1.5">
           {REGIONAL_HUBS.map((hub) => {
             const active = hub.id === activeHubId;
@@ -565,10 +582,10 @@ export default function EastAfricaNetwork3D({
                 type="button"
                 onClick={() => onSelectHub(hub.id)}
                 className={
-                  "cursor-pointer border px-2.5 py-1 text-[11px] font-medium transition-colors " +
+                  "cursor-pointer border px-2 py-0.5 font-tabular text-[10px] tracking-[0.06em] transition-all duration-200 " +
                   (active
-                    ? "border-[#C4A46F] bg-[#1B4332] text-[#F8F7F4]"
-                    : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white")
+                    ? "border-[#C9A465] bg-[#C9A465]/18 text-[#F5F2EB]"
+                    : "border-white/12 bg-transparent text-[#F5F2EB]/62 hover:border-[#C9A465]/50 hover:text-[#F5F2EB]")
                 }
               >
                 {hub.name}
@@ -577,21 +594,21 @@ export default function EastAfricaNetwork3D({
           })}
         </div>
 
-        <div className="mt-3 flex items-end justify-between gap-4 border-t border-white/10 pt-3">
+        <div className="mt-2.5 flex items-end justify-between gap-4 border-t border-white/10 pt-2.5">
           <div className="min-w-0">
-            <p className="font-tabular text-[10px] tracking-[0.12em] text-[#C4A46F] uppercase">
+            <p className="font-tabular text-[10px] tracking-[0.14em] text-[#C9A465] uppercase">
               {activeHub.country} · {activeHub.role}
             </p>
-            <p className="mt-1 text-xs leading-snug text-white/90 sm:text-[13px]">
+            <p className="mt-0.5 truncate text-xs text-[#F5F2EB]/85">
               {activeHub.focus}
             </p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-tabular text-xl leading-none font-semibold text-white">
+            <p className="font-tabular text-lg leading-none font-semibold text-[#F5F2EB]">
               {activeHub.activeClients}
             </p>
-            <p className="mt-1 font-tabular whitespace-nowrap text-[9px] tracking-[0.12em] text-white/55 uppercase">
-              Active Mandates
+            <p className="mt-0.5 font-tabular whitespace-nowrap text-[9px] tracking-[0.14em] text-[#F5F2EB]/50 uppercase">
+              Mandates
             </p>
           </div>
         </div>
