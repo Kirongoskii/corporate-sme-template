@@ -50,6 +50,15 @@ export default function HomeClient() {
   const [activeHubId, setActiveHubId] = useState<HubId>("nairobi");
   const [activeBrief, setActiveBrief] = useState<CaseStudy | null>(null);
 
+  React.useEffect(() => {
+    if (!activeBrief) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveBrief(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeBrief]);
+
   // Scope Estimator state
   const [estPracticeId, setEstPracticeId] = useState<string>("tax");
   const [estTeamSize, setEstTeamSize] = useState<TeamSize>("50–250");
@@ -290,7 +299,7 @@ export default function HomeClient() {
       </section>
 
       {/* 02 / PRACTICE AREAS */}
-      <section id="practices" className="border-b border-[rgba(17,24,39,0.12)] py-14 lg:py-20">
+      <section id="practices" className="scroll-mt-20 border-b border-[rgba(17,24,39,0.12)] py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[rgba(17,24,39,0.12)] pb-6 md:flex-row md:items-end">
             <div>
@@ -368,7 +377,7 @@ export default function HomeClient() {
       {/* 03 / SELECTED MANDATES (CASE STUDIES) */}
       <section
         id="work"
-        className="border-b border-[rgba(17,24,39,0.12)] bg-[#EFECE6]/55 py-14 lg:py-20"
+        className="scroll-mt-20 border-b border-[rgba(17,24,39,0.12)] bg-[#EFECE6]/55 py-14 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[rgba(17,24,39,0.12)] pb-6 md:flex-row md:items-end">
@@ -447,7 +456,7 @@ export default function HomeClient() {
       {/* 04 / INTERACTIVE ENGAGEMENT & ROI SCOPE ESTIMATOR */}
       <section
         id="estimator"
-        className="border-b border-[rgba(17,24,39,0.12)] py-14 lg:py-20"
+        className="scroll-mt-20 border-b border-[rgba(17,24,39,0.12)] py-14 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 border-b border-[rgba(17,24,39,0.12)] pb-6">
@@ -1044,6 +1053,15 @@ export default function HomeClient() {
                     Executive CRM Desk
                   </Link>
                 </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new CustomEvent("meridian:open-advisor"))}
+                    className="cursor-pointer text-[#C4A46F] hover:text-white"
+                  >
+                    AI Advisory Desk
+                  </button>
+                </li>
               </ul>
             </div>
             <div>
@@ -1081,105 +1099,119 @@ export default function HomeClient() {
       {/* EXECUTIVE BRIEF MODAL */}
       {activeBrief && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/55 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/55 p-3 backdrop-blur-[2px] sm:p-4"
           role="dialog"
           aria-modal="true"
-          aria-label={`Executive brief for ${activeBrief.client}`}
+          aria-label={"Executive brief for " + activeBrief.client}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveBrief(null);
+          }}
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[rgba(17,24,39,0.2)] bg-[#F8F7F4] p-6 shadow-2xl sm:p-8">
-            <div className="flex items-start justify-between border-b border-[rgba(17,24,39,0.12)] pb-4">
+          <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden border border-[rgba(17,24,39,0.2)] bg-[#F8F7F4] shadow-2xl">
+            {/* Sticky Modal Header */}
+            <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[rgba(17,24,39,0.12)] bg-[#F8F7F4] px-5 py-4 sm:px-7">
               <div>
                 <p className="font-tabular text-[11px] tracking-[0.14em] text-[#9A7B4F] uppercase">
                   {activeBrief.code} · {activeBrief.sector}
                 </p>
-                <h3 className="mt-1 font-editorial text-2xl text-[#111827] sm:text-3xl">
+                <h3 className="mt-1 font-editorial text-2xl leading-tight text-[#111827] sm:text-3xl">
                   {activeBrief.client}
                 </h3>
                 <p className="mt-0.5 text-xs text-[#1B4332]">
-                  Corridor: {activeBrief.corridor} · Delivered in{" "}
-                  {activeBrief.timeline}
+                  Corridor: {activeBrief.corridor} · Delivered in {activeBrief.timeline}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveBrief(null)}
-                className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[rgba(17,24,39,0.18)] text-[#111827] hover:bg-[#111827] hover:text-white"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center border border-[rgba(17,24,39,0.18)] text-[#111827] hover:bg-[#111827] hover:text-white"
                 aria-label="Close executive brief"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-5 grid grid-cols-3 gap-3">
-              {activeBrief.outcomes.map((o) => (
-                <div
-                  key={o.label}
-                  className="border border-[rgba(17,24,39,0.12)] bg-white p-3"
-                >
-                  <p className="font-tabular text-lg font-semibold text-[#1B4332]">
-                    {o.value}
+            {/* Scrollable Body */}
+            <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4 sm:px-7 sm:py-5">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                {activeBrief.outcomes.map((o) => (
+                  <div
+                    key={o.label}
+                    className="border border-[rgba(17,24,39,0.12)] bg-white p-2.5 sm:p-3"
+                  >
+                    <p className="font-tabular text-base font-semibold text-[#1B4332] sm:text-lg">
+                      {o.value}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-[#4B5563]">
+                      {o.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="space-y-4 text-sm">
+                <div>
+                  <p className="font-tabular text-[10px] tracking-[0.14em] text-[#4B5563] uppercase">
+                    Mandate Challenge
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#4B5563]">{o.label}</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-[#111827] sm:text-sm">
+                    {activeBrief.challenge}
+                  </p>
                 </div>
-              ))}
+
+                <div>
+                  <p className="font-tabular text-[10px] tracking-[0.14em] text-[#4B5563] uppercase">
+                    Meridian Intervention
+                  </p>
+                  <ul className="mt-1.5 space-y-2">
+                    {activeBrief.intervention.map((step) => (
+                      <li
+                        key={step}
+                        className="flex items-start gap-2 text-xs leading-relaxed text-[#111827]"
+                      >
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1B4332]" />
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <blockquote className="border-l-2 border-[#9A7B4F] bg-white p-3.5 sm:p-4">
+                  <p className="font-editorial text-base italic text-[#111827] sm:text-lg">
+                    “{activeBrief.quote}”
+                  </p>
+                  <footer className="mt-1.5 text-xs text-[#4B5563]">
+                    — {activeBrief.quoteAuthor}
+                  </footer>
+                </blockquote>
+              </div>
             </div>
 
-            <div className="mt-5 space-y-4 text-sm">
-              <div>
-                <p className="font-tabular text-[10px] tracking-[0.14em] text-[#4B5563] uppercase">
-                  Mandate Challenge
-                </p>
-                <p className="mt-1 leading-relaxed text-[#111827]">
-                  {activeBrief.challenge}
-                </p>
-              </div>
-
-              <div>
-                <p className="font-tabular text-[10px] tracking-[0.14em] text-[#4B5563] uppercase">
-                  Meridian Intervention
-                </p>
-                <ul className="mt-1.5 space-y-2">
-                  {activeBrief.intervention.map((step) => (
-                    <li
-                      key={step}
-                      className="flex items-start gap-2 text-xs leading-relaxed text-[#111827]"
-                    >
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1B4332]" />
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <blockquote className="border-l-2 border-[#9A7B4F] bg-white p-4">
-                <p className="font-editorial text-lg italic text-[#111827]">
-                  “{activeBrief.quote}”
-                </p>
-                <footer className="mt-1.5 text-xs text-[#4B5563]">
-                  — {activeBrief.quoteAuthor}
-                </footer>
-              </blockquote>
-            </div>
-
-            <div className="mt-6 flex justify-end gap-3 border-t border-[rgba(17,24,39,0.12)] pt-4">
-              <button
-                type="button"
-                onClick={() => setActiveBrief(null)}
-                className="cursor-pointer border border-[rgba(17,24,39,0.2)] px-4 py-2 text-xs font-medium text-[#111827]"
-              >
-                Close
-              </button>
+            {/* Sticky Modal Footer */}
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 border-t border-[rgba(17,24,39,0.12)] bg-white px-5 py-3.5 sm:px-7">
               <button
                 type="button"
                 onClick={() => {
                   setActiveBrief(null);
-                  document
-                    .getElementById("consult")
-                    ?.scrollIntoView({ behavior: "smooth" });
+                  document.getElementById("estimator")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 bg-[#111827] px-4 py-2 text-xs font-medium text-[#F8F7F4] hover:bg-[#1B4332]"
+                className="cursor-pointer border border-[rgba(17,24,39,0.2)] bg-[#F8F7F4] px-3.5 py-2 text-xs font-medium text-[#111827] transition-colors hover:border-[#111827]"
               >
-                Discuss a Similar Mandate
+                Model Similar Scope
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const title = activeBrief.client;
+                  setActiveBrief(null);
+                  setBrief(
+                    "Requesting a confidential briefing modeled on the " + title + " mandate."
+                  );
+                  document.getElementById("consult")?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="inline-flex cursor-pointer items-center gap-1.5 bg-[#111827] px-4 py-2 text-xs font-medium text-[#F8F7F4] transition-colors hover:bg-[#1B4332]"
+              >
+                Request Confidential Briefing
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -1187,7 +1219,6 @@ export default function HomeClient() {
         </div>
       )}
 
-      {/* AI INTAKE & ADVISORY ASSISTANT */}
       <AiAdvisor
         onPrefillConsult={handlePrefillFromAdvisor}
         onOpenEstimator={handleOpenEstimator}

@@ -1,0 +1,166 @@
+{
+  "name": "Corporate SME — Lead Qualification & CRM Intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meridian-corporate-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Meridian Consultation Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "meridian-corporate-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst lead = body.lead || body;\nconst est = Number(lead.estimated_ksh || 620000);\nconst practice = String(lead.practice_area || 'Corporate Strategy & EAC Expansion');\nlet assignedPartner = 'Dr. James Mwangi, MBA';\nif (practice.toLowerCase().includes('kra') || practice.toLowerCase().includes('tax')) assignedPartner = 'Grace Muthoni, CFA';\nelse if (practice.toLowerCase().includes('digital') || practice.toLowerCase().includes('ai')) assignedPartner = 'Ian Jirongo, Principal Architect';\nelse if (practice.toLowerCase().includes('supply') || practice.toLowerCase().includes('capital')) assignedPartner = 'David Omondi, CFA';\n\nconst priority = est >= 1000000 ? 'P1 — Executive Fast-Track (24h SLA)' : 'P2 — Standard Partner Review (48h SLA)';\nconst eatTime = new Date().toLocaleString('en-KE', { timeZone: 'Africa/Nairobi', hour12: false });\n\nreturn [{\n  json: {\n    ref_code: lead.ref_code || 'MEA-2026-NEW',\n    company_name: lead.company_name || 'Unknown Organization',\n    contact_name: lead.contact_name || 'Executive Contact',\n    email: lead.email || '',\n    phone: lead.phone || '',\n    practice_area: practice,\n    estimated_ksh: est,\n    preferred_date: lead.preferred_date || '',\n    preferred_slot: lead.preferred_slot || '',\n    brief: lead.brief || 'No brief provided.',\n    assigned_partner: assignedPartner,\n    priority_tier: priority,\n    is_high_value: est >= 1000000,\n    received_at_eat: eatTime + ' EAT'\n  }\n}];"
+      },
+      "id": "node-qualify-lead",
+      "name": "Qualify Mandate & Assign Lead Partner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-high-value",
+              "leftValue": "={{ $json.is_high_value }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-if-high-value",
+      "name": "High-Value Mandate (>= KSh 1M)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.OWNER_ALERT_EMAIL || 'advisory@meridianeastafrica.co.ke' }}",
+        "subject": "={{ ($json.is_high_value ? '[P1 HIGH-VALUE] ' : '[NEW INQUIRY] ') + $json.ref_code + ' — ' + $json.company_name + ' (KSh ' + Number($json.estimated_ksh).toLocaleString() + ')' }}",
+        "emailType": "text",
+        "message": "={{ 'Meridian East Africa — New Corporate Mandate Inquiry\\n\\nReference: ' + $json.ref_code + '\\nPriority: ' + $json.priority_tier + '\\nAssigned Lead Partner: ' + $json.assigned_partner + '\\nOrganization: ' + $json.company_name + '\\nContact: ' + $json.contact_name + ' (' + $json.email + ' | ' + $json.phone + ')\\nPractice Area: ' + $json.practice_area + '\\nEstimated Mandate Value: KSh ' + Number($json.estimated_ksh).toLocaleString() + '\\nPreferred Slot: ' + $json.preferred_date + ' at ' + $json.preferred_slot + '\\nLogged At: ' + $json.received_at_eat + '\\n\\nBrief:\\n' + $json.brief + '\\n\\nReview in Executive CRM: https://corporate-sme-template.vercel.app/admin' }}",
+        "options": {}
+      },
+      "id": "node-gmail-alert",
+      "name": "Send Gmail Owner Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        980,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'qualified', ref_code: $json.ref_code, assigned_partner: $json.assigned_partner, priority_tier: $json.priority_tier, logged_at: $json.received_at_eat }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-webhook-response",
+      "name": "Return Qualification Receipt",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Meridian Consultation Webhook": {
+      "main": [
+        [
+          {
+            "node": "Qualify Mandate & Assign Lead Partner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualify Mandate & Assign Lead Partner": {
+      "main": [
+        [
+          {
+            "node": "High-Value Mandate (>= KSh 1M)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High-Value Mandate (>= KSh 1M)?": {
+      "main": [
+        [
+          {
+            "node": "Send Gmail Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Gmail Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Gmail Owner Alert": {
+      "main": [
+        [
+          {
+            "node": "Return Qualification Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Nairobi"
+  },
+  "tags": [
+    {
+      "name": "Origin Technologies"
+    },
+    {
+      "name": "Corporate SME"
+    }
+  ]
+}

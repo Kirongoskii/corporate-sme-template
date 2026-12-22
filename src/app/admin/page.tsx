@@ -335,17 +335,17 @@ export default function AdminDashboardPage() {
                       <td className="px-4 py-3.5 text-[#111827]">
                         {lead.practice_area}
                       </td>
-                      <td className="px-4 py-3.5 font-tabular text-[#4B5563]">
+                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap text-[#4B5563]">
                         {lead.preferred_date}
                         <span className="block text-[10px]">
                           {lead.preferred_slot}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 font-tabular font-medium text-[#111827]">
+                      <td className="px-4 py-3.5 font-tabular whitespace-nowrap font-medium text-[#111827]">
                         {formatKsh(lead.estimated_ksh)}
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="inline-block border border-[#9A7B4F]/40 bg-[#F8F7F4] px-2 py-0.5 font-tabular text-[10px] font-medium text-[#111827]">
+                        <span className="inline-block whitespace-nowrap border border-[#9A7B4F]/40 bg-[#F8F7F4] px-2 py-0.5 font-tabular text-[10px] font-medium text-[#111827]">
                           {lead.stage}
                         </span>
                       </td>
@@ -354,7 +354,7 @@ export default function AdminDashboardPage() {
                           type="button"
                           disabled={updatingId === lead.id}
                           onClick={() => advanceStage(lead)}
-                          className="inline-flex cursor-pointer items-center gap-1 border border-[#111827] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:bg-[#111827] hover:text-[#F8F7F4] disabled:opacity-40"
+                          className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-[#111827] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:bg-[#111827] hover:text-[#F8F7F4] disabled:opacity-40"
                         >
                           Advance
                           <ArrowRight className="h-3 w-3" />

@@ -354,7 +354,7 @@ function PortalContent() {
                     required
                     value={messageText}
                     onChange={(e) => setMessageText(e.target.value)}
-                    placeholder="Send a note or document confirmation to your partner…"
+                    placeholder="Write a note to your lead partner…"
                     className="flex-1 border border-[rgba(17,24,39,0.18)] bg-[#F8F7F4] px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#1B4332]"
                   />
                   <button

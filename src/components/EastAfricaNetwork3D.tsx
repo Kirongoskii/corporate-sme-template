@@ -9,18 +9,49 @@ interface EastAfricaNetwork3DProps {
   onSelectHub: (id: HubId) => void;
 }
 
-function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
-  const phi = (90 - lat) * (Math.PI / 180);
-  const theta = (lng + 180) * (Math.PI / 180);
-  const x = -radius * Math.sin(phi) * Math.cos(theta);
-  const z = radius * Math.sin(phi) * Math.sin(theta);
+// Sculptural regional projection centered on Nairobi (-1.29 deg, 36.82 deg).
+// Preserves authentic East African compass bearings while magnifying angular
+// spread (2.65x) so all 6 corridor hubs are unmistakably legible on the sphere.
+const CENTER_LAT = -1.29;
+const CENTER_LNG = 36.82;
+const REGIONAL_SPREAD = 2.65;
+
+function hubToSculpturalAngles(lat: number, lng: number) {
+  const sLat = Math.max(-52, Math.min(52, (lat - CENTER_LAT) * REGIONAL_SPREAD));
+  const sLng = (lng - CENTER_LNG) * REGIONAL_SPREAD;
+  return { sLat, sLng };
+}
+
+function sculpturalToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
+  const { sLat, sLng } = hubToSculpturalAngles(lat, lng);
+  const phi = (90 - sLat) * (Math.PI / 180);
+  const theta = sLng * (Math.PI / 180);
+  const x = radius * Math.sin(phi) * Math.sin(theta);
   const y = radius * Math.cos(phi);
+  const z = radius * Math.sin(phi) * Math.cos(theta);
   return new THREE.Vector3(x, y, z);
 }
 
-// Compute initial Y rotation so Nairobi (lng ~36.8°) faces the front camera (+Z)
-const INITIAL_ROT_Y = -((36.8 + 180) * (Math.PI / 180)) + Math.PI / 2 - 0.18;
-const INITIAL_ROT_X = 0.14;
+function formatCoords(lat: number, lng: number): string {
+  const latDeg = Math.floor(Math.abs(lat));
+  const latMin = Math.round((Math.abs(lat) - latDeg) * 60);
+  const latDir = lat < 0 ? "S" : "N";
+  const lngDeg = Math.floor(Math.abs(lng));
+  const lngMin = Math.round((Math.abs(lng) - lngDeg) * 60);
+  const lngDir = lng < 0 ? "W" : "E";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return pad(latDeg) + "°" + pad(latMin) + "'" + latDir + " · " + pad(lngDeg) + "°" + pad(lngMin) + "'" + lngDir;
+}
+
+const CORRIDOR_LINKS: [HubId, HubId, boolean][] = [
+  ["nairobi", "mombasa", true],
+  ["nairobi", "kampala", true],
+  ["nairobi", "kigali", true],
+  ["nairobi", "dar", true],
+  ["nairobi", "addis", true],
+  ["mombasa", "dar", false],
+  ["kampala", "kigali", false],
+];
 
 export default function EastAfricaNetwork3D({
   activeHubId,
@@ -29,11 +60,20 @@ export default function EastAfricaNetwork3D({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const activeHubRef = useRef<HubId>(activeHubId);
   const onSelectHubRef = useRef(onSelectHub);
+  const targetRotRef = useRef<{ x: number; y: number } | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const [hoveredHub, setHoveredHub] = useState<string | null>(null);
 
   useEffect(() => {
     activeHubRef.current = activeHubId;
+    const hub = REGIONAL_HUBS.find((h) => h.id === activeHubId);
+    if (hub) {
+      const { sLat, sLng } = hubToSculpturalAngles(hub.lat, hub.lng);
+      targetRotRef.current = {
+        y: (-(sLng * Math.PI) / 180) * 0.55,
+        x: ((sLat * Math.PI) / 180) * 0.42 + 0.08,
+      };
+    }
   }, [activeHubId]);
 
   useEffect(() => {
@@ -57,7 +97,7 @@ export default function EastAfricaNetwork3D({
     }
 
     const width = container.clientWidth || 440;
-    const height = container.clientHeight || 360;
+    const height = container.clientHeight || 260;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -65,47 +105,62 @@ export default function EastAfricaNetwork3D({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(0, 0.25, 4.35);
+    const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
+    camera.position.set(0, 0.16, 4.15);
     camera.lookAt(0, 0, 0);
 
-    // Restrained architectural lighting (warm key + cool rim)
-    const ambient = new THREE.AmbientLight(0xf8f7f4, 1.35);
+    const ambient = new THREE.AmbientLight(0xf3efe6, 1.15);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.4);
-    keyLight.position.set(4, 3, 5);
+    const keyLight = new THREE.DirectionalLight(0xfff4df, 1.65);
+    keyLight.position.set(4.5, 3.5, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x9fb8ad, 0.7);
-    rimLight.position.set(-4, -2, -3);
+    const rimLight = new THREE.DirectionalLight(0x6ee7b7, 0.75);
+    rimLight.position.set(-4.5, -1.5, -2.5);
     scene.add(rimLight);
 
+    const brassAccent = new THREE.PointLight(0xd4b47c, 0.9, 10);
+    brassAccent.position.set(1.8, 1.6, 3.2);
+    scene.add(brassAccent);
+
     const globeGroup = new THREE.Group();
-    globeGroup.rotation.y = INITIAL_ROT_Y;
-    globeGroup.rotation.x = INITIAL_ROT_X;
+    globeGroup.rotation.set(0.08, -0.06, 0);
     scene.add(globeGroup);
 
-    const RADIUS = 1.32;
+    const RADIUS = 1.28;
 
-    // 1. Matte brushed-slate architectural sphere core
-    const coreGeo = new THREE.SphereGeometry(RADIUS * 0.992, 48, 48);
+    // 1. Brushed obsidian-slate architectural sphere core
+    const coreGeo = new THREE.SphereGeometry(RADIUS * 0.985, 56, 56);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x16202c,
-      roughness: 0.78,
-      metalness: 0.18,
+      color: 0x131d28,
+      roughness: 0.62,
+      metalness: 0.28,
     });
-    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-    globeGroup.add(coreMesh);
+    globeGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
-    // 2. Subtle architectural graticule wireframe (latitude & longitude rings)
-    const graticuleMat = new THREE.LineBasicMaterial({
-      color: 0x64748b,
+    // 2. Subtle emerald-slate atmospheric rim shell
+    const rimGeo = new THREE.SphereGeometry(RADIUS * 1.022, 48, 48);
+    const rimMat = new THREE.MeshBasicMaterial({
+      color: 0x2d6a4f,
       transparent: true,
-      opacity: 0.26,
+      opacity: 0.09,
+      side: THREE.BackSide,
+    });
+    globeGroup.add(new THREE.Mesh(rimGeo, rimMat));
+
+    // 3. Precision architectural graticule
+    const graticuleMat = new THREE.LineBasicMaterial({
+      color: 0x94a3b8,
+      transparent: true,
+      opacity: 0.17,
+    });
+    const equatorMat = new THREE.LineBasicMaterial({
+      color: 0xc4a46f,
+      transparent: true,
+      opacity: 0.36,
     });
 
-    // Latitude circles
     for (let lat = -60; lat <= 60; lat += 20) {
       const r = RADIUS * Math.cos((lat * Math.PI) / 180);
       const y = RADIUS * Math.sin((lat * Math.PI) / 180);
@@ -115,205 +170,227 @@ export default function EastAfricaNetwork3D({
         pts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
       }
       const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      globeGroup.add(new THREE.Line(lineGeo, graticuleMat));
+      globeGroup.add(new THREE.Line(lineGeo, lat === 0 ? equatorMat : graticuleMat));
     }
 
-    // Longitude meridians
-    for (let lng = 0; lng < 180; lng += 20) {
-      const pts: THREE.Vector3[] = [];
+    for (let lng = 0; lng < 180; lng += 30) {
       const rad = (lng * Math.PI) / 180;
+      const pts: THREE.Vector3[] = [];
       for (let i = 0; i <= 72; i++) {
         const a = (i / 72) * Math.PI * 2;
-        const x = RADIUS * Math.cos(a) * Math.cos(rad);
-        const y = RADIUS * Math.sin(a);
-        const z = RADIUS * Math.cos(a) * Math.sin(rad);
-        pts.push(new THREE.Vector3(x, y, z));
+        pts.push(
+          new THREE.Vector3(
+            RADIUS * Math.cos(a) * Math.cos(rad),
+            RADIUS * Math.sin(a),
+            RADIUS * Math.cos(a) * Math.sin(rad)
+          )
+        );
       }
       const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
       globeGroup.add(new THREE.Line(lineGeo, graticuleMat));
     }
 
-    // 3. Sculptural brushed antique-brass orbital meridian rings
-    const brassRingGeo = new THREE.TorusGeometry(RADIUS * 1.14, 0.0055, 12, 120);
-    const brassRingMat = new THREE.MeshStandardMaterial({
-      color: 0x9a7b4f,
-      roughness: 0.35,
+    // 4. Sculptural brushed-brass armillary orbital rings
+    const armillary1Geo = new THREE.TorusGeometry(RADIUS * 1.19, 0.0045, 16, 128);
+    const armillary1Mat = new THREE.MeshStandardMaterial({
+      color: 0xc4a46f,
+      roughness: 0.3,
       metalness: 0.8,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.62,
     });
-    const brassRing = new THREE.Mesh(brassRingGeo, brassRingMat);
-    brassRing.rotation.x = Math.PI / 2 - 0.28;
-    brassRing.rotation.y = 0.22;
-    scene.add(brassRing);
+    const armillary1 = new THREE.Mesh(armillary1Geo, armillary1Mat);
+    armillary1.rotation.set(Math.PI * 0.42, 0.25, -0.18);
+    scene.add(armillary1);
 
-    const outerRingGeo = new THREE.TorusGeometry(RADIUS * 1.24, 0.003, 8, 120);
-    const outerRingMat = new THREE.MeshBasicMaterial({
-      color: 0x9a7b4f,
+    const armillary2Geo = new THREE.TorusGeometry(RADIUS * 1.29, 0.0028, 12, 128);
+    const armillary2Mat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      roughness: 0.45,
+      metalness: 0.6,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.35,
     });
-    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
-    outerRing.rotation.x = Math.PI / 2 + 0.35;
-    outerRing.rotation.z = 0.4;
-    scene.add(outerRing);
+    const armillary2 = new THREE.Mesh(armillary2Geo, armillary2Mat);
+    armillary2.rotation.set(Math.PI * 0.56, -0.35, 0.22);
+    scene.add(armillary2);
 
-    // 4. East Africa regional landmass contour dots (subtle sculptural relief)
-    const eaDotCoords: [number, number][] = [
-      [11, 41], [9, 39], [6, 37], [4, 35], [2, 34], [0, 32], [-1, 30], [-3, 29],
-      [-6, 31], [-8, 33], [-10, 36], [-10, 39], [-7, 39], [-4, 39.5], [-2, 41],
-      [2, 44], [5, 46], [8, 44], [10, 43], [1, 36], [-2, 36.8], [-3, 35],
-      [0.5, 35.5], [-1.5, 33.5], [-4.5, 34.5], [-5.5, 37], [3, 38], [6, 40],
-      [-2.5, 38], [1.5, 39], [-7.5, 36], [4.5, 33],
-    ];
-    const dotPositions: number[] = [];
-    for (const [lat, lng] of eaDotCoords) {
-      const v = latLngToVec3(lat, lng, RADIUS * 1.006);
-      dotPositions.push(v.x, v.y, v.z);
-    }
-    const dotsGeo = new THREE.BufferGeometry();
-    dotsGeo.setAttribute("position", new THREE.Float32BufferAttribute(dotPositions, 3));
-    const dotsMat = new THREE.PointsMaterial({
-      color: 0xc4a46f,
-      size: 0.032,
-      transparent: true,
-      opacity: 0.55,
-    });
-    globeGroup.add(new THREE.Points(dotsGeo, dotsMat));
-
-    // 5. Hub nodes + interactive hit targets
+    // 5. Hub positions, vertical architectural pin spires, nodes & pulsing reticles
+    const hubVecs = new Map<HubId, THREE.Vector3>();
     const hubMeshes: {
       hub: RegionalHub;
-      mesh: THREE.Mesh;
-      ring: THREE.Mesh;
       hitMesh: THREE.Mesh;
-      pos: THREE.Vector3;
+      coreMesh: THREE.Mesh;
+      outerRing: THREE.Mesh;
+      pulseRing: THREE.Mesh;
+      spireMat: THREE.LineBasicMaterial;
     }[] = [];
 
-    const hitTargets: THREE.Object3D[] = [];
-
     for (const hub of REGIONAL_HUBS) {
-      const pos = latLngToVec3(hub.lat, hub.lng, RADIUS * 1.018);
+      const surfacePos = sculpturalToVec3(hub.lat, hub.lng, RADIUS * 1.005);
+      const normal = surfacePos.clone().normalize();
+      const spireHeight = hub.isHq ? 0.14 : 0.085;
+      const tipPos = normal.clone().multiplyScalar(RADIUS + spireHeight);
+      hubVecs.set(hub.id, tipPos);
 
-      const nodeGeo = new THREE.SphereGeometry(hub.isHq ? 0.052 : 0.038, 20, 20);
-      const nodeMat = new THREE.MeshStandardMaterial({
-        color: hub.isHq ? 0x2d6a4f : 0xc4a46f,
-        emissive: hub.isHq ? 0x1b4332 : 0x5c4728,
-        emissiveIntensity: 0.45,
-        roughness: 0.3,
-        metalness: 0.6,
-      });
-      const mesh = new THREE.Mesh(nodeGeo, nodeMat);
-      mesh.position.copy(pos);
-      globeGroup.add(mesh);
-
-      // Subtle architectural ring aligned to sphere normal
-      const ringGeo = new THREE.RingGeometry(
-        hub.isHq ? 0.072 : 0.055,
-        hub.isHq ? 0.088 : 0.068,
-        32
-      );
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: hub.isHq ? 0x6ee7b7 : 0xc4a46f,
-        side: THREE.DoubleSide,
+      const spireGeo = new THREE.BufferGeometry().setFromPoints([surfacePos, tipPos]);
+      const spireMat = new THREE.LineBasicMaterial({
+        color: hub.isHq ? 0xe5c98b : 0x94a3b8,
         transparent: true,
-        opacity: 0.85,
+        opacity: hub.isHq ? 0.9 : 0.55,
       });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.position.copy(pos.clone().multiplyScalar(1.008));
-      ring.lookAt(pos.clone().multiplyScalar(2));
-      globeGroup.add(ring);
+      globeGroup.add(new THREE.Line(spireGeo, spireMat));
 
-      // Invisible larger sphere for comfortable click/hover raycasting
-      const hitGeo = new THREE.SphereGeometry(0.11, 12, 12);
-      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-      const hitMesh = new THREE.Mesh(hitGeo, hitMat);
-      hitMesh.position.copy(pos);
-      hitMesh.userData = { hubId: hub.id, hubName: hub.name };
-      globeGroup.add(hitMesh);
-      hitTargets.push(hitMesh);
-
-      hubMeshes.push({ hub, mesh, ring, hitMesh, pos });
-    }
-
-    // 6. Smooth geodesic arcs from Nairobi HQ to the 5 regional hubs + traveling brass pulses
-    const hqPos = hubMeshes.find((h) => h.hub.isHq)!.pos;
-    const corridorPulses: { curve: THREE.QuadraticBezierCurve3; dot: THREE.Mesh; speed: number; offset: number }[] = [];
-
-    for (let idx = 0; idx < hubMeshes.length; idx++) {
-      const target = hubMeshes[idx];
-      if (target.hub.isHq) continue;
-
-      const mid = hqPos
-        .clone()
-        .add(target.pos)
-        .multiplyScalar(0.5)
-        .normalize()
-        .multiplyScalar(RADIUS * 1.18);
-
-      const curve = new THREE.QuadraticBezierCurve3(hqPos, mid, target.pos);
-      const arcPts = curve.getPoints(48);
-      const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts);
-      const arcMat = new THREE.LineBasicMaterial({
+      const baseGeo = new THREE.RingGeometry(0.018, 0.032, 24);
+      const baseMat = new THREE.MeshBasicMaterial({
         color: 0xc4a46f,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.45,
+        side: THREE.DoubleSide,
       });
-      globeGroup.add(new THREE.Line(arcGeo, arcMat));
+      const baseDisc = new THREE.Mesh(baseGeo, baseMat);
+      baseDisc.position.copy(surfacePos.clone().multiplyScalar(1.004));
+      baseDisc.lookAt(normal.clone().multiplyScalar(3));
+      globeGroup.add(baseDisc);
 
-      const pulseGeo = new THREE.SphereGeometry(0.02, 10, 10);
+      const nodeGeo = new THREE.SphereGeometry(hub.isHq ? 0.056 : 0.038, 24, 24);
+      const nodeMat = new THREE.MeshStandardMaterial({
+        color: hub.isHq ? 0x2d6a4f : 0xe5c98b,
+        emissive: hub.isHq ? 0x1b4332 : 0x9a7b4f,
+        emissiveIntensity: hub.isHq ? 0.7 : 0.45,
+        roughness: 0.25,
+        metalness: 0.5,
+      });
+      const coreMesh = new THREE.Mesh(nodeGeo, nodeMat);
+      coreMesh.position.copy(tipPos);
+      globeGroup.add(coreMesh);
+
+      const outerGeo = new THREE.RingGeometry(
+        hub.isHq ? 0.075 : 0.055,
+        hub.isHq ? 0.092 : 0.068,
+        32
+      );
+      const outerMat = new THREE.MeshBasicMaterial({
+        color: 0xe5c98b,
+        transparent: true,
+        opacity: 0.75,
+        side: THREE.DoubleSide,
+      });
+      const outerRing = new THREE.Mesh(outerGeo, outerMat);
+      outerRing.position.copy(tipPos.clone().addScaledVector(normal, 0.004));
+      outerRing.lookAt(normal.clone().multiplyScalar(5));
+      globeGroup.add(outerRing);
+
+      const pulseGeo = new THREE.RingGeometry(0.06, 0.074, 32);
       const pulseMat = new THREE.MeshBasicMaterial({
-        color: 0xf5e6c8,
+        color: 0x6ee7b7,
+        transparent: true,
+        opacity: 0.5,
+        side: THREE.DoubleSide,
       });
-      const dot = new THREE.Mesh(pulseGeo, pulseMat);
-      globeGroup.add(dot);
-      corridorPulses.push({
-        curve,
-        dot,
-        speed: 0.24 + (idx % 3) * 0.06,
-        offset: idx * 0.21,
-      });
+      const pulseRing = new THREE.Mesh(pulseGeo, pulseMat);
+      pulseRing.position.copy(tipPos.clone().addScaledVector(normal, 0.006));
+      pulseRing.lookAt(normal.clone().multiplyScalar(5));
+      globeGroup.add(pulseRing);
+
+      const hitGeo = new THREE.SphereGeometry(0.14, 12, 12);
+      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+      const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+      hitMesh.position.copy(tipPos);
+      hitMesh.userData = { hubId: hub.id, hubName: hub.name };
+      globeGroup.add(hitMesh);
+
+      hubMeshes.push({ hub, hitMesh, coreMesh, outerRing, pulseRing, spireMat });
     }
 
-    // Drag-to-rotate + raycasting interaction
-    let isDragging = false;
-    let dragMoved = false;
-    let prevX = 0;
-    let prevY = 0;
-    let velX = 0;
-    let velY = 0;
+    // 6. Elevated geodesic corridor arcs + continuous animated trade-pulse particles
+    const corridorCurves: {
+      from: HubId;
+      to: HubId;
+      curve: THREE.QuadraticBezierCurve3;
+      lineMat: THREE.LineBasicMaterial;
+      pulseMesh: THREE.Mesh;
+      speed: number;
+      phase: number;
+      primary: boolean;
+    }[] = [];
+
+    CORRIDOR_LINKS.forEach(([fromId, toId, primary], idx) => {
+      const p1 = hubVecs.get(fromId);
+      const p2 = hubVecs.get(toId);
+      if (!p1 || !p2) return;
+
+      const mid = p1.clone().add(p2).multiplyScalar(0.5);
+      const dist = p1.distanceTo(p2);
+      mid.normalize().multiplyScalar(RADIUS + 0.22 + dist * 0.26);
+
+      const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+      const points = curve.getPoints(48);
+      const arcGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: primary ? 0xd4b47c : 0x64748b,
+        transparent: true,
+        opacity: primary ? 0.65 : 0.32,
+      });
+      globeGroup.add(new THREE.Line(arcGeo, lineMat));
+
+      const pulseGeo = new THREE.SphereGeometry(primary ? 0.022 : 0.016, 12, 12);
+      const pulseMat = new THREE.MeshBasicMaterial({
+        color: primary ? 0xf5e6c4 : 0x6ee7b7,
+      });
+      const pulseMesh = new THREE.Mesh(pulseGeo, pulseMat);
+      globeGroup.add(pulseMesh);
+
+      corridorCurves.push({
+        from: fromId,
+        to: toId,
+        curve,
+        lineMat,
+        pulseMesh,
+        speed: primary ? 0.24 + (idx % 3) * 0.04 : 0.18,
+        phase: (idx * 0.19) % 1,
+        primary,
+      });
+    });
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    let isDragging = false;
+    let movedDist = 0;
+    let prevX = 0;
+    let prevY = 0;
+    let velY = 0;
+    let velX = 0;
 
-    const updatePointer = (clientX: number, clientY: number) => {
+    const getPointerCoords = (e: PointerEvent) => {
       const rect = renderer!.domElement.getBoundingClientRect();
-      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     };
 
     const onPointerDown = (e: PointerEvent) => {
       isDragging = true;
-      dragMoved = false;
+      movedDist = 0;
       prevX = e.clientX;
       prevY = e.clientY;
+      targetRotRef.current = null;
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      updatePointer(e.clientX, e.clientY);
       if (isDragging) {
         const dx = e.clientX - prevX;
         const dy = e.clientY - prevY;
-        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
-        velY = dx * 0.0065;
-        velX = dy * 0.0045;
-        globeGroup.rotation.y += velY;
-        globeGroup.rotation.x = Math.max(-0.55, Math.min(0.65, globeGroup.rotation.x + velX));
+        movedDist += Math.abs(dx) + Math.abs(dy);
+        globeGroup.rotation.y += dx * 0.006;
+        globeGroup.rotation.x = Math.max(-0.65, Math.min(0.65, globeGroup.rotation.x + dy * 0.0045));
+        velY = dx * 0.0005;
+        velX = dy * 0.0004;
         prevX = e.clientX;
         prevY = e.clientY;
       } else {
+        getPointerCoords(e);
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(hitTargets, false);
+        const hits = raycaster.intersectObjects(hubMeshes.map((h) => h.hitMesh));
         if (hits.length > 0) {
           const name = hits[0].object.userData.hubName as string;
           setHoveredHub(name);
@@ -326,10 +403,10 @@ export default function EastAfricaNetwork3D({
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (!dragMoved) {
-        updatePointer(e.clientX, e.clientY);
+      if (isDragging && movedDist < 6) {
+        getPointerCoords(e);
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(hitTargets, false);
+        const hits = raycaster.intersectObjects(hubMeshes.map((h) => h.hitMesh));
         if (hits.length > 0) {
           const hubId = hits[0].object.userData.hubId as HubId;
           onSelectHubRef.current(hubId);
@@ -344,136 +421,155 @@ export default function EastAfricaNetwork3D({
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
 
-    const onResize = () => {
-      if (!container || !renderer) return;
-      const w = container.clientWidth || 440;
-      const h = container.clientHeight || 360;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    };
-    window.addEventListener("resize", onResize);
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = Math.max(200, Math.floor(entry.contentRect.width));
+        const h = Math.max(180, Math.floor(entry.contentRect.height));
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer!.setSize(w, h);
+      }
+    });
+    ro.observe(container);
 
-    // Animation loop (always runs regardless of OS reduced-motion setting)
-    let animId = 0;
+    // Continuous animation loop (intentionally runs regardless of prefers-reduced-motion)
+    let rafId = 0;
     const clock = new THREE.Clock();
 
     const animate = () => {
-      animId = requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
+      const activeId = activeHubRef.current;
 
       if (!isDragging) {
-        globeGroup.rotation.y += velY;
-        globeGroup.rotation.x = Math.max(-0.55, Math.min(0.65, globeGroup.rotation.x + velX));
-        velX *= 0.92;
-        velY *= 0.92;
-        // Gentle sculptural sway around East Africa so the 6 hubs stay framed
-        globeGroup.rotation.y += Math.sin(t * 0.35) * 0.00055;
-      }
-
-      brassRing.rotation.z = t * 0.06;
-      outerRing.rotation.z = -t * 0.04;
-
-      // Update active hub highlight & subtle ring pulse
-      const currentActive = activeHubRef.current;
-      for (const item of hubMeshes) {
-        const isActive = item.hub.id === currentActive;
-        const mat = item.mesh.material as THREE.MeshStandardMaterial;
-        const rMat = item.ring.material as THREE.MeshBasicMaterial;
-        if (isActive) {
-          const pulse = 1 + Math.sin(t * 3.4) * 0.24;
-          item.ring.scale.set(pulse, pulse, 1);
-          rMat.opacity = 0.95;
-          rMat.color.setHex(0xe5c88f);
-          mat.emissiveIntensity = 0.85;
-          item.mesh.scale.setScalar(1.22);
+        if (targetRotRef.current) {
+          globeGroup.rotation.y += (targetRotRef.current.y - globeGroup.rotation.y) * 0.055;
+          globeGroup.rotation.x += (targetRotRef.current.x - globeGroup.rotation.x) * 0.055;
+          globeGroup.rotation.y += Math.sin(t * 0.45) * 0.00045;
         } else {
-          item.ring.scale.set(1, 1, 1);
-          rMat.opacity = 0.42;
-          rMat.color.setHex(item.hub.isHq ? 0x6ee7b7 : 0xc4a46f);
-          mat.emissiveIntensity = 0.38;
-          item.mesh.scale.setScalar(1);
+          globeGroup.rotation.y += 0.0014 + velY;
+          globeGroup.rotation.x = Math.max(-0.6, Math.min(0.6, globeGroup.rotation.x + velX));
+          velY *= 0.94;
+          velX *= 0.94;
         }
       }
 
-      // Move antique-brass trade signals along each corridor arc
-      for (const p of corridorPulses) {
-        const u = (t * p.speed + p.offset) % 1;
-        p.dot.position.copy(p.curve.getPoint(u));
+      armillary1.rotation.z = -0.18 + Math.sin(t * 0.25) * 0.06;
+      armillary2.rotation.z = 0.22 - t * 0.04;
+
+      for (const item of hubMeshes) {
+        const isActive = item.hub.id === activeId;
+        const mat = item.coreMesh.material as THREE.MeshStandardMaterial;
+        const outerMat = item.outerRing.material as THREE.MeshBasicMaterial;
+        const pulseMat = item.pulseRing.material as THREE.MeshBasicMaterial;
+
+        const targetScale = isActive ? 1.38 : 1.0;
+        item.coreMesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.12);
+
+        if (isActive) {
+          mat.color.setHex(0x34d399);
+          mat.emissive.setHex(0x1b4332);
+          mat.emissiveIntensity = 1.1;
+          outerMat.color.setHex(0xf5e6c4);
+          outerMat.opacity = 0.95;
+          item.spireMat.opacity = 1.0;
+
+          const wave = (t * 0.85) % 1;
+          const pScale = 1 + wave * 2.1;
+          item.pulseRing.scale.set(pScale, pScale, 1);
+          pulseMat.opacity = (1 - wave) * 0.7;
+          item.pulseRing.visible = true;
+        } else {
+          mat.color.setHex(item.hub.isHq ? 0x2d6a4f : 0xd4b47c);
+          mat.emissive.setHex(item.hub.isHq ? 0x1b4332 : 0x7c5e34);
+          mat.emissiveIntensity = 0.45;
+          outerMat.color.setHex(0xc4a46f);
+          outerMat.opacity = 0.45;
+          item.spireMat.opacity = 0.55;
+          item.pulseRing.visible = false;
+        }
+      }
+
+      for (const c of corridorCurves) {
+        const connected = c.from === activeId || c.to === activeId;
+        c.lineMat.opacity = connected ? 0.92 : c.primary ? 0.42 : 0.22;
+        c.lineMat.color.setHex(connected ? 0xe5c98b : c.primary ? 0x9a7b4f : 0x64748b);
+
+        const u = (t * c.speed + c.phase) % 1;
+        c.curve.getPointAt(u, c.pulseMesh.position);
+        const s = connected ? 1.25 : 0.85;
+        c.pulseMesh.scale.set(s, s, s);
       }
 
       renderer!.render(scene, camera);
     };
+
     animate();
 
     return () => {
-      cancelAnimationFrame(animId);
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
       domEl.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("resize", onResize);
       renderer?.dispose();
     };
   }, []);
 
   const activeHub =
-    REGIONAL_HUBS.find((h) => h.id === activeHubId) || REGIONAL_HUBS[0];
+    REGIONAL_HUBS.find((h) => h.id === activeHubId) ?? REGIONAL_HUBS[0];
 
   return (
-    <div className="relative flex flex-col border border-[rgba(17,24,39,0.14)] bg-[#111827] text-[#F8F7F4]">
-      {/* Top architectural coordinate bar */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-[11px] tracking-[0.14em] uppercase">
-        <span className="font-tabular text-[#C4A46F]">
-          EAC CORRIDOR NETWORK · 3D
+    <div className="relative flex flex-col border border-[rgba(17,24,39,0.16)] bg-[#0E1722] text-[#F8F7F4]">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-2.5 sm:px-4">
+        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.14em] text-[#C4A46F] uppercase sm:text-[11px]">
+          EAC Corridor · 3D
         </span>
-        <span className="font-tabular text-white/60">
-          {hoveredHub ? `Inspect: ${hoveredHub}` : "01°17'S · 36°49'E"}
+        <span className="font-tabular whitespace-nowrap text-[10px] tracking-[0.1em] text-white/60 sm:text-[11px]">
+          {formatCoords(activeHub.lat, activeHub.lng)}
         </span>
       </div>
 
-      {/* 3D Canvas or Architectural SVG Fallback */}
-      <div className="relative h-[220px] w-full sm:h-[228px]">
-        {!webglFailed ? (
-          <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D East African trade corridor globe" />
+      <div className="relative h-[225px] w-full sm:h-[250px] lg:h-[245px]">
+        {webglFailed ? (
+          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+            <p className="font-editorial text-xl text-[#F8F7F4]">
+              East African Corridor Network
+            </p>
+            <p className="mt-1 text-xs text-white/65">
+              Nairobi HQ · Mombasa · Kigali · Kampala · Dar es Salaam · Addis Ababa
+            </p>
+          </div>
         ) : (
-          <svg
-            viewBox="0 0 420 280"
-            className="h-full w-full p-4"
-            role="img"
-            aria-label="East African regional advisory corridors"
-          >
-            <circle cx="210" cy="140" r="108" fill="#16202C" stroke="#9A7B4F" strokeOpacity="0.45" />
-            <ellipse cx="210" cy="140" rx="108" ry="38" fill="none" stroke="#64748B" strokeOpacity="0.3" />
-            <ellipse cx="210" cy="140" rx="44" ry="108" fill="none" stroke="#64748B" strokeOpacity="0.3" />
-            <line x1="218" y1="138" x2="256" y2="176" stroke="#C4A46F" strokeWidth="1.2" />
-            <line x1="218" y1="138" x2="152" y2="146" stroke="#C4A46F" strokeWidth="1.2" />
-            <line x1="218" y1="138" x2="174" y2="112" stroke="#C4A46F" strokeWidth="1.2" />
-            <line x1="218" y1="138" x2="246" y2="206" stroke="#C4A46F" strokeWidth="1.2" />
-            <line x1="218" y1="138" x2="230" y2="62" stroke="#C4A46F" strokeWidth="1.2" />
-            <circle cx="218" cy="138" r="6" fill="#2D6A4F" stroke="#F8F7F4" strokeWidth="1.5" />
-          </svg>
+          <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D East African corridor network" />
         )}
 
-        <div className="pointer-events-none absolute bottom-2.5 left-4 text-[10px] tracking-[0.12em] text-white/50 uppercase">
+        {hoveredHub && (
+          <div className="pointer-events-none absolute top-3 left-3 border border-[#C4A46F]/50 bg-[#0E1722]/90 px-2.5 py-1 font-tabular text-[10px] tracking-[0.1em] text-[#F8F7F4] uppercase">
+            {hoveredHub}
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute bottom-2.5 left-3.5 font-tabular text-[9px] tracking-[0.12em] text-white/45 uppercase sm:text-[10px]">
           Drag to rotate · Select any hub
         </div>
       </div>
 
-      {/* Synced Regional Hub Selector + Live Practice Readout */}
-      <div className="border-t border-white/10 bg-[#0D131E] px-4 py-2.5">
+      <div className="border-t border-white/10 px-3.5 py-3 sm:px-4">
         <div className="flex flex-wrap gap-1.5">
           {REGIONAL_HUBS.map((hub) => {
-            const isSelected = hub.id === activeHubId;
+            const active = hub.id === activeHubId;
             return (
               <button
                 key={hub.id}
                 type="button"
                 onClick={() => onSelectHub(hub.id)}
-                className={`cursor-pointer border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                  isSelected
+                className={
+                  "cursor-pointer border px-2.5 py-1 text-[11px] font-medium transition-colors " +
+                  (active
                     ? "border-[#C4A46F] bg-[#1B4332] text-[#F8F7F4]"
-                    : "border-white/15 bg-transparent text-white/70 hover:border-white/40 hover:text-white"
-                }`}
+                    : "border-white/15 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white")
+                }
               >
                 {hub.name}
               </button>
@@ -481,22 +577,22 @@ export default function EastAfricaNetwork3D({
           })}
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2 border-t border-white/10 pt-2.5 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div>
-            <p className="text-[11px] tracking-[0.12em] text-[#C4A46F] uppercase">
+        <div className="mt-3 flex items-end justify-between gap-4 border-t border-white/10 pt-3">
+          <div className="min-w-0">
+            <p className="font-tabular text-[10px] tracking-[0.12em] text-[#C4A46F] uppercase">
               {activeHub.country} · {activeHub.role}
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-white/85">
+            <p className="mt-1 text-xs leading-snug text-white/90 sm:text-[13px]">
               {activeHub.focus}
             </p>
           </div>
-          <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
-            <span className="font-tabular text-lg font-medium text-[#F8F7F4]">
+          <div className="shrink-0 text-right">
+            <p className="font-tabular text-xl leading-none font-semibold text-white">
               {activeHub.activeClients}
-            </span>
-            <span className="text-[10px] tracking-[0.12em] text-white/55 uppercase">
+            </p>
+            <p className="mt-1 font-tabular whitespace-nowrap text-[9px] tracking-[0.12em] text-white/55 uppercase">
               Active Mandates
-            </span>
+            </p>
           </div>
         </div>
       </div>
