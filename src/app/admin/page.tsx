@@ -170,7 +170,7 @@ export default function AdminDashboardPage() {
               <span className="font-tabular text-[11px] tracking-[0.16em] text-[#9A7B4F] uppercase">
                 Executive CRM &amp; Pipeline Operations
               </span>
-              <span className="border border-[#1B4332]/30 bg-[#1B4332]/10 px-2 py-0.5 font-tabular text-[10px] text-[#1B4332]">
+              <span className="shrink-0 whitespace-nowrap border border-[#1B4332]/30 bg-[#1B4332]/10 px-2 py-0.5 font-tabular text-[10px] text-[#1B4332]">
                 Live Demo · Supabase
               </span>
             </div>
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
 
         {/* 4 Live KPI Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="border border-[rgba(17,24,39,0.14)] bg-white p-5">
+          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4B5563]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Total Leads</span>
               <Users className="h-4 w-4 text-[#9A7B4F]" />
@@ -211,7 +211,7 @@ export default function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="border border-[rgba(17,24,39,0.14)] bg-white p-5">
+          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4B5563]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Discovery Queue</span>
               <Calendar className="h-4 w-4 text-[#9A7B4F]" />
@@ -221,17 +221,17 @@ export default function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="border border-[rgba(17,24,39,0.14)] bg-white p-5">
+          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4B5563]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Pipeline Value</span>
               <TrendingUp className="h-4 w-4 text-[#1B4332]" />
             </div>
-            <p className="mt-2 whitespace-nowrap font-tabular text-xl font-semibold text-[#1B4332] sm:text-2xl">
+            <p className="mt-2 whitespace-nowrap font-tabular text-[15px] font-semibold text-[#1B4332] sm:text-xl lg:text-2xl">
               {formatKsh(totalPipelineKsh)}
             </p>
           </div>
 
-          <div className="border border-[rgba(17,24,39,0.14)] bg-white p-5">
+          <div className="min-w-0 border border-[rgba(17,24,39,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4B5563]">
               <span className="text-[11px] tracking-[0.1em] uppercase">Active Engagements</span>
               <Briefcase className="h-4 w-4 text-[#9A7B4F]" />
@@ -321,7 +321,7 @@ export default function AdminDashboardPage() {
                 <tbody className="divide-y divide-[rgba(17,24,39,0.1)]">
                   {filteredLeads.map((lead) => (
                     <tr key={lead.id} className="hover:bg-[#F8F7F4]">
-                      <td className="px-4 py-3.5 font-tabular font-medium text-[#1B4332]">
+                      <td className="whitespace-nowrap px-4 py-3.5 font-tabular font-medium text-[#1B4332]">
                         {lead.ref_code}
                       </td>
                       <td className="px-4 py-3.5">
