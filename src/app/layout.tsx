@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import {
-  Instrument_Serif,
+  Plus_Jakarta_Sans,
   IBM_Plex_Sans,
 } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   variable: "--font-instrument-serif",
   display: "swap",
 });
@@ -22,7 +21,7 @@ const plusJakarta = IBM_Plex_Sans({
 
 
 export const metadata: Metadata = {
-  title: "Meridian East Africa | Corporate Advisory, Regulatory Strategy & AI Operations",
+  title: "Corporate & regulatory advisory in Nairobi, Kenya | Meridian East Africa",
   description:
     "Nairobi-based corporate advisory, KRA/EAC regulatory strategy, capital structuring, and digital workflow transformation for East African SMEs and enterprise groups.",
   keywords: [
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Meridian East Africa — Corporate Advisory & Digital Operations",
     description:
-      "Independent strategic advisory, regulatory architecture, and AI operations for East African enterprise. Delta Corner, Westlands, Nairobi.",
+      "Independent corporate advisory, tax and regulatory strategy, and operations consulting for East African businesses. Delta Corner, Westlands, Nairobi.",
     type: "website",
     locale: "en_KE",
   },

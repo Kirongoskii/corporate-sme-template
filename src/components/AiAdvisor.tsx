@@ -210,7 +210,7 @@ export default function AiAdvisor({
 
           {loading && (
             <div className="inline-flex items-center gap-2 border border-[rgba(13,13,13,0.12)] bg-white px-3.5 py-2 text-xs text-[#4A4E57]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#1D3E8A]" />
+              
               Reviewing Meridian practice benchmarks…
             </div>
           )}

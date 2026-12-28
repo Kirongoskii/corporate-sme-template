@@ -121,7 +121,7 @@ export default function HomeClient() {
     setBrief(
       `Scoped via Estimator: ${estimate.practiceTitle} for ${estTeamSize} staff (${estimate.durationLabel}). Range: ${formatKsh(estimate.minKsh)} – ${formatKsh(estimate.maxKsh)}${
         estAiRetainer
-          ? ` + AI Operations Retainer (${formatKsh(estimate.retainerMonthlyKsh)}/mo)`
+          ? ` + Operations & Compliance Retainer (${formatKsh(estimate.retainerMonthlyKsh)}/mo)`
           : ""
       }.`
     );
@@ -203,66 +203,21 @@ export default function HomeClient() {
               {/* Left 7 Columns — Monumental Editorial Headline + Metrics Strip */}
               <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-10 lg:pr-10 xl:py-14">
                 <div>
-                  <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.02em] text-[#0D0D0D] sm:text-[58px] lg:text-[54px] xl:text-[68px]">
-                    Clear advice for growing East African businesses.
+                  <p className="mb-3 text-[13px] font-semibold text-[#1D3E8A]">
+                    Delta Corner, Westlands · Nairobi
+                  </p>
+                  <h1 className="animate-editorial-in font-editorial text-[38px] leading-[1.06] tracking-[-0.03em] text-[#0D0D0D] sm:text-[50px] lg:text-[52px] xl:text-[58px]">
+                    Practical tax, regulatory and growth advice for East African businesses.
                   </h1>
 
-                  <p className="animate-editorial-delay-1 mt-4 max-w-xl text-[15px] leading-[1.6] text-[#2A2D34] sm:text-[16px]">
-                    Meridian East Africa helps boards, management teams and investors with tax,
-                    regional expansion, funding and day-to-day operations across six cities.
+                  <p className="animate-editorial-delay-1 mt-5 max-w-xl text-[15px] leading-[1.65] text-[#2A2D34] sm:text-[16.5px]">
+                    Meridian East Africa works with boards, founders and investors across Nairobi, Mombasa, Kigali, Kampala, Dar es Salaam and Addis Ababa — with a senior partner replying within 48 hours.
                   </p>
 
-                  <div className="animate-editorial-delay-1 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <a href="#consult" className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-[14px] font-medium text-[#F9F8F5] transition-colors hover:bg-[#142D69]">
+                  <div className="animate-editorial-delay-1 mt-7">
+                    <a href="#consult" className="inline-flex items-center gap-2 bg-[#1D3E8A] px-6 py-3.5 text-[14px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69]">
                       Book a consultation <ArrowRight className="h-4 w-4" />
                     </a>
-                    <a href="#practices" className="border-b border-[#0D0D0D]/40 pb-0.5 text-[14px] font-medium text-[#0D0D0D] hover:border-[#1D3E8A] hover:text-[#1D3E8A]">
-                      See our services
-                    </a>
-                  </div>
-                </div>
-
-                {/* Horizontal 1px-Divided 3-Column Tabular Metrics Strip */}
-                <div className="animate-editorial-delay-2 mt-8 border-t border-[rgba(13,13,13,0.22)] pt-4">
-                  <div className="grid grid-cols-3 divide-x divide-[rgba(13,13,13,0.16)]">
-                    <div className="pr-3 sm:pr-4">
-                      <div className="flex items-center gap-1.5">
-                        <MapPin className="h-5 w-5 shrink-0 fill-[#1D3E8A]/15 text-[#1D3E8A]" />
-                        <span className="font-editorial text-[30px] leading-none text-[#0D0D0D] sm:text-[34px]">
-                          6
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
-                        Cities
-                      </p>
-                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
-                        Nairobi · Mombasa · Kigali · Kampala · Dar es Salaam · Addis Ababa
-                      </p>
-                    </div>
-
-                    <div className="px-3 sm:px-4">
-                      <span className="block font-editorial text-[26px] leading-none text-[#0D0D0D] sm:text-[34px]">
-                        KSh 14B+
-                      </span>
-                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
-                        Advised
-                      </p>
-                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
-                        2021–2026 in deals and projects
-                      </p>
-                    </div>
-
-                    <div className="pl-3 sm:pl-4">
-                      <span className="block font-editorial text-[30px] leading-none text-[#0D0D0D] sm:text-[34px]">
-                        48h
-                      </span>
-                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
-                        Reply time
-                      </p>
-                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
-                        First response from a partner
-                      </p>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -749,10 +704,10 @@ export default function HomeClient() {
                 <div className="flex items-center justify-between gap-4 border-t border-[rgba(13,13,13,0.14)] pt-5">
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Include AI Workflow &amp; Compliance Retainer
+                      Include Ongoing Workflow &amp; Compliance Retainer
                     </p>
                     <p className="mt-0.5 text-[12px] text-[#4A4E57]">
-                      Automated KRA eTIMS checks, automatic executive summaries, and an AI assistant for enquiries.
+                      Monthly KRA eTIMS compliance checks, board summaries, and dedicated client support.
                     </p>
                   </div>
                   <button
