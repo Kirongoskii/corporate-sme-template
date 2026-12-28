@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -145,8 +145,39 @@ export default function HomeClient() {
     }
   };
 
+  const consultStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateConsultStep1 = (): boolean => {
+    const container = consultStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceConsultStep = () => {
+    if (validateConsultStep1()) setConsultStep(2);
+  };
+
   const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (consultStep === 1) {
+      advanceConsultStep();
+      return;
+    }
+    if (!validateConsultStep1()) {
+      setConsultStep(1);
+      setTimeout(() => validateConsultStep1(), 0);
+      return;
+    }
     setSubmitError(null);
     setSubmitting(true);
 
@@ -843,46 +874,71 @@ export default function HomeClient() {
                     </div>
 
                     <p className="text-sm leading-relaxed text-[#4A4E57]">
-                      Thank you. Your inquiry for{" "}
+                      Your brief for{" "}
                       <strong className="text-[#0D0D0D]">{confirmation.company_name}</strong>{" "}
-                      has been received for{" "}
+                      is logged for{" "}
                       <strong className="text-[#0D0D0D]">
                         {confirmation.preferred_date} ({confirmation.preferred_slot})
                       </strong>
-                      . A managing partner will respond within 48 hours.
+                      .
                     </p>
+
+                    <div className="border border-[rgba(13,13,13,0.12)] bg-[#F9F8F5] p-4 text-[13px] leading-relaxed text-[#4A4E57]">
+                      <p className="font-semibold text-[#0D0D0D]">What happens next</p>
+                      <ul className="mt-1.5 space-y-1">
+                        <li>1. Keep reference <strong className="font-tabular text-[#0D0D0D]">{confirmation.ref_code}</strong> for your records.</li>
+                        <li>2. A managing partner will review your brief and respond within 48 hours.</li>
+                        <li>3. For immediate scheduling confirmation, message our Westlands WhatsApp Desk below.</li>
+                      </ul>
+                    </div>
 
                     <div className="flex flex-wrap gap-3 border-t border-[rgba(13,13,13,0.12)] pt-5">
                       <a
                         href={confirmation.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69]"
+                        className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-all hover:bg-[#142D69] active:scale-[0.98]"
                       >
                         <span>Confirm via Westlands WhatsApp Desk</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                       <button
                         type="button"
-                        onClick={() => setConfirmation(null)}
-                        className="cursor-pointer border border-[rgba(13,13,13,0.2)] px-4 py-3 text-[13px] font-semibold text-[#0D0D0D] hover:border-[#1D3E8A]"
+                        onClick={() => { setConfirmation(null); setConsultStep(1); }}
+                        className="cursor-pointer border border-[rgba(13,13,13,0.2)] px-4 py-3 text-[13px] font-semibold text-[#0D0D0D] transition-all hover:border-[#1D3E8A] active:scale-[0.98]"
                       >
                         Submit Another Brief
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmitLead} className="space-y-5">
+                  <form
+                    onSubmit={handleSubmitLead}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && consultStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                        e.preventDefault();
+                        advanceConsultStep();
+                      }
+                    }}
+                    onInvalidCapture={(e) => {
+                      if (consultStep === 2 && consultStep1Ref.current?.contains(e.target as Node)) {
+                        e.preventDefault();
+                        const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                        setConsultStep(1);
+                        setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+                      }
+                    }}
+                    className="space-y-5"
+                  >
                     <div className="pb-1">
                       <div className="flex items-center justify-between text-[12px] font-medium text-[#4A4E57]">
                         <span>Step {consultStep} of 2 · {consultStep === 1 ? "Your contact details" : "Scope & preferred slot"}</span>
-                        <span className="font-tabular text-[#1D3E8A]">{consultStep === 1 ? "40%" : "82%"}</span>
                       </div>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#E5E2DB]" role="progressbar" aria-valuenow={consultStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
-                        <div className="h-full bg-[#1D3E8A] transition-all duration-300" style={{ width: consultStep === 1 ? "40%" : "82%" }} />
+                      <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#E5E2DB]" role="progressbar" aria-valuenow={consultStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${consultStep} of 2`}>
+                        <div className="h-full bg-[#1D3E8A] transition-all duration-300" style={{ width: consultStep === 1 ? "35%" : "80%" }} />
                       </div>
                     </div>
-                    <div className={consultStep === 1 ? "space-y-5" : "hidden"}>
+                    <div ref={consultStep1Ref} className={consultStep === 1 ? "space-y-5" : "hidden"}>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label
@@ -959,7 +1015,7 @@ export default function HomeClient() {
 
                     <button
                       type="button"
-                      onClick={() => setConsultStep(2)}
+                      onClick={advanceConsultStep}
                       data-step-next
                       className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-6 py-3 text-[14px] font-semibold text-[#F9F8F5] transition-all hover:bg-[#142D69] active:scale-[0.98] sm:w-auto"
                     >
