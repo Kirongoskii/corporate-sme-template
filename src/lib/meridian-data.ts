@@ -147,11 +147,11 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     title: "Digital & AI Workflow Transformation",
     shortTitle: "Digital & AI Workflows",
     summary:
-      "Practical operational automation for Kenyan SMEs: ERP-to-M-Pesa reconciliation, AI client intake agents, n8n workflow orchestration, and live executive dashboards.",
+      "Practical automation for Kenyan SMEs: matching M-Pesa payments to your accounts, AI assistants for new enquiries, automated workflows, and live business dashboards.",
     deliverables: [
-      "End-to-end process audit & automation architecture",
-      "Production AI assistant & n8n operational workflows",
-      "Live Supabase/ERP executive reporting & team training",
+      "Full process review and automation plan",
+      "AI assistant and automated daily workflows",
+      "Live business reporting and team training",
     ],
     typicalDuration: "4–7 weeks",
     startingKsh: "From KSh 520,000",
@@ -211,7 +211,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Rapid export growth across two Rift Valley processing plants created manual eTIMS invoice discrepancies, delaying KRA VAT refunds by 9 months and tying up critical working capital.",
     intervention: [
       "Conducted a forensic 18-month KRA eTIMS and supplier ledger reconciliation across 4,800+ invoices.",
-      "Deployed automated ERP-to-eTIMS validation webhooks and EAC Rules-of-Origin documentation templates.",
+      "Set up automatic checks between the accounting system and eTIMS, plus EAC Rules-of-Origin documentation templates.",
       "Structured a clean transfer-pricing schedule for their Uganda and Rwanda distribution subsidiaries.",
     ],
     outcomes: [
@@ -267,7 +267,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Manual M-Pesa statement checks and fragmented KYC spreadsheets capped monthly loan disbursements while creating compliance exposure ahead of CBK Digital Credit Providers review.",
     intervention: [
       "Completed a full CBK regulatory gap assessment and standardized credit committee audit trails.",
-      "Engineered automated n8n + AI underwriting triage pipelines parsing SME bank and M-Pesa cashflows.",
+      "Built an automated AI workflow that reviews SME bank and M-Pesa cash flows for lending.",
       "Launched a live executive SLA dashboard and trained a 14-person credit operations team.",
     ],
     outcomes: [
@@ -350,7 +350,7 @@ export function calculateScopeEstimate(params: {
   const deliverables = [
     ...practice.deliverables,
     ...(params.includeAiRetainer
-      ? ["24/7 AI Client & Operations Assistant + n8n Workflow Retainer"]
+      ? ["24/7 AI assistant and automated workflow retainer"]
       : []),
   ];
 

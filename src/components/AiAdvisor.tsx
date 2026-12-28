@@ -20,8 +20,8 @@ interface AiAdvisorProps {
 const STARTER_PROMPTS = [
   "KRA eTIMS & VAT recovery fees?",
   "How does EAC regional expansion work?",
-  "AI & n8n workflow ROI for Kenyan SMEs?",
-  "What is your proposal SLA?",
+  "How can AI workflows help my business?",
+  "How long does a proposal take?",
 ];
 
 export default function AiAdvisor({
@@ -36,7 +36,7 @@ export default function AiAdvisor({
     {
       id: "welcome",
       role: "assistant",
-      text: "Good day. I am Meridian East Africa's intake advisor. Ask about our KRA/EAC compliance mandates, KSh fee ranges, AI workflow retainers, or partner availability in Westlands.",
+      text: "Good day. Ask about our tax and compliance work, our fees, our AI workflow services, or when a partner is available.",
     },
   ]);
 
@@ -118,7 +118,7 @@ export default function AiAdvisor({
       className="fixed inset-0 z-50 flex justify-end bg-[#0D0D0D]/40 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
-      aria-label="Meridian Intake Advisor"
+      aria-label="Ask Meridian"
       onClick={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
@@ -131,10 +131,10 @@ export default function AiAdvisor({
             </span>
             <div>
               <h2 className="font-editorial text-lg leading-none">
-                Meridian Intake Advisor
+                Ask Meridian
               </h2>
-              <p className="mt-1 font-tabular text-[10px] tracking-[0.12em] text-[#9BB8EA] uppercase">
-                Westlands Desk · Instant Triage
+              <p className="mt-1 font-tabular text-[13px] text-[#9BB8EA] font-medium ">
+                Westlands, Nairobi
               </p>
             </div>
           </div>
@@ -220,7 +220,7 @@ export default function AiAdvisor({
           <button
             type="button"
             onClick={() => setShowPrompts((v) => !v)}
-            className="flex w-full cursor-pointer items-center justify-between text-[10px] font-medium tracking-[0.12em] text-[#4A4E57] uppercase hover:text-[#0D0D0D]"
+            className="flex w-full cursor-pointer items-center justify-between text-[13px] font-medium text-[#4A4E57] hover:text-[#0D0D0D]"
           >
             <span>Quick Inquiries</span>
             {showPrompts ? (

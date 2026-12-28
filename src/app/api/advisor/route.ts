@@ -21,7 +21,7 @@ function deterministicAdvisor(message: string): AdvisorResponse {
   if (q.includes("price") || q.includes("cost") || q.includes("fee") || q.includes("ksh") || q.includes("budget") || q.includes("retainer")) {
     return {
       reply:
-        "Meridian East Africa structures mandates transparently in KSh (or USD for DFI-backed groups): KRA Tax & Regulatory starts from KSh 480,000 (4–8 wks), Digital & AI Workflow Transformation from KSh 520,000 (4–7 wks), Corporate Strategy & EAC Expansion from KSh 650,000 (6–10 wks), and Supply Chain & Capital Advisory from KSh 780,000 (6–12 wks). Optional AI Operations & n8n retainers run KSh 85,000–240,000/month depending on team size. You can model an exact range in our Scope Estimator below.",
+        "Meridian East Africa structures mandates transparently in KSh (or USD for DFI-backed groups): KRA Tax & Regulatory starts from KSh 480,000 (4–8 wks), Digital & AI Workflow Transformation from KSh 520,000 (4–7 wks), Corporate Strategy & EAC Expansion from KSh 650,000 (6–10 wks), and Supply Chain & Capital Advisory from KSh 780,000 (6–12 wks). Optional AI and automation retainers run KSh 85,000–240,000/month depending on team size. You can model an exact range in our Scope Estimator below.",
       suggestedAction: "estimator",
     };
   }
@@ -29,7 +29,7 @@ function deterministicAdvisor(message: string): AdvisorResponse {
   if (q.includes("ai") || q.includes("workflow") || q.includes("automat") || q.includes("n8n") || q.includes("m-pesa") || q.includes("erp") || q.includes("digital")) {
     return {
       reply:
-        "Our Digital & AI Workflow Transformation practice (led by Dr. Faith Wambui) replaces manual Kenyan SME bottlenecks—such as M-Pesa/ERP invoice reconciliation, WhatsApp client intake, and credit underwriting—with audited n8n workflows and AI assistants. For Kilimani FinTech Group, we compressed SME credit turnaround from 48 hours to 19 minutes in 6 weeks. Typical investment starts from KSh 520,000.",
+        "Our Digital & AI Workflow Transformation practice (led by Dr. Faith Wambui) replaces manual Kenyan SME bottlenecks—such as M-Pesa/ERP invoice reconciliation, WhatsApp client intake, and credit underwriting—with audited automated workflows and AI assistants. For Kilimani FinTech Group, we compressed SME credit turnaround from 48 hours to 19 minutes in 6 weeks. Typical investment starts from KSh 520,000.",
       suggestedPractice: "Digital & AI Workflow Transformation",
       suggestedAction: "estimator",
     };
@@ -64,7 +64,7 @@ function deterministicAdvisor(message: string): AdvisorResponse {
   if (q.includes("sla") || q.includes("timeline") || q.includes("how long") || q.includes("westlands") || q.includes("office")) {
     return {
       reply:
-        "Meridian East Africa is headquartered at Delta Corner, Westlands, Nairobi. Our partner-led SLA guarantees a written scope memo within 48 hours of your discovery call, weekly board-ready progress updates via our Client Portal, and fixed-milestone delivery (4–12 weeks depending on scope, with 2–3 week rapid sprints available). You can book a 9:00 AM–4:00 PM EAT slot directly on this page.",
+        "Meridian East Africa is headquartered at Delta Corner, Westlands, Nairobi. Our partner-led service guarantees a written scope memo within 48 hours of your discovery call, weekly board-ready progress updates via our Client Portal, and fixed-milestone delivery (4–12 weeks depending on scope, with 2–3 week rapid sprints available). You can book a 9:00 AM–4:00 PM EAT slot directly on this page.",
       suggestedAction: "consult",
     };
   }

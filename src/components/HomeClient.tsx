@@ -38,7 +38,7 @@ const EastAfricaNetwork3D = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[320px] flex-col items-center justify-center border border-[rgba(13,13,13,0.12)] bg-[#F9F8F5] font-tabular text-[11px] tracking-[0.16em] text-[#1D3E8A] uppercase">
+      <div className="flex h-[320px] flex-col items-center justify-center border border-[rgba(13,13,13,0.12)] bg-[#F9F8F5] font-tabular text-[13px] text-[#1D3E8A] font-medium ">
         Rendering East Africa Blueprint Globe…
       </div>
     ),
@@ -75,7 +75,7 @@ export default function HomeClient() {
     return () => window.removeEventListener("keydown", onKey);
   }, [activeBrief]);
 
-  // Scope Estimator state
+  // Fees state
   const [estPracticeId, setEstPracticeId] = useState<string>("tax");
   const [estTeamSize, setEstTeamSize] = useState<TeamSize>("50–250");
   const [estUrgency, setEstUrgency] = useState<UrgencyLevel>("standard");
@@ -197,35 +197,33 @@ export default function HomeClient() {
         {/* ============================================================
             CHAPTER 1: SWISS EDITORIAL / FINANCIAL PRESS SPLIT HERO
            ============================================================ */}
-        <section className="bg-swiss-paper border-b border-[rgba(13,13,13,0.14)]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="bg-swiss-paper flex items-center border-b border-[rgba(13,13,13,0.14)] lg:min-h-[calc(100svh-68px)]">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left 7 Columns — Monumental Editorial Headline + Metrics Strip */}
-              <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-5 lg:pr-10 xl:py-8">
+              <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-10 lg:pr-10 xl:py-14">
                 <div>
-                  <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.02em] text-[#0D0D0D] sm:text-[58px] lg:text-[62px] xl:text-[72px]">
-                    Strategic Advisory Across Six East African Corridors.
+                  <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.02em] text-[#0D0D0D] sm:text-[58px] lg:text-[54px] xl:text-[68px]">
+                    Clear advice for growing East African businesses.
                   </h1>
 
-                  {/* Signature Cobalt Accent Rule */}
-                  <div
-                    className="animate-hairline-draw mt-5 h-[2.5px] w-14 bg-[#1D3E8A]"
-                    aria-hidden="true"
-                  />
-
                   <p className="animate-editorial-delay-1 mt-4 max-w-xl text-[15px] leading-[1.6] text-[#2A2D34] sm:text-[16px]">
-                    Meridian East Africa partners with boards, management teams, and
-                    investors to navigate complexity, unlock value, and drive enduring
-                    impact across the region.
+                    Meridian East Africa helps boards, management teams and investors with tax,
+                    regional expansion, funding and day-to-day operations across six cities.
                   </p>
 
-                  <p className="animate-editorial-delay-1 mt-3 text-[13.5px] font-semibold tracking-[0.01em] text-[#0D0D0D] sm:text-[14px]">
-                    Independent. Advisory-led. East Africa focused.
-                  </p>
+                  <div className="animate-editorial-delay-1 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <a href="#consult" className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-[14px] font-medium text-[#F9F8F5] transition-colors hover:bg-[#142D69]">
+                      Book a consultation <ArrowRight className="h-4 w-4" />
+                    </a>
+                    <a href="#practices" className="border-b border-[#0D0D0D]/40 pb-0.5 text-[14px] font-medium text-[#0D0D0D] hover:border-[#1D3E8A] hover:text-[#1D3E8A]">
+                      See our services
+                    </a>
+                  </div>
                 </div>
 
                 {/* Horizontal 1px-Divided 3-Column Tabular Metrics Strip */}
-                <div className="animate-editorial-delay-2 mt-5 border-t border-[rgba(13,13,13,0.22)] pt-3.5">
+                <div className="animate-editorial-delay-2 mt-8 border-t border-[rgba(13,13,13,0.22)] pt-4">
                   <div className="grid grid-cols-3 divide-x divide-[rgba(13,13,13,0.16)]">
                     <div className="pr-3 sm:pr-4">
                       <div className="flex items-center gap-1.5">
@@ -234,10 +232,10 @@ export default function HomeClient() {
                           6
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[9px] font-bold tracking-[0.14em] text-[#0D0D0D] uppercase sm:text-[10px]">
-                        Regional Hubs
+                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
+                        Cities
                       </p>
-                      <p className="mt-1 text-[10px] leading-snug text-[#4A4E57] sm:text-[10.5px]">
+                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
                         Nairobi · Mombasa · Kigali · Kampala · Dar es Salaam · Addis Ababa
                       </p>
                     </div>
@@ -246,11 +244,11 @@ export default function HomeClient() {
                       <span className="block font-editorial text-[26px] leading-none text-[#0D0D0D] sm:text-[34px]">
                         KSh 14B+
                       </span>
-                      <p className="mt-1.5 text-[9px] font-bold tracking-[0.14em] text-[#0D0D0D] uppercase sm:text-[10px]">
+                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
                         Advised
                       </p>
-                      <p className="mt-1 text-[10px] leading-snug text-[#4A4E57] sm:text-[10.5px]">
-                        2021–2026 | Transactions &amp; Mandates
+                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
+                        2021–2026 in deals and projects
                       </p>
                     </div>
 
@@ -258,11 +256,11 @@ export default function HomeClient() {
                       <span className="block font-editorial text-[30px] leading-none text-[#0D0D0D] sm:text-[34px]">
                         48h
                       </span>
-                      <p className="mt-1.5 text-[9px] font-bold tracking-[0.14em] text-[#0D0D0D] uppercase sm:text-[10px]">
-                        Partner SLA
+                      <p className="mt-1.5 text-[13px] font-bold text-[#0D0D0D] sm:text-[13px]">
+                        Reply time
                       </p>
-                      <p className="mt-1 text-[10px] leading-snug text-[#4A4E57] sm:text-[10.5px]">
-                        First Response Commitment
+                      <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57] sm:text-[12px]">
+                        First response from a partner
                       </p>
                     </div>
                   </div>
@@ -270,7 +268,7 @@ export default function HomeClient() {
               </div>
 
               {/* Right 5 Columns — Light-Mode 3D Architectural Wireframe Blueprint Globe */}
-              <div className="flex flex-col justify-center border-t border-[rgba(13,13,13,0.14)] py-5 lg:col-span-5 lg:border-t-0 lg:py-4 lg:pl-8">
+              <div className="flex flex-col justify-center border-t border-[rgba(13,13,13,0.14)] py-5 lg:col-span-5 lg:border-t-0 lg:py-8 lg:pl-8">
                 <EastAfricaNetwork3D
                   activeHubId={activeHubId}
                   onSelectHub={setActiveHubId}
@@ -296,33 +294,29 @@ export default function HomeClient() {
             />
 
             <div className="relative mx-auto flex min-h-[380px] max-w-7xl items-end px-4 py-10 sm:min-h-[430px] sm:px-6 lg:min-h-[470px] lg:items-center lg:px-8">
-              <div className="max-w-lg border-l-[3px] border-[#1D3E8A] bg-[#F9F8F5] p-6 shadow-xl sm:p-8">
-                <p className="font-tabular text-[10px] font-semibold tracking-[0.16em] text-[#1D3E8A] uppercase">
-                  Delta Corner, Westlands · Editorial Mandate
-                </p>
-                <h2 className="mt-2 font-editorial text-[32px] leading-[1.04] text-[#0D0D0D] sm:text-[38px]">
-                  Institutional Rigour Built for East African Growth Enterprise.
+              <div className="max-w-lg bg-[#F9F8F5] p-6 shadow-xl sm:p-8">
+                <h2 className="font-editorial text-[32px] leading-[1.04] text-[#0D0D0D] sm:text-[38px]">
+                  Senior partners who work alongside your team.
                 </h2>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A4E57]">
-                  From KRA eTIMS tax architecture and cross-border EAC structuring to
-                  autonomous AI operations, our partners execute directly alongside
-                  leadership teams — never behind junior handoffs.
+                  From KRA eTIMS compliance and cross-border expansion to automating daily
+                  work, our partners lead each project themselves instead of handing it down.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[rgba(13,13,13,0.12)] pt-4">
                   <a
                     href="#practices"
-                    className="inline-flex items-center gap-2 bg-[#0D0D0D] px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#1D3E8A]"
+                    className="inline-flex items-center gap-2 bg-[#0D0D0D] px-4 py-2.5 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#1D3E8A]"
                   >
-                    <span>Explore Practices</span>
+                    <span>See our services</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                   <button
                     type="button"
                     onClick={handleOpenAdvisor}
-                    className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(13,13,13,0.22)] bg-transparent px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#0D0D0D] uppercase transition-colors hover:border-[#1D3E8A] hover:text-[#1D3E8A]"
+                    className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(13,13,13,0.22)] bg-transparent px-4 py-2.5 text-[13px] font-semibold text-[#0D0D0D] transition-colors hover:border-[#1D3E8A] hover:text-[#1D3E8A]"
                   >
                     <MessageSquare className="h-3.5 w-3.5 text-[#1D3E8A]" />
-                    <span>Ask Advisory Desk</span>
+                    <span>Ask a question</span>
                   </button>
                 </div>
               </div>
@@ -340,11 +334,8 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-[rgba(13,13,13,0.16)] pb-6 md:flex-row md:items-end">
               <div>
-                <p className="font-tabular text-[10.5px] font-semibold tracking-[0.16em] text-[#1D3E8A] uppercase">
-                  01 / Practice Architecture
-                </p>
-                <h2 className="mt-2 font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
-                  Four Specialist Desks. One Integrated Mandate.
+                <h2 className="font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
+                  Four specialist teams, working as one.
                 </h2>
               </div>
               <p className="max-w-md text-[13.5px] leading-relaxed text-[#4A4E57]">
@@ -395,7 +386,7 @@ export default function HomeClient() {
                         <p className="mt-1.5 text-[13px] leading-relaxed text-[#4A4E57]">
                           {practice.summary}
                         </p>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-[10px] tracking-[0.1em] text-[#4A4E57] uppercase">
+                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-[13px] text-[#4A4E57] font-medium ">
                           <span className="text-[#1D3E8A]">{practice.typicalDuration}</span>
                           <span>·</span>
                           <span>{practice.startingKsh}</span>
@@ -410,10 +401,10 @@ export default function HomeClient() {
               <div className="lg:col-span-5">
                 <div className="sticky top-[88px] border border-[#0D0D0D] bg-[#0D0D0D] p-6 text-[#F9F8F5] sm:p-8">
                   <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                    <span className="font-tabular text-[10px] tracking-[0.16em] text-[#9BB8EA] uppercase">
-                      Practice Dossier · {activePractice.number}
+                    <span className="font-tabular text-[13px] text-[#9BB8EA] font-medium ">
+                      Selected service
                     </span>
-                    <span className="font-tabular text-[10px] tracking-[0.12em] text-white/60 uppercase">
+                    <span className="font-tabular text-[13px] text-white/60 font-medium ">
                       {activePractice.typicalDuration}
                     </span>
                   </div>
@@ -426,8 +417,8 @@ export default function HomeClient() {
                   </p>
 
                   <div className="mt-6 border-t border-white/15 pt-5">
-                    <p className="font-tabular text-[10px] tracking-[0.15em] text-[#9BB8EA] uppercase">
-                      Core Mandate Deliverables
+                    <p className="font-tabular text-[13px] text-[#9BB8EA] font-medium ">
+                      What you get
                     </p>
                     <ul className="mt-3 space-y-2.5">
                       {activePractice.deliverables.map((item) => (
@@ -456,17 +447,17 @@ export default function HomeClient() {
                         setEstPracticeId(activePractice.id);
                         handleOpenEstimator();
                       }}
-                      className="inline-flex cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-4 py-3 text-[11px] font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#274FA8]"
+                      className="inline-flex cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-4 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#274FA8]"
                     >
-                      <span>Scope Mandate</span>
+                      <span>Estimate fees</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handlePrefillFromAdvisor(activePractice.title)}
-                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-white/25 px-4 py-3 text-[11px] font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase transition-colors hover:border-white hover:bg-white/10"
+                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-white/25 px-4 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:border-white hover:bg-white/10"
                     >
-                      <span>Book Partner</span>
+                      <span>Book a partner</span>
                     </button>
                   </div>
                 </div>
@@ -485,11 +476,8 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 md:flex-row md:items-end">
               <div>
-                <p className="font-tabular text-[10.5px] font-semibold tracking-[0.16em] text-[#9BB8EA] uppercase">
-                  02 / Selected Mandates &amp; Verified Impact
-                </p>
-                <h2 className="mt-2 font-editorial text-[38px] leading-[1.02] text-[#F9F8F5] sm:text-[48px]">
-                  Measured Commercial Outcomes Across the Region.
+                <h2 className="font-editorial text-[38px] leading-[1.02] text-[#F9F8F5] sm:text-[48px]">
+                  Results from our work across the region.
                 </h2>
               </div>
               <p className="max-w-md text-[13.5px] leading-relaxed text-white/70">
@@ -506,7 +494,7 @@ export default function HomeClient() {
                   alt={leadCase.client}
                   className="h-full w-full object-cover object-center"
                 />
-                <div className="absolute top-4 left-4 bg-[#0D0D0D]/90 px-3 py-1.5 font-tabular text-[10px] tracking-[0.14em] text-[#9BB8EA] uppercase">
+                <div className="absolute top-4 left-4 bg-[#0D0D0D]/90 px-3 py-1.5 font-tabular text-[13px] text-[#9BB8EA] font-medium ">
                   {leadCase.sector} · {leadCase.corridor}
                 </div>
               </div>
@@ -514,10 +502,10 @@ export default function HomeClient() {
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-tabular text-[10px] tracking-[0.14em] text-white/55 uppercase">
-                      Featured Mandate 01
+                    <span className="font-tabular text-[13px] text-white/55 font-medium ">
+                      Featured project
                     </span>
-                    <span className="bg-[#1D3E8A] px-2.5 py-1 font-tabular text-[10px] font-semibold tracking-[0.1em] text-[#F9F8F5] uppercase">
+                    <span className="bg-[#1D3E8A] px-2.5 py-1 font-tabular text-[13px] font-semibold text-[#F9F8F5] ">
                       {leadCase.impactMetric}
                     </span>
                   </div>
@@ -557,7 +545,7 @@ export default function HomeClient() {
                   <button
                     type="button"
                     onClick={() => setActiveBrief(leadCase)}
-                    className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#274FA8]"
+                    className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-4 py-2.5 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#274FA8]"
                   >
                     <FileText className="h-3.5 w-3.5" />
                     <span>Read Executive Brief</span>
@@ -584,15 +572,15 @@ export default function HomeClient() {
                         alt={cs.client}
                         className="h-full w-full object-cover object-center"
                       />
-                      <div className="absolute top-3 left-3 bg-[#0D0D0D]/90 px-2.5 py-1 font-tabular text-[10px] tracking-[0.12em] text-[#9BB8EA] uppercase">
+                      <div className="absolute top-3 left-3 bg-[#0D0D0D]/90 px-2.5 py-1 font-tabular text-[13px] text-[#9BB8EA] font-medium ">
                         {cs.sector} · {cs.corridor}
                       </div>
                     </div>
 
                     <div className="p-6">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-tabular text-[10px] tracking-[0.14em] text-white/50 uppercase">
-                          Mandate 0{idx + 2}
+                        <span className="font-tabular text-[13px] text-white/50 font-medium ">
+                          Project
                         </span>
                         <span className="border border-[#2E5BC4] px-2 py-0.5 font-tabular text-[10px] font-medium text-[#9BB8EA]">
                           {cs.impactMetric}
@@ -633,7 +621,7 @@ export default function HomeClient() {
                     <button
                       type="button"
                       onClick={() => setActiveBrief(cs)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#9BB8EA] uppercase transition-colors hover:text-white"
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-[#9BB8EA] transition-colors hover:text-white"
                     >
                       <span>Executive Brief</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -655,11 +643,8 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-[rgba(13,13,13,0.16)] pb-6 md:flex-row md:items-end">
               <div>
-                <p className="font-tabular text-[10.5px] font-semibold tracking-[0.16em] text-[#1D3E8A] uppercase">
-                  03 / Commercial Scope &amp; ROI Estimator
-                </p>
-                <h2 className="mt-2 font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
-                  Transparent KSh &amp; USD Fee Architecture.
+                <h2 className="font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
+                  Estimate your fees in KSh or USD.
                 </h2>
               </div>
               <p className="max-w-md text-[13.5px] leading-relaxed text-[#4A4E57]">
@@ -673,8 +658,8 @@ export default function HomeClient() {
               <div className="space-y-6 border border-[rgba(13,13,13,0.14)] bg-[#F9F8F5] p-6 sm:p-8 lg:col-span-7">
                 {/* 1. Practice Desk */}
                 <div>
-                  <label className="block font-tabular text-[10.5px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase">
-                    1. Primary Practice Desk
+                  <label className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] ">
+                    Service
                   </label>
                   <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {PRACTICE_AREAS.map((p) => {
@@ -691,15 +676,7 @@ export default function HomeClient() {
                               : "border-[rgba(13,13,13,0.16)] bg-white text-[#0D0D0D] hover:border-[#1D3E8A]")
                           }
                         >
-                          <span
-                            className={
-                              "block font-tabular text-[10px] tracking-[0.12em] uppercase " +
-                              (active ? "text-[#D7E2F7]" : "text-[#4A4E57]")
-                            }
-                          >
-                            Desk {p.number}
-                          </span>
-                          <span className="mt-0.5 block text-xs font-semibold leading-snug">
+                          <span className="block text-[13px] font-medium leading-snug">
                             {p.title}
                           </span>
                         </button>
@@ -710,8 +687,8 @@ export default function HomeClient() {
 
                 {/* 2. Organization Scale */}
                 <div>
-                  <label className="block font-tabular text-[10.5px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase">
-                    2. Organization Headcount
+                  <label className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] ">
+                    Team size
                   </label>
                   <div className="mt-2.5 grid grid-cols-3 gap-2">
                     {(["10–50", "50–250", "250+"] as TeamSize[]).map((sz) => {
@@ -737,8 +714,8 @@ export default function HomeClient() {
 
                 {/* 3. Delivery Cadence */}
                 <div>
-                  <label className="block font-tabular text-[10.5px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase">
-                    3. Mandate Cadence &amp; Urgency
+                  <label className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] ">
+                    Timeline
                   </label>
                   <div className="mt-2.5 grid grid-cols-3 gap-2">
                     {(
@@ -775,7 +752,7 @@ export default function HomeClient() {
                       Include AI Workflow &amp; Compliance Retainer
                     </p>
                     <p className="mt-0.5 text-[12px] text-[#4A4E57]">
-                      Automated KRA eTIMS checks, n8n executive digests, and dedicated AI triage desk.
+                      Automated KRA eTIMS checks, automatic executive summaries, and an AI assistant for enquiries.
                     </p>
                   </div>
                   <button
@@ -804,10 +781,10 @@ export default function HomeClient() {
               <div className="flex flex-col justify-between border border-[#0D0D0D] bg-[#0D0D0D] p-6 text-[#F9F8F5] sm:p-8 lg:col-span-5">
                 <div>
                   <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                    <span className="font-tabular text-[10px] tracking-[0.16em] text-[#9BB8EA] uppercase">
+                    <span className="font-tabular text-[13px] text-[#9BB8EA] font-medium ">
                       Indicative Commercial Band
                     </span>
-                    <span className="font-tabular text-[10px] text-white/60 uppercase">
+                    <span className="font-tabular text-[13px] text-white/60 font-medium ">
                       {estimate.durationLabel}
                     </span>
                   </div>
@@ -836,7 +813,7 @@ export default function HomeClient() {
                   )}
 
                   <div className="mt-5 border-t border-white/15 pt-4">
-                    <p className="font-tabular text-[10px] tracking-[0.14em] text-white/60 uppercase">
+                    <p className="font-tabular text-[13px] text-white/60 font-medium ">
                       Included in Scope
                     </p>
                     <ul className="mt-2.5 space-y-2">
@@ -857,9 +834,9 @@ export default function HomeClient() {
                   <button
                     type="button"
                     onClick={sendEstimateToConsult}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#274FA8]"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-5 py-3.5 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#274FA8]"
                   >
-                    <span>Transfer Scope to Discovery Brief</span>
+                    <span>Use this estimate in my request</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                   <p className="mt-2.5 text-center font-tabular text-[10px] text-white/55">
@@ -881,11 +858,8 @@ export default function HomeClient() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-[rgba(13,13,13,0.16)] pb-6 md:flex-row md:items-end">
               <div>
-                <p className="font-tabular text-[10.5px] font-semibold tracking-[0.16em] text-[#1D3E8A] uppercase">
-                  04 / Discovery &amp; Partner Intake
-                </p>
-                <h2 className="mt-2 font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
-                  Schedule an Executive Consultation.
+                <h2 className="font-editorial text-[38px] leading-[1.02] text-[#0D0D0D] sm:text-[48px]">
+                  Book a consultation.
                 </h2>
               </div>
               <p className="max-w-md text-[13.5px] leading-relaxed text-[#4A4E57]">
@@ -902,7 +876,7 @@ export default function HomeClient() {
                     <div className="flex items-center gap-3 text-[#1D3E8A]">
                       <CheckCircle2 className="h-7 w-7 shrink-0" />
                       <div>
-                        <p className="font-tabular text-[10px] font-semibold tracking-[0.16em] uppercase">
+                        <p className="font-tabular text-[13px] font-semibold ">
                           Consultation Dossier Logged
                         </p>
                         <h3 className="font-editorial text-3xl text-[#0D0D0D]">
@@ -914,7 +888,7 @@ export default function HomeClient() {
                     <p className="text-sm leading-relaxed text-[#4A4E57]">
                       Thank you. Your inquiry for{" "}
                       <strong className="text-[#0D0D0D]">{confirmation.company_name}</strong>{" "}
-                      has been recorded in the Meridian Executive CRM for{" "}
+                      has been received for{" "}
                       <strong className="text-[#0D0D0D]">
                         {confirmation.preferred_date} ({confirmation.preferred_slot})
                       </strong>
@@ -926,7 +900,7 @@ export default function HomeClient() {
                         href={confirmation.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#142D69]"
+                        className="inline-flex items-center gap-2 bg-[#1D3E8A] px-5 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69]"
                       >
                         <span>Confirm via Westlands WhatsApp Desk</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -934,7 +908,7 @@ export default function HomeClient() {
                       <button
                         type="button"
                         onClick={() => setConfirmation(null)}
-                        className="cursor-pointer border border-[rgba(13,13,13,0.2)] px-4 py-3 text-xs font-semibold tracking-[0.12em] text-[#0D0D0D] uppercase hover:border-[#1D3E8A]"
+                        className="cursor-pointer border border-[rgba(13,13,13,0.2)] px-4 py-3 text-[13px] font-semibold text-[#0D0D0D] hover:border-[#1D3E8A]"
                       >
                         Submit Another Brief
                       </button>
@@ -946,7 +920,7 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="company_name"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
                           Organization Name *
                         </label>
@@ -963,9 +937,9 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="contact_name"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
-                          Executive Contact *
+                          Your name *
                         </label>
                         <input
                           id="contact_name"
@@ -983,7 +957,7 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="email"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
                           Corporate Email *
                         </label>
@@ -1000,7 +974,7 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="phone"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
                           Direct Phone / WhatsApp *
                         </label>
@@ -1020,9 +994,9 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="practice_area"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
-                          Practice Desk
+                          Service
                         </label>
                         <select
                           id="practice_area"
@@ -1041,9 +1015,9 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="budget_tier"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
-                          Mandate Band
+                          Budget
                         </label>
                         <select
                           id="budget_tier"
@@ -1062,7 +1036,7 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="company_size"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
                           Team Scale
                         </label>
@@ -1083,7 +1057,7 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="preferred_date"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
                           Preferred Date (EAT)
                         </label>
@@ -1098,9 +1072,9 @@ export default function HomeClient() {
                       <div>
                         <label
                           htmlFor="preferred_slot"
-                          className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                          className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                         >
-                          Preferred Window
+                          Preferred time
                         </label>
                         <select
                           id="preferred_slot"
@@ -1120,9 +1094,9 @@ export default function HomeClient() {
                     <div>
                       <label
                         htmlFor="brief"
-                        className="block font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#0D0D0D] uppercase"
+                        className="block font-tabular text-[13px] font-semibold text-[#0D0D0D] "
                       >
-                        Mandate Context &amp; Objectives
+                        About your project
                       </label>
                       <textarea
                         id="brief"
@@ -1142,15 +1116,15 @@ export default function HomeClient() {
 
                     <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(13,13,13,0.12)] pt-4">
                       <span className="font-tabular text-[10.5px] text-[#4A4E57]">
-                        NDA-protected intake · Direct partner routing
+                        Kept confidential and sent straight to a partner
                       </span>
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F9F8F5] uppercase transition-colors hover:bg-[#142D69] disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-6 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69] disabled:opacity-50"
                       >
                         <span>
-                          {submitting ? "Logging Dossier…" : "Request Discovery Call"}
+                          {submitting ? "Sending…" : "Request a consultation"}
                         </span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
@@ -1168,7 +1142,7 @@ export default function HomeClient() {
                     className="h-52 w-full object-cover object-center"
                   />
                   <div className="p-6">
-                    <p className="font-tabular text-[10px] font-semibold tracking-[0.16em] text-[#1D3E8A] uppercase">
+                    <p className="font-tabular text-[13px] font-semibold text-[#1D3E8A] ">
                       Nairobi Headquarters
                     </p>
                     <h3 className="mt-1.5 font-editorial text-2xl text-[#0D0D0D]">
@@ -1196,8 +1170,8 @@ export default function HomeClient() {
                 </div>
 
                 <div className="border-l-[3px] border-[#1D3E8A] bg-[#F1EFEA] p-5">
-                  <p className="font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#1D3E8A] uppercase">
-                    Instant Triage Option
+                  <p className="font-tabular text-[13px] font-semibold text-[#1D3E8A] ">
+                    Have a question first?
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#0D0D0D]">
                     Need immediate guidance on KRA eTIMS deadlines, EAC subsidiary setup,
@@ -1206,10 +1180,10 @@ export default function HomeClient() {
                   <button
                     type="button"
                     onClick={handleOpenAdvisor}
-                    className="mt-3 inline-flex cursor-pointer items-center gap-2 text-xs font-semibold tracking-[0.1em] text-[#1D3E8A] uppercase hover:underline"
+                    className="mt-3 inline-flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#1D3E8A] hover:underline"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
-                    <span>Launch Meridian Advisory Desk →</span>
+                    <span>Ask us now →</span>
                   </button>
                 </div>
               </div>
@@ -1225,7 +1199,7 @@ export default function HomeClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 border-b border-white/15 pb-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="font-tabular text-[10px] tracking-[0.18em] text-[#9BB8EA] uppercase">
+              <p className="font-tabular text-[13px] text-[#9BB8EA] font-medium ">
                 Meridian East Africa · Est. Nairobi
               </p>
               <p className="mt-3 max-w-sm text-xs leading-relaxed text-white/70">
@@ -1235,46 +1209,46 @@ export default function HomeClient() {
             </div>
 
             <div className="md:col-span-3">
-              <p className="font-tabular text-[10px] tracking-[0.16em] text-white/50 uppercase">
-                Navigation
+              <p className="font-tabular text-[13px] text-white/50 font-medium ">
+                Explore
               </p>
               <ul className="mt-3 space-y-2 text-xs text-white/80">
                 <li>
                   <a href="#practices" className="hover:text-[#9BB8EA]">
-                    Practices
+                    Services
                   </a>
                 </li>
                 <li>
                   <a href="#work" className="hover:text-[#9BB8EA]">
-                    Selected Mandates
+                    Our work
                   </a>
                 </li>
                 <li>
                   <a href="#estimator" className="hover:text-[#9BB8EA]">
-                    Scope Estimator
+                    Fees
                   </a>
                 </li>
                 <li>
                   <a href="#consult" className="hover:text-[#9BB8EA]">
-                    Book Discovery
+                    Book a consultation
                   </a>
                 </li>
               </ul>
             </div>
 
             <div className="md:col-span-4">
-              <p className="font-tabular text-[10px] tracking-[0.16em] text-white/50 uppercase">
-                Client &amp; Partner Systems
+              <p className="font-tabular text-[13px] text-white/50 font-medium ">
+                Clients
               </p>
               <ul className="mt-3 space-y-2 text-xs text-white/80">
                 <li>
                   <Link href="/portal" className="hover:text-[#9BB8EA]">
-                    Client Engagement Portal
+                    Client portal
                   </Link>
                 </li>
                 <li>
                   <Link href="/admin" className="hover:text-[#9BB8EA]">
-                    Executive CRM Pipeline
+                    Staff desk
                   </Link>
                 </li>
                 <li>
@@ -1283,7 +1257,7 @@ export default function HomeClient() {
                     onClick={handleOpenAdvisor}
                     className="cursor-pointer hover:text-[#9BB8EA]"
                   >
-                    AI Advisory Desk
+                    Ask a question
                   </button>
                 </li>
               </ul>
@@ -1292,10 +1266,10 @@ export default function HomeClient() {
 
           {/* Oversized Swiss Masthead Wordmark */}
           <div className="pt-8">
-            <p className="font-editorial text-[42px] leading-none tracking-[0.06em] text-[#F9F8F5] uppercase sm:text-[68px] lg:text-[88px]">
+            <p className="font-editorial text-[42px] leading-none text-[#F9F8F5] sm:text-[68px] lg:text-[88px] font-medium">
               Meridian East Africa
             </p>
-            <div className="mt-5 flex flex-col justify-between gap-2 border-t border-white/12 pt-4 font-tabular text-[10px] tracking-[0.1em] text-white/50 uppercase sm:flex-row">
+            <div className="mt-5 flex flex-col justify-between gap-2 border-t border-white/12 pt-4 font-tabular text-[13px] text-white/50 sm:flex-row font-medium">
               <span>© 2026 Meridian East Africa Advisory LLP · All Rights Reserved</span>
               <span>Nairobi · Mombasa · Kigali · Kampala · Dar es Salaam · Addis Ababa</span>
             </div>
@@ -1320,8 +1294,8 @@ export default function HomeClient() {
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/15 bg-[#0D0D0D] px-6 py-4 text-[#F9F8F5]">
               <div>
-                <p className="font-tabular text-[10px] tracking-[0.14em] text-[#9BB8EA] uppercase">
-                  Executive Mandate Brief · {activeBrief.sector} · {activeBrief.corridor}
+                <p className="font-tabular text-[13px] text-[#9BB8EA] font-medium ">
+                  {activeBrief.sector} · {activeBrief.corridor}
                 </p>
                 <h3 className="mt-1 font-editorial text-2xl leading-tight sm:text-3xl">
                   {activeBrief.client}
@@ -1340,7 +1314,7 @@ export default function HomeClient() {
             <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
               <div className="grid grid-cols-2 gap-3 border-b border-[rgba(13,13,13,0.14)] pb-4">
                 <div>
-                  <p className="font-tabular text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
+                  <p className="font-tabular text-[13px] text-[#4A4E57] font-medium ">
                     Headline Impact
                   </p>
                   <p className="mt-0.5 font-editorial text-2xl text-[#1D3E8A]">
@@ -1348,7 +1322,7 @@ export default function HomeClient() {
                   </p>
                 </div>
                 <div>
-                  <p className="font-tabular text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
+                  <p className="font-tabular text-[13px] text-[#4A4E57] font-medium ">
                     Engagement Window
                   </p>
                   <p className="mt-0.5 font-editorial text-2xl text-[#0D0D0D]">
@@ -1358,8 +1332,8 @@ export default function HomeClient() {
               </div>
 
               <div>
-                <h4 className="font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#1D3E8A] uppercase">
-                  Situation &amp; Mandate
+                <h4 className="font-tabular text-[13px] font-semibold text-[#1D3E8A] ">
+                  The situation
                 </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2A2D34]">
                   {activeBrief.challenge}
@@ -1367,7 +1341,7 @@ export default function HomeClient() {
               </div>
 
               <div>
-                <h4 className="font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#1D3E8A] uppercase">
+                <h4 className="font-tabular text-[13px] font-semibold text-[#1D3E8A] ">
                   Meridian Execution Architecture
                 </h4>
                 <ul className="mt-2 space-y-1.5">
@@ -1381,7 +1355,7 @@ export default function HomeClient() {
               </div>
 
               <div>
-                <h4 className="font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#1D3E8A] uppercase">
+                <h4 className="font-tabular text-[13px] font-semibold text-[#1D3E8A] ">
                   Verified Outcomes
                 </h4>
                 <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -1398,7 +1372,7 @@ export default function HomeClient() {
               </div>
 
               <blockquote className="border-l-[3px] border-[#1D3E8A] bg-[#F1EFEA] p-4">
-                <p className="font-editorial text-lg italic leading-snug text-[#0D0D0D]">
+                <p className="font-editorial text-lg leading-snug text-[#0D0D0D]">
                   &ldquo;{activeBrief.quote}&rdquo;
                 </p>
                 <footer className="mt-1.5 font-tabular text-[11px] text-[#4A4E57]">
@@ -1408,8 +1382,8 @@ export default function HomeClient() {
             </div>
 
             <div className="flex items-center justify-between border-t border-[rgba(13,13,13,0.14)] bg-[#F1EFEA] px-6 py-3.5">
-              <span className="font-tabular text-[10px] tracking-[0.1em] text-[#4A4E57] uppercase">
-                Meridian East Africa · Mandate Archive
+              <span className="font-tabular text-[13px] text-[#4A4E57] font-medium ">
+                Meridian East Africa
               </span>
               <button
                 type="button"
@@ -1419,7 +1393,7 @@ export default function HomeClient() {
                   setBrief(`Inquiry inspired by ${sectorTitle} mandate (${activeBrief.code}).`);
                   handlePrefillFromAdvisor();
                 }}
-                className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-4 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#F9F8F5] uppercase hover:bg-[#142D69]"
+                className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-4 py-2 text-[13px] font-semibold text-[#F9F8F5] hover:bg-[#142D69]"
               >
                 <span>Request Similar Scope</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -1429,7 +1403,7 @@ export default function HomeClient() {
         </div>
       )}
 
-      {/* AI Advisory Desk Drawer */}
+      {/* Ask a question Drawer */}
       <AiAdvisor
         onPrefillConsult={handlePrefillFromAdvisor}
         onOpenEstimator={handleOpenEstimator}

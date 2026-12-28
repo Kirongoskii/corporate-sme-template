@@ -17,7 +17,7 @@
 @theme inline {
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-mono: var(--font-plus-jakarta), system-ui, sans-serif;
 }
 
 html {
@@ -55,9 +55,6 @@ body {
 /* High-contrast jet-black FT Special Report dark insert chapter */
 .bg-editorial-insert {
   background-color: #0d0d0d;
-  background-image:
-    linear-gradient(to right, rgba(249, 248, 245, 0.035) 1px, transparent 1px);
-  background-size: 120px 100%;
 }
 
 @keyframes subtleRise {

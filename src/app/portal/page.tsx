@@ -104,7 +104,7 @@ function PortalContent() {
       {/* Portal Lookup Header */}
       <div className="flex flex-col justify-between gap-6 border-b border-[rgba(13,13,13,0.12)] pb-6 lg:flex-row lg:items-end">
         <div>
-          <p className="font-tabular text-[11px] tracking-[0.16em] text-[#1D3E8A] uppercase">
+          <p className="font-tabular text-[13px] text-[#1D3E8A] font-medium ">
             Live Client Engagement Portal
           </p>
           <h1 className="mt-1.5 font-editorial text-3xl text-[#0D0D0D] sm:text-4xl">
@@ -134,7 +134,7 @@ function PortalContent() {
 
       {/* Demo Engagement Chips */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] tracking-[0.12em] text-[#4A4E57] uppercase">
+        <span className="text-[13px] text-[#4A4E57] font-medium ">
           Demo Mandates:
         </span>
         {DEMO_CODES.map((d) => {
@@ -161,7 +161,7 @@ function PortalContent() {
 
       {loading && (
         <div className="mt-8 border border-[rgba(13,13,13,0.12)] bg-white p-8 text-sm text-[#4A4E57]">
-          Loading engagement ledger from Supabase…
+          Loading your project…
         </div>
       )}
 
@@ -214,7 +214,7 @@ function PortalContent() {
               <div className="flex items-start gap-2.5">
                 <User className="mt-0.5 h-4 w-4 text-[#1D3E8A]" />
                 <div>
-                  <p className="text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
+                  <p className="text-[13px] text-[#4A4E57] font-medium ">
                     Lead Partner
                   </p>
                   <p className="text-sm font-semibold text-[#0D0D0D]">
@@ -225,7 +225,7 @@ function PortalContent() {
               <div className="flex items-start gap-2.5">
                 <Calendar className="mt-0.5 h-4 w-4 text-[#1D3E8A]" />
                 <div>
-                  <p className="text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
+                  <p className="text-[13px] text-[#4A4E57] font-medium ">
                     Next Milestone
                   </p>
                   <p className="text-sm font-medium text-[#0D0D0D]">
@@ -274,7 +274,7 @@ function PortalContent() {
                       </div>
                     </div>
                     <span
-                      className={`shrink-0 font-tabular text-[10px] uppercase px-2 py-0.5 border ${
+                      className={`shrink-0 font-tabular text-[13px] px-2 py-0.5 border font-medium ${
                         d.status === "completed"
                           ? "border-[#1D3E8A]/30 bg-[#1D3E8A]/10 text-[#1D3E8A]"
                           : d.status === "in_progress"
@@ -300,7 +300,7 @@ function PortalContent() {
                     href="/admin"
                     className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1D3E8A] hover:underline"
                   >
-                    Manage in CRM
+                    Manage in staff desk
                     <ArrowUpRight className="h-3 w-3" />
                   </Link>
                 </div>
@@ -338,7 +338,7 @@ function PortalContent() {
                 onSubmit={handleSendPartnerNote}
                 className="mt-5 space-y-2.5 border-t border-[rgba(13,13,13,0.12)] pt-4"
               >
-                <p className="font-tabular text-[10px] tracking-[0.14em] text-[#1D3E8A] uppercase">
+                <p className="font-tabular text-[13px] text-[#1D3E8A] font-medium ">
                   Message Lead Partner ({project.lead_partner})
                 </p>
                 <input
@@ -368,7 +368,7 @@ function PortalContent() {
                 </div>
                 {msgSuccess && (
                   <p className="text-[11px] text-[#1D3E8A]">
-                    Note saved directly to Supabase and visible to your Lead Partner.
+                    Note saved and visible to your lead partner.
                   </p>
                 )}
               </form>

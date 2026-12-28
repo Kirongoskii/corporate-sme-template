@@ -19,29 +19,6 @@ function latLngToVec3(lat: number, lng: number, radius: number): THREE.Vector3 {
   return new THREE.Vector3(x, y, z);
 }
 
-function formatCoords(lat: number, lng: number): string {
-  const latDeg = Math.floor(Math.abs(lat));
-  const latMin = Math.round((Math.abs(lat) - latDeg) * 60);
-  const latDir = lat < 0 ? "S" : "N";
-  const lngDeg = Math.floor(Math.abs(lng));
-  const lngMin = Math.round((Math.abs(lng) - lngDeg) * 60);
-  const lngDir = lng < 0 ? "W" : "E";
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return (
-    pad(latDeg) +
-    "°" +
-    pad(latMin) +
-    "'" +
-    latDir +
-    " · " +
-    pad(lngDeg) +
-    "°" +
-    pad(lngMin) +
-    "'" +
-    lngDir
-  );
-}
-
 // Simplified accurate geographic outlines [lat, lng]
 const AFRICA_OUTLINE: [number, number][] = [
   [35.8, -5.8], [36.8, 3.0], [37.2, 10.2], [33.5, 11.2], [32.8, 13.2],
@@ -92,14 +69,6 @@ const CORRIDOR_LINKS: [HubId, HubId, boolean][] = [
   ["kampala", "kigali", false],
 ];
 
-const HUB_SHORT_CODES: Record<HubId, string> = {
-  nairobi: "NBI",
-  mombasa: "MBA",
-  kampala: "KLA",
-  kigali: "KGL",
-  dar: "DAR",
-  addis: "ADD",
-};
 
 // Quadrant-matched callout offsets so East African labels never collide
 const CALLOUT_OFFSETS: Record<HubId, { dx: number; dy: number; align: "left" | "right" }> = {
@@ -580,7 +549,7 @@ export default function EastAfricaNetwork3D({
 
           nextLabels.push({
             id,
-            name: hub.name.toUpperCase(),
+            name: hub.name,
             x: px,
             y: py,
             lx,
@@ -616,10 +585,10 @@ export default function EastAfricaNetwork3D({
       <div className="relative h-[280px] w-full select-none sm:h-[310px] lg:h-[292px] xl:h-[340px]">
         {webglFailed ? (
           <div className="flex h-full items-center justify-center border border-[rgba(13,13,13,0.14)] bg-[#F9F8F5] px-6 text-center font-tabular text-xs text-[#4A4E57]">
-            East Africa Trade Corridor Blueprint · 6 Regional Hubs Active
+            Our six offices across East Africa
           </div>
         ) : (
-          <div ref={mountRef} className="h-full w-full" aria-label="Interactive 3D East African Corridor Globe" />
+          <div ref={mountRef} className="h-full w-full" aria-label="Map of our East African offices" />
         )}
 
         {/* Crisp Swiss Cobalt Leader Lines & Labels Overlay */}
@@ -654,9 +623,9 @@ export default function EastAfricaNetwork3D({
                     y={lbl.ly + 3}
                     textAnchor={lbl.align === "left" ? "start" : "end"}
                     fill={isSelected ? "#1D3E8A" : "#0D0D0D"}
-                    fontSize={canvasSize.w < 340 ? "8.5" : "9.5"}
+                    fontSize={canvasSize.w < 340 ? "10" : "11"}
                     fontWeight={lbl.isHq || isSelected ? "700" : "600"}
-                    letterSpacing="0.11em"
+                    letterSpacing="0"
                     stroke="#F9F8F5"
                     strokeWidth="3"
                     paintOrder="stroke"
@@ -675,15 +644,11 @@ export default function EastAfricaNetwork3D({
       <div className="border-t border-[rgba(13,13,13,0.14)] pt-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 bg-[#1D3E8A]" aria-hidden="true" />
-            <span className="text-xs font-semibold tracking-[0.08em] text-[#0D0D0D] uppercase">
+            <span className="text-[13px] font-semibold text-[#0D0D0D] ">
               {activeHub.name}
             </span>
-            <span className="text-[11px] text-[#4A4E57]">— {activeHub.role}</span>
+            <span className="text-[12px] text-[#4A4E57]">— {activeHub.role}</span>
           </div>
-          <span className="font-tabular text-[10px] tracking-[0.08em] text-[#1D3E8A]">
-            {formatCoords(activeHub.lat, activeHub.lng)}
-          </span>
         </div>
 
         <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57]">
@@ -700,13 +665,13 @@ export default function EastAfricaNetwork3D({
                 type="button"
                 onClick={() => onSelectHub(hub.id)}
                 className={
-                  "cursor-pointer border px-2 py-1 font-tabular text-[10px] font-medium tracking-[0.12em] uppercase transition-colors " +
+                  "cursor-pointer border px-2 py-1 text-[12px] font-medium transition-colors " +
                   (isSelected
                     ? "border-[#1D3E8A] bg-[#1D3E8A] text-[#F9F8F5]"
                     : "border-[rgba(13,13,13,0.16)] bg-transparent text-[#0D0D0D] hover:border-[#1D3E8A] hover:text-[#1D3E8A]")
                 }
               >
-                {HUB_SHORT_CODES[hub.id]}
+                {hub.name.replace(" HQ", "")}
               </button>
             );
           })}

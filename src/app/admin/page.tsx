@@ -167,11 +167,11 @@ export default function AdminDashboardPage() {
         <div className="flex flex-col justify-between gap-4 border-b border-[rgba(13,13,13,0.12)] pb-6 sm:flex-row sm:items-end">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="font-tabular text-[11px] tracking-[0.16em] text-[#1D3E8A] uppercase">
-                Executive CRM &amp; Pipeline Operations
+              <span className="font-tabular text-[13px] text-[#1D3E8A] font-medium ">
+                Enquiries and projects
               </span>
               <span className="shrink-0 whitespace-nowrap border border-[#1D3E8A]/30 bg-[#1D3E8A]/10 px-2 py-0.5 font-tabular text-[10px] text-[#1D3E8A]">
-                Live Demo · Supabase
+                Live demo
               </span>
             </div>
             <h1 className="mt-1.5 font-editorial text-3xl text-[#0D0D0D] sm:text-4xl">
@@ -203,7 +203,7 @@ export default function AdminDashboardPage() {
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4A4E57]">
-              <span className="text-[11px] tracking-[0.1em] uppercase">Total Leads</span>
+              <span className="text-[13px] font-medium ">Total Leads</span>
               <Users className="h-4 w-4 text-[#1D3E8A]" />
             </div>
             <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
@@ -213,7 +213,7 @@ export default function AdminDashboardPage() {
 
           <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4A4E57]">
-              <span className="text-[11px] tracking-[0.1em] uppercase">Discovery Queue</span>
+              <span className="text-[13px] font-medium ">Discovery Queue</span>
               <Calendar className="h-4 w-4 text-[#1D3E8A]" />
             </div>
             <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
@@ -223,7 +223,7 @@ export default function AdminDashboardPage() {
 
           <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4A4E57]">
-              <span className="text-[11px] tracking-[0.1em] uppercase">Pipeline Value</span>
+              <span className="text-[13px] font-medium ">Pipeline Value</span>
               <TrendingUp className="h-4 w-4 text-[#1D3E8A]" />
             </div>
             <p className="mt-2 whitespace-nowrap font-tabular text-[15px] font-semibold text-[#1D3E8A] sm:text-xl lg:text-2xl">
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
 
           <div className="min-w-0 border border-[rgba(13,13,13,0.14)] bg-white p-4 sm:p-5">
             <div className="flex items-center justify-between text-[#4A4E57]">
-              <span className="text-[11px] tracking-[0.1em] uppercase">Active Engagements</span>
+              <span className="text-[13px] font-medium ">Active Engagements</span>
               <Briefcase className="h-4 w-4 text-[#1D3E8A]" />
             </div>
             <p className="mt-2 font-tabular text-2xl font-semibold text-[#0D0D0D]">
@@ -247,7 +247,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => setTab("leads")}
-            className={`cursor-pointer border-b-2 px-5 py-3 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
+            className={`cursor-pointer border-b-2 px-5 py-3 text-[13px] font-semibold transition-colors ${
               tab === "leads"
                 ? "border-[#1D3E8A] text-[#0D0D0D]"
                 : "border-transparent text-[#4A4E57] hover:text-[#0D0D0D]"
@@ -258,7 +258,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => setTab("projects")}
-            className={`cursor-pointer border-b-2 px-5 py-3 text-xs font-semibold tracking-[0.08em] uppercase transition-colors ${
+            className={`cursor-pointer border-b-2 px-5 py-3 text-[13px] font-semibold transition-colors ${
               tab === "projects"
                 ? "border-[#1D3E8A] text-[#0D0D0D]"
                 : "border-transparent text-[#4A4E57] hover:text-[#0D0D0D]"
@@ -270,7 +270,7 @@ export default function AdminDashboardPage() {
 
         {loading ? (
           <div className="mt-6 border border-[rgba(13,13,13,0.12)] bg-white p-8 text-sm text-[#4A4E57]">
-            Syncing with Supabase…
+            Loading…
           </div>
         ) : tab === "leads" ? (
           <div className="mt-6 space-y-4">
@@ -308,7 +308,7 @@ export default function AdminDashboardPage() {
             <div className="overflow-x-auto border border-[rgba(13,13,13,0.14)] bg-white">
               <table className="w-full min-w-[820px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[rgba(13,13,13,0.12)] bg-[#F1EFEA]/70 font-tabular text-[10px] tracking-[0.12em] text-[#4A4E57] uppercase">
+                  <tr className="border-b border-[rgba(13,13,13,0.12)] bg-[#F1EFEA]/70 font-tabular text-[13px] text-[#4A4E57] font-medium ">
                     <th className="px-4 py-3">Ref</th>
                     <th className="px-4 py-3">Organization &amp; Contact</th>
                     <th className="px-4 py-3">Practice Area</th>

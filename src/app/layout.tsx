@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import {
   Instrument_Serif,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
+  IBM_Plex_Sans,
 } from "next/font/google";
 import "./globals.css";
 
@@ -14,19 +13,13 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const plusJakarta = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Meridian East Africa | Corporate Advisory, Regulatory Strategy & AI Operations",
@@ -57,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${plusJakarta.variable}`}
     >
       <body className="min-h-screen bg-[#F9F8F5] text-[#0D0D0D] antialiased selection:bg-[#1D3E8A] selection:text-[#F9F8F5]">
         {children}
