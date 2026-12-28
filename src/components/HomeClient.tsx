@@ -20,6 +20,7 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AiAdvisor from "@/components/AiAdvisor";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import {
   PRACTICE_AREAS,
   CASE_STUDIES,
@@ -103,6 +104,7 @@ export default function HomeClient() {
   const [preferredSlot, setPreferredSlot] = useState<string>(NAIROBI_SLOTS[1]);
   const [estimatedKsh, setEstimatedKsh] = useState<number>(0);
   const [brief, setBrief] = useState("");
+  const [consultStep, setConsultStep] = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmation, setConfirmation] = useState<{
@@ -871,6 +873,16 @@ export default function HomeClient() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmitLead} className="space-y-5">
+                    <div className="pb-1">
+                      <div className="flex items-center justify-between text-[12px] font-medium text-[#4A4E57]">
+                        <span>Step {consultStep} of 2 · {consultStep === 1 ? "Your contact details" : "Scope & preferred slot"}</span>
+                        <span className="font-tabular text-[#1D3E8A]">{consultStep === 1 ? "40%" : "82%"}</span>
+                      </div>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#E5E2DB]" role="progressbar" aria-valuenow={consultStep === 1 ? 40 : 82} aria-valuemin={0} aria-valuemax={100}>
+                        <div className="h-full bg-[#1D3E8A] transition-all duration-300" style={{ width: consultStep === 1 ? "40%" : "82%" }} />
+                      </div>
+                    </div>
+                    <div className={consultStep === 1 ? "space-y-5" : "hidden"}>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label
@@ -945,6 +957,16 @@ export default function HomeClient() {
                       </div>
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={() => setConsultStep(2)}
+                      data-step-next
+                      className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#1D3E8A] px-6 py-3 text-[14px] font-semibold text-[#F9F8F5] transition-all hover:bg-[#142D69] active:scale-[0.98] sm:w-auto"
+                    >
+                      Continue to scope &amp; date <ArrowRight className="h-4 w-4" />
+                    </button>
+                    </div>
+                    <div className={consultStep === 2 ? "space-y-5" : "hidden"}>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <div>
                         <label
@@ -1073,16 +1095,26 @@ export default function HomeClient() {
                       <span className="font-tabular text-[10.5px] text-[#4A4E57]">
                         Kept confidential and sent straight to a partner
                       </span>
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="inline-flex cursor-pointer items-center gap-2 bg-[#1D3E8A] px-6 py-3 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69] disabled:opacity-50"
-                      >
-                        <span>
-                          {submitting ? "Sending…" : "Request a consultation"}
-                        </span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setConsultStep(1)}
+                          className="min-h-[48px] cursor-pointer border border-[rgba(13,13,13,0.2)] px-4 text-[13.5px] font-medium text-[#0D0D0D] hover:border-[#1D3E8A]"
+                        >
+                          ← Back
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={submitting}
+                          className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 bg-[#1D3E8A] px-6 py-3 text-[14px] font-semibold text-[#F9F8F5] transition-all hover:bg-[#142D69] active:scale-[0.98] disabled:opacity-50"
+                        >
+                          <span>
+                            {submitting ? "Sending…" : "Request a consultation"}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
                     </div>
                   </form>
                 )}
@@ -1357,6 +1389,8 @@ export default function HomeClient() {
           </div>
         </div>
       )}
+
+      <MobileStickyCta />
 
       {/* Ask a question Drawer */}
       <AiAdvisor
