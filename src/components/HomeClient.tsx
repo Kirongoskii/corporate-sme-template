@@ -230,33 +230,31 @@ export default function HomeClient() {
         {/* ============================================================
             CHAPTER 1: SWISS EDITORIAL / FINANCIAL PRESS SPLIT HERO
            ============================================================ */}
-        <section className="bg-swiss-paper flex items-center border-b border-[rgba(13,13,13,0.14)] lg:min-h-[calc(100svh-68px)]">
+        <section className="flex items-center border-b border-white/10 bg-[#081326] text-[#F9F8F5] lg:min-h-[calc(100svh-68px)]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left 7 Columns — Monumental Editorial Headline + Metrics Strip */}
-              <div className="flex flex-col justify-between py-6 sm:py-8 lg:col-span-7 lg:border-r lg:border-[rgba(13,13,13,0.14)] lg:py-10 lg:pr-10 xl:py-14">
-                <div>
-                  <p className="mb-3 text-[13px] font-semibold text-[#1D3E8A]">
-                    Delta Corner, Westlands · Nairobi
-                  </p>
-                  <h1 className="animate-editorial-in font-editorial text-[38px] leading-[1.06] tracking-[-0.03em] text-[#0D0D0D] sm:text-[50px] lg:text-[52px] xl:text-[58px]">
-                    Practical tax, regulatory and growth advice for East African businesses.
-                  </h1>
+            <div className="grid grid-cols-1 items-center gap-8 py-10 lg:grid-cols-12 lg:py-14">
+              {/* Left 7 Columns — Monumental Editorial Headline */}
+              <div className="flex flex-col justify-center lg:col-span-7 lg:pr-8">
+                <p className="mb-4 text-[13.5px] font-semibold text-[#7EA6F8]">
+                  Delta Corner, Westlands · Nairobi
+                </p>
+                <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.035em] text-[#F9F8F5] sm:text-[60px] lg:text-[72px] xl:text-[80px]">
+                  Tax, regulatory and growth advice for East African boards.
+                </h1>
 
-                  <p className="animate-editorial-delay-1 mt-5 max-w-xl text-[15px] leading-[1.65] text-[#2A2D34] sm:text-[16.5px]">
-                    Meridian East Africa works with boards, founders and investors across Nairobi, Mombasa, Kigali, Kampala, Dar es Salaam and Addis Ababa — with a senior partner replying within 48 hours.
-                  </p>
+                <p className="animate-editorial-delay-1 mt-6 max-w-xl text-[16px] leading-[1.6] text-white/75 sm:text-[17.5px]">
+                  Senior partners across Nairobi, Kigali, Kampala, Dar es Salaam and Addis Ababa — replying directly within 48 hours.
+                </p>
 
-                  <div className="animate-editorial-delay-1 mt-7">
-                    <a href="#consult" className="inline-flex items-center gap-2 bg-[#1D3E8A] px-6 py-3.5 text-[14px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#142D69]">
-                      Book a consultation <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </div>
+                <div className="animate-editorial-delay-1 mt-8">
+                  <a href="#consult" className="inline-flex items-center gap-2.5 bg-[#F9F8F5] px-8 py-4 text-[15px] font-semibold text-[#081326] transition-colors hover:bg-[#DCE7FF]">
+                    Book a consultation <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
               </div>
 
-              {/* Right 5 Columns — Light-Mode 3D Architectural Wireframe Blueprint Globe */}
-              <div className="flex flex-col justify-center border-t border-[rgba(13,13,13,0.14)] py-5 lg:col-span-5 lg:border-t-0 lg:py-8 lg:pl-8">
+              {/* Right 5 Columns — Framed Architectural Blueprint Globe */}
+              <div className="rounded-sm bg-[#F9F8F5] p-4 text-[#0D0D0D] shadow-2xl lg:col-span-5 lg:p-5">
                 <EastAfricaNetwork3D
                   activeHubId={activeHubId}
                   onSelectHub={setActiveHubId}
@@ -333,8 +331,8 @@ export default function HomeClient() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Left 7 Columns — Swiss Numbered Practice Index */}
-              <div className="divide-y divide-[rgba(13,13,13,0.14)] border-y border-[rgba(13,13,13,0.14)] lg:col-span-7">
+              {/* Left 7 Columns — Oversized Typography Practice Selector */}
+              <div className="flex flex-col justify-center divide-y divide-[rgba(13,13,13,0.12)] border-y border-[rgba(13,13,13,0.12)] lg:col-span-7">
                 {PRACTICE_AREAS.map((practice) => {
                   const isActive = practice.id === activePractice.id;
                   return (
@@ -342,44 +340,26 @@ export default function HomeClient() {
                       key={practice.id}
                       type="button"
                       onClick={() => setActivePracticeId(practice.id)}
-                      className={
-                        "group flex w-full cursor-pointer items-start gap-4 py-5 text-left transition-colors sm:gap-6 sm:px-4 " +
-                        (isActive
-                          ? "border-l-[3px] border-l-[#1D3E8A] bg-[#F1EFEA] pl-3 sm:pl-4"
-                          : "border-l-[3px] border-l-transparent hover:bg-[#F1EFEA]/60")
-                      }
+                      className="group flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left transition-colors"
                     >
-                      <span
+                      <h3
                         className={
-                          "font-tabular text-xs font-semibold tracking-[0.12em] pt-1 " +
-                          (isActive ? "text-[#1D3E8A]" : "text-[#4A4E57]")
+                          "font-editorial text-[34px] leading-[1.02] tracking-[-0.03em] transition-colors sm:text-[46px] lg:text-[52px] " +
+                          (isActive
+                            ? "text-[#1D3E8A]"
+                            : "text-[#0D0D0D]/28 group-hover:text-[#0D0D0D]/70")
                         }
                       >
-                        {practice.number}
-                      </span>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between gap-3">
-                          <h3 className="font-editorial text-[26px] leading-tight text-[#0D0D0D] sm:text-[30px]">
-                            {practice.title}
-                          </h3>
-                          <ArrowUpRight
-                            className={
-                              "h-4 w-4 shrink-0 transition-transform " +
-                              (isActive
-                                ? "translate-x-0.5 -translate-y-0.5 text-[#1D3E8A]"
-                                : "text-[#4A4E57] group-hover:text-[#1D3E8A]")
-                            }
-                          />
-                        </div>
-                        <p className="mt-1.5 text-[13px] leading-relaxed text-[#4A4E57]">
-                          {practice.summary}
-                        </p>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-tabular text-[13px] text-[#4A4E57] font-medium ">
-                          <span className="text-[#1D3E8A]">{practice.typicalDuration}</span>
-                          <span>·</span>
-                          <span>{practice.startingKsh}</span>
-                        </div>
-                      </div>
+                        {practice.title}
+                      </h3>
+                      <ArrowUpRight
+                        className={
+                          "h-6 w-6 shrink-0 transition-transform " +
+                          (isActive
+                            ? "translate-x-0.5 -translate-y-0.5 text-[#1D3E8A]"
+                            : "text-[#0D0D0D]/25 group-hover:text-[#1D3E8A]")
+                        }
+                      />
                     </button>
                   );
                 })}
