@@ -230,81 +230,38 @@ export default function HomeClient() {
         {/* ============================================================
             CHAPTER 1: SWISS EDITORIAL / FINANCIAL PRESS SPLIT HERO
            ============================================================ */}
-        <section className="flex items-center border-b border-white/10 bg-[#081326] text-[#F9F8F5] lg:min-h-[calc(100svh-68px)]">
+        <section className="flex items-center border-b border-[rgba(13,13,13,0.14)] bg-[#F7F8FA] text-[#0B1220] lg:min-h-[calc(100svh-68px)]">
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-8 py-10 lg:grid-cols-12 lg:py-14">
-              {/* Left 7 Columns — Monumental Editorial Headline */}
+              {/* Left 7 Columns — Monumental Swiss Editorial Headline */}
               <div className="flex flex-col justify-center lg:col-span-7 lg:pr-8">
-                <p className="mb-4 text-[13.5px] font-semibold text-[#7EA6F8]">
+                <p className="mb-4 font-tabular text-[13px] font-semibold uppercase tracking-[0.14em] text-[#1D3E8A]">
                   Delta Corner, Westlands · Nairobi
                 </p>
-                <h1 className="animate-editorial-in font-editorial text-[44px] leading-[0.96] tracking-[-0.035em] text-[#F9F8F5] sm:text-[60px] lg:text-[72px] xl:text-[80px]">
+                <h1 className="animate-editorial-in font-editorial text-[46px] leading-[0.95] tracking-[-0.035em] text-[#0B1220] sm:text-[62px] lg:text-[74px] xl:text-[82px]">
                   Tax, regulatory and growth advice for East African boards.
                 </h1>
 
-                <p className="animate-editorial-delay-1 mt-6 max-w-xl text-[16px] leading-[1.6] text-white/75 sm:text-[17.5px]">
+                <p className="animate-editorial-delay-1 mt-6 max-w-xl text-[16px] leading-[1.6] text-[#3B4252] sm:text-[17.5px]">
                   Senior partners across Nairobi, Kigali, Kampala, Dar es Salaam and Addis Ababa — replying directly within 48 hours.
                 </p>
 
-                <div className="animate-editorial-delay-1 mt-8">
-                  <a href="#consult" className="inline-flex items-center gap-2.5 bg-[#F9F8F5] px-8 py-4 text-[15px] font-semibold text-[#081326] transition-colors hover:bg-[#DCE7FF]">
+                <div className="animate-editorial-delay-1 mt-8 flex flex-wrap items-center gap-5">
+                  <a href="#consult" className="inline-flex items-center gap-2.5 bg-[#0B1220] px-8 py-4 text-[15px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#1D3E8A]">
                     Book a consultation <ArrowRight className="h-4 w-4" />
                   </a>
+                  <span className="font-tabular text-[13px] font-medium text-[#4A4E57]">
+                    5 East African corridors · Direct partner oversight
+                  </span>
                 </div>
               </div>
 
-              {/* Right 5 Columns — Framed Architectural Blueprint Globe */}
-              <div className="rounded-sm bg-[#F9F8F5] p-4 text-[#0D0D0D] shadow-2xl lg:col-span-5 lg:p-5">
+              {/* Right 5 Columns — Architectural Blueprint Globe */}
+              <div className="border border-[rgba(13,13,13,0.12)] bg-white p-4 text-[#0D0D0D] shadow-[0_20px_50px_-28px_rgba(11,18,32,0.22)] lg:col-span-5 lg:p-5">
                 <EastAfricaNetwork3D
                   activeHubId={activeHubId}
                   onSelectHub={setActiveHubId}
                 />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-            CHAPTER 2: ARCHITECTURAL STATEMENT BAND
-           ============================================================ */}
-        <section className="relative overflow-hidden border-b border-[rgba(13,13,13,0.14)] bg-[#0D0D0D]">
-          <div className="relative min-h-[380px] sm:min-h-[430px] lg:min-h-[470px]">
-            <img
-              src="/images/hero-architecture.webp"
-              alt="Meridian East Africa architectural headquarters in Westlands, Nairobi"
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-80"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-[#0D0D0D]/70 via-[#0D0D0D]/25 to-transparent"
-              aria-hidden="true"
-            />
-
-            <div className="relative mx-auto flex min-h-[380px] max-w-7xl items-end px-4 py-10 sm:min-h-[430px] sm:px-6 lg:min-h-[470px] lg:items-center lg:px-8">
-              <div className="max-w-lg bg-[#F9F8F5] p-6 shadow-xl sm:p-8">
-                <h2 className="font-editorial text-[32px] leading-[1.04] text-[#0D0D0D] sm:text-[38px]">
-                  Senior partners who work alongside your team.
-                </h2>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-[#4A4E57]">
-                  From KRA eTIMS compliance and cross-border expansion to automating daily
-                  work, our partners lead each project themselves instead of handing it down.
-                </p>
-                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[rgba(13,13,13,0.12)] pt-4">
-                  <a
-                    href="#practices"
-                    className="inline-flex items-center gap-2 bg-[#0D0D0D] px-4 py-2.5 text-[13px] font-semibold text-[#F9F8F5] transition-colors hover:bg-[#1D3E8A]"
-                  >
-                    <span>See our services</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleOpenAdvisor}
-                    className="inline-flex cursor-pointer items-center gap-2 border border-[rgba(13,13,13,0.22)] bg-transparent px-4 py-2.5 text-[13px] font-semibold text-[#0D0D0D] transition-colors hover:border-[#1D3E8A] hover:text-[#1D3E8A]"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5 text-[#1D3E8A]" />
-                    <span>Ask a question</span>
-                  </button>
-                </div>
               </div>
             </div>
           </div>
@@ -331,8 +288,8 @@ export default function HomeClient() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Left 7 Columns — Oversized Typography Practice Selector */}
-              <div className="flex flex-col justify-center divide-y divide-[rgba(13,13,13,0.12)] border-y border-[rgba(13,13,13,0.12)] lg:col-span-7">
+              {/* Left 7 Columns — Swiss-Editorial Numbered Practice Index */}
+              <div className="flex flex-col justify-center divide-y divide-[rgba(13,13,13,0.14)] border-y border-[rgba(13,13,13,0.14)] lg:col-span-7">
                 {PRACTICE_AREAS.map((practice) => {
                   const isActive = practice.id === activePractice.id;
                   return (
@@ -340,24 +297,43 @@ export default function HomeClient() {
                       key={practice.id}
                       type="button"
                       onClick={() => setActivePracticeId(practice.id)}
-                      className="group flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left transition-colors"
+                      className={
+                        "group flex w-full cursor-pointer items-baseline gap-5 py-6 text-left transition-colors sm:gap-7 sm:px-3 " +
+                        (isActive ? "bg-white" : "hover:bg-white/60")
+                      }
                     >
-                      <h3
+                      <span
                         className={
-                          "font-editorial text-[34px] leading-[1.02] tracking-[-0.03em] transition-colors sm:text-[46px] lg:text-[52px] " +
-                          (isActive
-                            ? "text-[#1D3E8A]"
-                            : "text-[#0D0D0D]/28 group-hover:text-[#0D0D0D]/70")
+                          "shrink-0 font-tabular text-[22px] font-semibold tracking-tight sm:text-[26px] " +
+                          (isActive ? "text-[#1D3E8A]" : "text-[#4A4E57]/70")
                         }
                       >
-                        {practice.title}
-                      </h3>
+                        {practice.number}
+                      </span>
+                      <div className="flex-1">
+                        <div className="flex items-baseline justify-between gap-4">
+                          <h3
+                            className={
+                              "font-editorial text-[26px] leading-[1.08] tracking-[-0.02em] transition-colors sm:text-[32px] " +
+                              (isActive ? "text-[#0B1220]" : "text-[#0B1220]/75 group-hover:text-[#0B1220]")
+                            }
+                          >
+                            {practice.title}
+                          </h3>
+                          <span className="hidden shrink-0 font-tabular text-[13px] font-medium text-[#1D3E8A] sm:inline">
+                            {practice.startingKsh}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[14px] leading-relaxed text-[#4A4E57]">
+                          {practice.summary}
+                        </p>
+                      </div>
                       <ArrowUpRight
                         className={
-                          "h-6 w-6 shrink-0 transition-transform " +
+                          "h-5 w-5 shrink-0 self-center transition-transform " +
                           (isActive
                             ? "translate-x-0.5 -translate-y-0.5 text-[#1D3E8A]"
-                            : "text-[#0D0D0D]/25 group-hover:text-[#1D3E8A]")
+                            : "text-[#0D0D0D]/30 group-hover:text-[#1D3E8A]")
                         }
                       />
                     </button>
