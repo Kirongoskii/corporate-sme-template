@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Check,
+
   CheckCircle2,
-  MapPin,
+
   X,
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -27,18 +26,6 @@ import {
   type UrgencyLevel,
   type CaseStudy,
 } from "@/lib/meridian-data";
-
-const EastAfricaNetwork3D = dynamic(
-  () => import("@/components/EastAfricaNetwork3D"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[360px] flex-col items-center justify-center rounded-[24px] border border-white/10 bg-[#0B0B0D] text-[13px] font-medium text-[#FF4D3F]">
-        Loading East Africa Corridor Globe…
-      </div>
-    ),
-  }
-);
 
 export default function HomeClient() {
   const [activeHubId, setActiveHubId] = useState<HubId>("nairobi");
@@ -150,651 +137,552 @@ export default function HomeClient() {
     } finally {
       setSubmitting(false);
     }
+
   };
 
+  const label = "block text-[13px] font-medium text-[#3E4642]";
+  const field =
+    "mt-1.5 w-full rounded-none border border-[#CFC8B8] bg-[#FBFAF6] px-3.5 py-2.5 text-[14.5px] text-[#17201C] outline-none transition-colors focus:border-[#1E3A34] focus:ring-1 focus:ring-[#1E3A34]";
+  const btnPrimary =
+    "inline-flex min-h-[48px] items-center justify-center rounded-none bg-[#1E3A34] px-7 text-[14.5px] font-medium text-[#F6F3EC] no-underline transition-colors hover:bg-[#2C5148] disabled:opacity-50";
+  const btnOutline =
+    "inline-flex min-h-[48px] items-center justify-center rounded-none border border-[#1E3A34] px-7 text-[14.5px] font-medium text-[#1E3A34] no-underline transition-colors hover:bg-[#1E3A34] hover:text-[#F6F3EC]";
+  const linkArrow =
+    "group inline-flex items-center gap-2 text-[14.5px] font-medium text-[#1E3A34] no-underline";
+
   return (
-    <div className="min-h-screen bg-[#060607] pb-20 text-white md:pb-0">
+    <div className="min-h-screen bg-[#F6F3EC] pb-20 text-[#17201C] md:pb-0">
       <SiteHeader currentPath="/" />
       <ScrollProgressBar />
 
       <main>
-        {/* HERO — Reference 1 (AgentAI): pitch black, crimson ambient glow, tight sans headline with red highlights, dramatic crimson 3D globe + right glass hub card */}
-        <section className="relative overflow-hidden border-b border-white/[0.07] bg-[#060607] pb-16 pt-10 lg:pb-24 lg:pt-14">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/3 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,50,42,0.32)_0%,rgba(140,18,16,0.14)_40%,transparent_72%)] blur-2xl"
-          />
-
-          <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-              {/* Left Hero Column */}
-              <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium text-white/80 backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF3B30]" />
-                  <span>East Africa Corporate Advisory</span>
-                </div>
-
-                <h1 className="mt-6 font-sans text-[44px] font-medium leading-[0.98] tracking-[-0.04em] text-white sm:text-[62px] lg:text-[72px]">
-                  Your Regional
-                  <br />
-                  <span className="bg-gradient-to-r from-white via-[#FF8A80] to-[#E5322A] bg-clip-text text-transparent">
-                    Advisory Desk
-                  </span>
-                  <br />
-                  On Demand
-                </h1>
-
-                <p className="mt-5 max-w-[460px] text-[15px] leading-[1.65] text-white/60">
-                  Independent tax architecture, KRA & EAC regulatory strategy, and digital operations consulting for East African boards — led from Westlands, Nairobi.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <a
-                    href="#practice"
-                    className="inline-flex min-h-[46px] items-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-[13.5px] font-medium text-white no-underline backdrop-blur-md transition-colors hover:border-white/30 hover:bg-white/[0.1]"
-                  >
-                    Explore Practice
-                  </a>
-                  <a
-                    href="#consult"
-                    className="inline-flex min-h-[46px] items-center rounded-full bg-[#E5322A] px-6 text-[13.5px] font-medium text-white no-underline shadow-[0_0_32px_rgba(229,50,42,0.5)] transition-colors hover:bg-[#FF443A]"
-                  >
-                    Schedule Consultation
-                  </a>
-                </div>
-
-                {/* Three compact dark glass cards with real Meridian facts (no fake stats) */}
-                <div className="mt-10 grid grid-cols-3 gap-3">
-                  <div className="rounded-[18px] border border-white/[0.1] bg-white/[0.03] p-4 backdrop-blur-md">
-                    <p className="text-[11px] text-white/45">Regional Reach</p>
-                    <p className="mt-2 font-sans text-[22px] font-semibold tracking-[-0.03em] text-white sm:text-[26px]">
-                      6 Hubs
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/50">EAC & Horn</p>
-                  </div>
-                  <div className="rounded-[18px] border border-white/[0.1] bg-white/[0.03] p-4 backdrop-blur-md">
-                    <p className="text-[11px] text-white/45">Practices</p>
-                    <p className="mt-2 font-sans text-[22px] font-semibold tracking-[-0.03em] text-white sm:text-[26px]">
-                      {PRACTICE_AREAS.length} Desks
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/50">Tax to Strategy</p>
-                  </div>
-                  <div className="rounded-[18px] border border-[#E5322A]/35 bg-[#E5322A]/[0.08] p-4 backdrop-blur-md">
-                    <p className="text-[11px] text-[#FF8A80]">Mandate Pace</p>
-                    <p className="mt-2 font-sans text-[22px] font-semibold tracking-[-0.03em] text-white sm:text-[26px]">
-                      4–10 wks
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/60">Board-ready</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Hero Column — Crimson 3D Corridor Globe + Floating Active Hub Card */}
-              <div id="corridors" className="lg:col-span-6">
-                <div className="relative rounded-[26px] border border-white/[0.1] bg-gradient-to-b from-[#160808]/90 via-[#0B0708]/90 to-[#08080A] p-4 shadow-[0_30px_90px_-20px_rgba(229,50,42,0.28)] sm:p-5">
-                  <div className="mb-3 flex items-center justify-between text-[11.5px] text-white/55">
-                    <span className="font-medium text-white">East Africa Corridor Network</span>
-                    <span className="font-mono text-[#FF5A4E]">01 / 06</span>
-                  </div>
-                  <div className="h-[340px] w-full overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#070506] sm:h-[380px]">
-                    <EastAfricaNetwork3D
-                      activeHubId={activeHubId}
-                      onSelectHub={setActiveHubId}
-                    />
-                  </div>
-                  <div className="mt-4 flex flex-col justify-between gap-3 rounded-[18px] border border-white/[0.09] bg-white/[0.03] p-4 sm:flex-row sm:items-center">
-                    <div className="min-w-0">
-                      <p className="text-[11px] uppercase tracking-[0.14em] text-[#FF5A4E]">
-                        {activeHub.name} · {activeHub.country}
-                      </p>
-                      <p className="mt-1 text-[13.5px] font-medium text-white">
-                        {activeHub.role}
-                      </p>
-                      <p className="mt-0.5 text-[12px] text-white/55">
-                        Lead: {activeHub.leadPartner}
-                      </p>
-                    </div>
-                    <a
-                      href="#consult"
-                      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#E5322A] px-4 py-2 text-[12.5px] font-medium text-white no-underline transition-colors hover:bg-[#FF443A]"
-                    >
-                      Book a call
-                    </a>
-                  </div>
-                </div>
+        {/* HERO */}
+        <section className="border-b border-[#DCD6C8]">
+          <div className="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-12">
+            <div className="flex flex-col justify-center px-5 pb-12 pt-12 sm:px-8 lg:col-span-6 lg:py-24 lg:pl-10 lg:pr-14">
+              <p className="text-[14px] text-[#5B635E]">
+                Corporate &amp; regulatory advisory <span className="mx-2 text-[#A39C8C]">/</span> Nairobi
+              </p>
+              <h1 className="mt-6 font-serif text-[46px] font-normal leading-[1.02] tracking-[-0.015em] text-[#17201C] sm:text-[64px] lg:text-[76px]">
+                Clear counsel for East African boards.
+              </h1>
+              <p className="mt-7 max-w-[480px] text-[17px] leading-[1.65] text-[#3E4642]">
+                Independent tax architecture, KRA &amp; EAC regulatory strategy, and digital operations consulting for East African boards, led from Westlands, Nairobi.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a href="#consult" className={btnPrimary}>
+                  Schedule a consultation
+                </a>
+                <a href="#practice" className={linkArrow}>
+                  <span className="border-b border-[#1E3A34]/40 pb-0.5 group-hover:border-[#1E3A34]">Our practice areas</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
+            <figure className="relative m-0 lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[640px]">
+                <img
+                  src="/images/nairobi-skyline.webp"
+                  alt="The Nairobi skyline, with the Times Tower and surrounding high-rises, under heavy cloud"
+                  className="absolute inset-0 h-full w-full object-cover object-[55%_60%]"
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption className="absolute bottom-0 left-0 bg-[#F6F3EC] px-4 py-2.5 text-[12.5px] text-[#3E4642]">
+                Nairobi, Kenya
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* STATEMENT PARAGRAPH WITH CRIMSON KEY PHRASES (Reference 1 middle section) */}
-        <section className="bg-[#060607] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-3.5 py-1 text-[12px] text-white/75">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E5322A]" />
-                  About Meridian
-                </span>
+        {/* THE FIRM */}
+        <section className="py-20 sm:py-28">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-3">
+                <p className="border-t border-[#17201C] pt-3 text-[14px] font-medium text-[#17201C]">The firm</p>
               </div>
-              <div className="lg:col-span-8">
-                <p className="font-sans text-[28px] font-normal leading-[1.2] tracking-[-0.03em] text-white sm:text-[40px]">
-                  We{" "}
-                  <span className="text-[#E5322A]">structure</span> and advise{" "}
-                  <span className="text-[#E5322A]">East African boards</span>{" "}
-                  across tax, regulatory compliance, and{" "}
-                  <span className="text-[#E5322A]">cross-border expansion</span>{" "}
-                  — turning policy friction into operating clarity.
+              <div className="lg:col-span-9">
+                <p className="max-w-[900px] font-serif text-[30px] font-normal leading-[1.22] tracking-[-0.005em] text-[#17201C] sm:text-[40px] lg:text-[44px]">
+                  We structure and advise East African boards across tax, regulatory compliance, and cross-border expansion, turning policy friction into operating clarity.
                 </p>
               </div>
             </div>
 
-            {/* ROUNDED DARK BENTO GRID (Reference 1) */}
-            <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              {/* Left Large Rounded Panel with Crimson-Lit Photography */}
-              <div className="flex flex-col justify-between rounded-[26px] border border-white/[0.1] bg-gradient-to-b from-[#141418] to-[#0B0B0E] p-6 sm:p-8 lg:col-span-7">
-                <div className="text-center">
-                  <p className="inline-flex items-center gap-1.5 text-[12px] text-white/55">
-                    <MapPin className="h-3.5 w-3.5 text-[#E5322A]" />
-                    Delta Corner, Westlands
-                  </p>
-                  <h2 className="mt-2 font-sans text-[26px] font-medium tracking-[-0.025em] text-white sm:text-[32px]">
-                    Based in <span className="text-[#E5322A]">Nairobi, Kenya</span>
-                  </h2>
-                  <div className="mt-4">
-                    <a
-                      href="#consult"
-                      className="inline-flex items-center rounded-full border border-white/15 bg-black/70 px-5 py-2 text-[12.5px] font-medium text-white no-underline transition-colors hover:border-[#E5322A]"
-                    >
-                      Start a Mandate
-                    </a>
-                  </div>
-                </div>
-                <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-white/[0.08]">
+            <div className="mt-16 grid grid-cols-1 gap-10 sm:mt-20 lg:grid-cols-12 lg:gap-14">
+              <figure className="m-0 lg:col-span-7">
+                <div className="relative aspect-[3/2] w-full overflow-hidden">
                   <img
-                    src="/images/hero-architecture.webp"
-                    alt="Westlands Nairobi commercial architecture"
-                    className="h-full w-full object-cover brightness-90 contrast-110"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#B91C1C]/55 via-[#E5322A]/25 to-transparent mix-blend-multiply"
+                    src="/images/advisory-meeting.webp"
+                    alt="Two advisers talking through documents and laptops across a meeting table"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
                   />
                 </div>
-              </div>
-
-              {/* Right Stacked Rounded Dark Panels */}
-              <div className="flex flex-col gap-5 lg:col-span-5">
-                <div className="flex-1 rounded-[26px] border border-white/[0.1] bg-[#0D0D10] p-6 sm:p-7">
-                  <p className="text-[12.5px] leading-[1.6] text-white/55">
-                    Operating across East African trade corridors — from Westlands boardrooms to Mombasa port clearance and Kigali entity setup.
+              </figure>
+              <div className="flex flex-col justify-between lg:col-span-5">
+                <div>
+                  <h2 className="font-serif text-[28px] font-normal leading-[1.15] text-[#17201C] sm:text-[32px]">
+                    Based in Nairobi, working across the region
+                  </h2>
+                  <p className="mt-5 text-[16px] leading-[1.7] text-[#3E4642]">
+                    Operating across East African trade corridors, from Westlands boardrooms to Mombasa port clearance and Kigali entity setup.
                   </p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {REGIONAL_HUBS.map((hub) => (
-                      <button
-                        key={hub.id}
-                        type="button"
-                        onClick={() => setActiveHubId(hub.id)}
-                        className={"rounded-full border px-3.5 py-1.5 text-[12px] font-medium transition-colors " + (hub.id === activeHubId ? "border-[#E5322A] bg-[#E5322A] text-white" : "border-white/12 bg-white/[0.03] text-white/65 hover:border-white/30 hover:text-white")}
-                      >
-                        {hub.name}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="mt-5 rounded-[16px] border border-white/[0.08] bg-white/[0.03] p-4">
-                    <p className="text-[12px] font-medium text-[#FF5A4E]">{activeHub.corridorMetric}</p>
-                    <p className="mt-1 text-[13px] leading-[1.55] text-white/75">{activeHub.focus}</p>
-                  </div>
-                </div>
-
-                <div className="rounded-[26px] border border-white/[0.1] bg-[#0D0D10] p-6 sm:p-7">
-                  <div className="flex items-start gap-4">
-                    <img
-                      src="/images/advisory-table.webp"
-                      alt="Meridian advisory briefing room"
-                      className="h-16 w-16 shrink-0 rounded-[14px] object-cover ring-1 ring-white/10"
-                    />
-                    <div>
-                      <p className="text-[14px] leading-[1.55] text-white/85">
-                        “Defensible tax and regulatory architecture should feel quiet — because the hard structuring work is done before the audit.”
-                      </p>
-                      <p className="mt-2.5 text-[12px] text-white/50">
-                        <span className="font-medium text-white">Grace Muthoni, CFA</span> · Nairobi HQ
-                      </p>
+                  <dl className="mt-8 border-t border-[#DCD6C8] text-[15px]">
+                    <div className="flex justify-between gap-6 border-b border-[#DCD6C8] py-3.5">
+                      <dt className="text-[#5B635E]">Office</dt>
+                      <dd className="m-0 text-right text-[#17201C]">Delta Corner, Westlands, Nairobi</dd>
                     </div>
-                  </div>
+                    <div className="flex justify-between gap-6 border-b border-[#DCD6C8] py-3.5">
+                      <dt className="text-[#5B635E]">Regional desks</dt>
+                      <dd className="m-0 text-right text-[#17201C]">Kenya, Uganda, Rwanda, Tanzania, Ethiopia</dd>
+                    </div>
+                  </dl>
                 </div>
+                <a href="#consult" className={linkArrow + " mt-8"}>
+                  <span className="border-b border-[#1E3A34]/40 pb-0.5 group-hover:border-[#1E3A34]">Start a mandate</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* END-TO-END PRACTICE AREAS (Reference 1 bottom dark section with (01) cards & pill tags) */}
-        <section id="practice" className="border-t border-white/[0.07] bg-[#0A0A0D] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        {/* PRACTICE AREAS */}
+        <section id="practice" className="border-t border-[#DCD6C8] bg-[#EFEBE1] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11.5px] font-semibold text-[#060607]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E5322A]" />
-                  Practice Areas
-                </span>
-                <h2 className="mt-5 font-sans text-[34px] font-medium leading-[1.08] tracking-[-0.035em] text-white sm:text-[44px]">
-                  End-to-End Advisory Services
+                <p className="border-t border-[#17201C] pt-3 text-[14px] font-medium text-[#17201C]">Practice areas</p>
+                <h2 className="mt-6 font-serif text-[36px] font-normal leading-[1.08] text-[#17201C] sm:text-[46px]">
+                  What we advise on
                 </h2>
-                <p className="mt-4 text-[14.5px] leading-[1.65] text-white/55">
-                  We turn regulatory complexity and expansion plans into executable mandates — combining board strategy, KRA compliance, and workflow automation.
+                <p className="mt-5 max-w-[380px] text-[16px] leading-[1.7] text-[#3E4642]">
+                  We turn regulatory complexity and expansion plans into executable mandates, combining board strategy, KRA compliance, and workflow automation.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
-                {PRACTICE_AREAS.map((area) => (
-                  <article
-                    key={area.id}
-                    className="flex flex-col justify-between rounded-[24px] border border-white/[0.1] bg-gradient-to-br from-[#15151A] to-[#0B0B0E] p-6 transition-colors hover:border-[#E5322A]/45"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-sans text-[20px] font-medium leading-[1.2] tracking-[-0.02em] text-white">
+              <div className="lg:col-span-8">
+                <div className="border-t border-[#17201C]">
+                  {PRACTICE_AREAS.map((area) => (
+                    <article
+                      key={area.id}
+                      className="grid grid-cols-1 gap-5 border-b border-[#CFC8B8] py-8 sm:py-10 md:grid-cols-12 md:gap-8"
+                    >
+                      <div className="md:col-span-5">
+                        <h3 className="font-serif text-[26px] font-normal leading-[1.15] text-[#17201C] sm:text-[28px]">
                           {area.title}
                         </h3>
-                        <span className="shrink-0 font-mono text-[12px] text-white/40">
-                          ({area.number})
-                        </span>
+                        <p className="mt-4 text-[14px] text-[#5B635E]">
+                          {area.typicalDuration}
+                          <span className="mx-2 text-[#A39C8C]">·</span>
+                          <span className="text-[#17201C]">{area.startingKsh}</span>
+                        </p>
                       </div>
-                      <p className="mt-3 text-[13.5px] leading-[1.6] text-white/55">
-                        {area.summary}
-                      </p>
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {area.deliverables.map((d) => (
-                          <span
-                            key={d}
-                            className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[11.5px] text-white/75"
-                          >
-                            {d}
-                          </span>
-                        ))}
+                      <div className="md:col-span-7">
+                        <p className="text-[15.5px] leading-[1.7] text-[#3E4642]">{area.summary}</p>
+                        <ul className="mt-5 space-y-2 text-[14.5px] leading-[1.55] text-[#17201C]">
+                          {area.deliverables.map((d) => (
+                            <li key={d} className="flex gap-3">
+                              <span aria-hidden="true" className="mt-[11px] h-px w-4 shrink-0 bg-[#8C8574]" />
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </div>
-                    <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4 text-[12.5px]">
-                      <span className="text-white/55">{area.typicalDuration}</span>
-                      <span className="font-medium text-[#FF5A4E]">{area.startingKsh}</span>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CASE BRIEFS */}
-        <section id="cases" className="border-t border-white/[0.07] bg-[#060607] py-16 sm:py-24">
-          <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#FF5A4E]">
-                  Selected Mandates
-                </p>
-                <h2 className="mt-2 font-sans text-[32px] font-medium tracking-[-0.03em] text-white sm:text-[40px]">
-                  Representative East Africa Briefs
+        {/* REGIONAL DESKS */}
+        <section id="corridors" className="bg-[#17201C] py-20 text-[#F6F3EC] sm:py-28">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="border-t border-[#F6F3EC]/70 pt-3 text-[14px] font-medium">Regional desks</p>
+                <h2 className="mt-6 font-serif text-[36px] font-normal leading-[1.08] sm:text-[46px]">
+                  Across East Africa and the Horn
                 </h2>
+                <p className="mt-5 max-w-[360px] text-[16px] leading-[1.7] text-[#F6F3EC]/70">
+                  Select a city to see the focus of our work there and the partner who leads it.
+                </p>
               </div>
-              <Link
-                href="/portal"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white/70 no-underline hover:text-white"
-              >
-                <span>Open Client Portal</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {CASE_STUDIES.map((cs) => (
-                <article
-                  key={cs.id}
-                  className="flex flex-col justify-between rounded-[24px] border border-white/[0.1] bg-[#0D0D10] p-6"
-                >
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF5A4E]">
-                      {cs.sector} · {cs.corridor}
+              <div className="lg:col-span-8">
+                <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
+                  <ul className="m-0 list-none border-t border-[#F6F3EC]/60 p-0 md:col-span-5" role="tablist" aria-label="Regional desks">
+                    {REGIONAL_HUBS.map((hub) => {
+                      const active = hub.id === activeHubId;
+                      return (
+                        <li key={hub.id} className="border-b border-[#F6F3EC]/15">
+                          <button
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            onClick={() => setActiveHubId(hub.id)}
+                            className={"flex w-full items-baseline justify-between gap-4 py-4 text-left transition-colors " + (active ? "text-[#F6F3EC]" : "text-[#F6F3EC]/55 hover:text-[#F6F3EC]")}
+                          >
+                            <span className="font-serif text-[24px] leading-none sm:text-[26px]">{hub.name}</span>
+                            <span className="text-[13px]">{hub.country}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="md:col-span-7 md:border-l md:border-[#F6F3EC]/15 md:pl-10" role="tabpanel" aria-live="polite">
+                    <p className="text-[14px] text-[#C9B58A]">
+                      {activeHub.name} <span className="mx-1.5 text-[#F6F3EC]/40">/</span> {activeHub.country}
                     </p>
-                    <h3 className="mt-3 font-sans text-[19px] font-medium leading-[1.25] text-white">
-                      {cs.client}
+                    <h3 className="mt-3 font-serif text-[30px] font-normal leading-[1.12] sm:text-[34px]">
+                      {activeHub.role}
                     </h3>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.6] text-white/55">
-                      {cs.challenge}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4">
-                    <span className="text-[12.5px] font-medium text-white">{cs.impactMetric}</span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveBrief(cs)}
-                      className="text-[12.5px] font-medium text-[#FF5A4E] hover:underline"
+                    <p className="mt-5 text-[16px] leading-[1.7] text-[#F6F3EC]/80">{activeHub.focus}</p>
+                    <dl className="mt-8 border-t border-[#F6F3EC]/20 text-[15px]">
+                      <div className="flex justify-between gap-6 border-b border-[#F6F3EC]/15 py-3.5">
+                        <dt className="text-[#F6F3EC]/60">Lead partner</dt>
+                        <dd className="m-0 text-right">{activeHub.leadPartner}</dd>
+                      </div>
+                      <div className="flex justify-between gap-6 border-b border-[#F6F3EC]/15 py-3.5">
+                        <dt className="text-[#F6F3EC]/60">Corridor</dt>
+                        <dd className="m-0 text-right">{activeHub.corridorMetric}</dd>
+                      </div>
+                    </dl>
+                    <a
+                      href="#consult"
+                      className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-none border border-[#F6F3EC]/60 px-7 text-[14.5px] font-medium text-[#F6F3EC] no-underline transition-colors hover:bg-[#F6F3EC] hover:text-[#17201C]"
                     >
-                      Read Brief →
-                    </button>
+                      Discuss a mandate here
+                    </a>
                   </div>
-                </article>
-              ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* INTERACTIVE SCOPE & FEE ESTIMATOR + TWO-STEP CONSULTATION SCHEDULER */}
+        {/* ILLUSTRATIVE BRIEFS */}
+        <section id="cases" className="py-20 sm:py-28">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="border-t border-[#17201C] pt-3 text-[14px] font-medium text-[#17201C]">Illustrative briefs</p>
+                <h2 className="mt-6 font-serif text-[36px] font-normal leading-[1.08] text-[#17201C] sm:text-[46px]">
+                  How a mandate typically unfolds
+                </h2>
+                <p className="mt-5 max-w-[360px] text-[16px] leading-[1.7] text-[#3E4642]">
+                  Sample scenarios written for this demonstration site. They are not records of client work.
+                </p>
+                <Link href="/portal" className={linkArrow + " mt-7"}>
+                  <span className="border-b border-[#1E3A34]/40 pb-0.5 group-hover:border-[#1E3A34]">Open the client portal</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-8">
+                <div className="border-t border-[#17201C]">
+                  {CASE_STUDIES.map((cs) => (
+                    <article key={cs.id} className="grid grid-cols-1 gap-4 border-b border-[#CFC8B8] py-8 md:grid-cols-12 md:gap-8">
+                      <div className="md:col-span-4">
+                        <p className="text-[14px] leading-[1.5] text-[#5B635E]">{cs.sector}</p>
+                        <p className="mt-1 text-[14px] text-[#5B635E]">{cs.corridor}</p>
+                      </div>
+                      <div className="md:col-span-8">
+                        <h3 className="font-serif text-[25px] font-normal leading-[1.18] text-[#17201C]">{cs.client}</h3>
+                        <p className="mt-3 text-[15.5px] leading-[1.7] text-[#3E4642]">{cs.challenge}</p>
+                        <button
+                          type="button"
+                          onClick={() => setActiveBrief(cs)}
+                          className={linkArrow + " mt-4"}
+                        >
+                          <span className="border-b border-[#1E3A34]/40 pb-0.5 group-hover:border-[#1E3A34]">Read the brief</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ESTIMATOR + CONSULTATION */}
         <section
           id="consult"
           ref={consultRef}
-          className="border-t border-white/[0.07] bg-[#0A0A0D] py-16 sm:py-24"
+          className="scroll-mt-20 border-t border-[#DCD6C8] bg-[#EFEBE1] py-20 sm:py-28"
         >
-          <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              {/* Left 5 cols: Fee Estimator */}
-              <div className="rounded-[26px] border border-white/[0.1] bg-[#0D0D10] p-6 sm:p-8 lg:col-span-5">
-                <p className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#FF5A4E]">
-                  Mandate Estimator
-                </p>
-                <h2 className="mt-2 font-sans text-[26px] font-medium tracking-[-0.025em] text-white">
-                  Indicative Advisory Scope
+              <div className="lg:col-span-4">
+                <p className="border-t border-[#17201C] pt-3 text-[14px] font-medium text-[#17201C]">Consultation</p>
+                <h2 className="mt-6 font-serif text-[36px] font-normal leading-[1.08] text-[#17201C] sm:text-[46px]">
+                  Scope your mandate and book a partner briefing
                 </h2>
-
-                <div className="mt-6 space-y-5">
-                  <div>
-                    <label htmlFor="est-practice" className="block text-[12px] font-medium text-white/65">
-                      Practice Desk
-                    </label>
-                    <select
-                      id="est-practice"
-                      value={estPracticeId}
-                      onChange={(e) => setEstPracticeId(e.target.value)}
-                      className="mt-2 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13.5px] text-white outline-none focus:border-[#E5322A]"
-                    >
-                      {PRACTICE_AREAS.map((p) => (
-                        <option key={p.id} value={p.id}>{p.title}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label htmlFor="est-size" className="block text-[12px] font-medium text-white/65">
-                        Team Scale
-                      </label>
-                      <select
-                        id="est-size"
-                        value={estTeamSize}
-                        onChange={(e) => setEstTeamSize(e.target.value as TeamSize)}
-                        className="mt-2 w-full rounded-xl border border-white/15 bg-[#060607] px-3 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                      >
-                        <option value="10–50">10–50 Staff</option>
-                        <option value="50–250">50–250 Staff</option>
-                        <option value="250+">250+ Enterprise</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="est-urgency" className="block text-[12px] font-medium text-white/65">
-                        Timeline
-                      </label>
-                      <select
-                        id="est-urgency"
-                        value={estUrgency}
-                        onChange={(e) => setEstUrgency(e.target.value as UrgencyLevel)}
-                        className="mt-2 w-full rounded-xl border border-white/15 bg-[#060607] px-3 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                      >
-                        <option value="standard">Standard (6–10 wks)</option>
-                        <option value="accelerated">Accelerated (3–5 wks)</option>
-                        <option value="urgent">Board Deadline (&lt;3 wks)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 text-[13px] text-white/80">
-                    <input
-                      type="checkbox"
-                      checked={estAiRetainer}
-                      onChange={(e) => setEstAiRetainer(e.target.checked)}
-                      className="h-4 w-4 accent-[#E5322A]"
-                    />
-                    <span>Include ongoing AI workflow & reporting retainer</span>
-                  </label>
-
-                  <div className="rounded-[18px] border border-[#E5322A]/35 bg-[#E5322A]/[0.08] p-4">
-                    <p className="text-[11.5px] text-white/60">Indicative Investment</p>
-                    <p className="mt-1 font-sans text-[28px] font-semibold tracking-[-0.03em] text-white">
-                      {formatKsh(estimate.minKsh)} – {formatKsh(estimate.maxKsh)}
-                    </p>
-                    <p className="mt-1 text-[12px] text-white/55">
-                      Estimated delivery: {estimate.durationLabel}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={scrollToConsultWithEstimate}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[13px] font-medium text-white transition-colors hover:border-[#E5322A]"
-                  >
-                    Apply Scope to Consultation →
-                  </button>
-                </div>
+                <p className="mt-5 max-w-[360px] text-[16px] leading-[1.7] text-[#3E4642]">
+                  Use the estimator for an indicative range, then send your details. A partner confirms the scope before any engagement begins.
+                </p>
               </div>
 
-              {/* Right 7 cols: Two-step Consultation Form */}
-              <div className="rounded-[26px] border border-white/[0.1] bg-[#0D0D10] p-6 sm:p-8 lg:col-span-7">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#FF5A4E]">
-                      Partner Briefing
-                    </p>
-                    <h2 className="mt-1.5 font-sans text-[26px] font-medium tracking-[-0.025em] text-white">
-                      Schedule a Consultation
-                    </h2>
+              <div className="grid grid-cols-1 gap-6 lg:col-span-8">
+                {/* Fee Estimator */}
+                <div className="border border-[#D6CFC0] bg-[#F6F3EC] p-6 sm:p-8">
+                  <h3 className="font-serif text-[26px] font-normal leading-[1.15] text-[#17201C]">
+                    Indicative advisory scope
+                  </h3>
+
+                  <div className="mt-6 space-y-5">
+                    <div>
+                      <label htmlFor="est-practice" className={label}>Practice desk</label>
+                      <select
+                        id="est-practice"
+                        value={estPracticeId}
+                        onChange={(e) => setEstPracticeId(e.target.value)}
+                        className={field}
+                      >
+                        {PRACTICE_AREAS.map((p) => (
+                          <option key={p.id} value={p.id}>{p.title}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="est-size" className={label}>Team scale</label>
+                        <select
+                          id="est-size"
+                          value={estTeamSize}
+                          onChange={(e) => setEstTeamSize(e.target.value as TeamSize)}
+                          className={field}
+                        >
+                          <option value="10–50">10–50 Staff</option>
+                          <option value="50–250">50–250 Staff</option>
+                          <option value="250+">250+ Enterprise</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="est-urgency" className={label}>Timeline</label>
+                        <select
+                          id="est-urgency"
+                          value={estUrgency}
+                          onChange={(e) => setEstUrgency(e.target.value as UrgencyLevel)}
+                          className={field}
+                        >
+                          <option value="standard">Standard (6–10 wks)</option>
+                          <option value="accelerated">Accelerated (3–5 wks)</option>
+                          <option value="urgent">Board Deadline (&lt;3 wks)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <label className="flex cursor-pointer items-start gap-3 text-[14px] leading-[1.5] text-[#17201C]">
+                      <input
+                        type="checkbox"
+                        checked={estAiRetainer}
+                        onChange={(e) => setEstAiRetainer(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 rounded-none accent-[#1E3A34]"
+                      />
+                      <span>Include ongoing AI workflow &amp; reporting retainer</span>
+                    </label>
+
+                    <div className="border-t border-[#17201C] pt-5" aria-live="polite">
+                      <p className="text-[13.5px] text-[#5B635E]">Indicative investment</p>
+                      <p className="mt-1.5 font-serif text-[28px] leading-[1.15] text-[#17201C] sm:text-[30px]">
+                        {formatKsh(estimate.minKsh)} – {formatKsh(estimate.maxKsh)}
+                      </p>
+                      <p className="mt-2 text-[14px] text-[#5B635E]">
+                        Estimated delivery: {estimate.durationLabel}
+                      </p>
+                    </div>
+
+                    <button type="button" onClick={scrollToConsultWithEstimate} className={btnOutline + " w-full"}>
+                      Use this scope in the form
+                    </button>
                   </div>
-                  <span className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11.5px] text-white/70">
-                    Step {consultStep} / 2
-                  </span>
                 </div>
 
-                {confirmation ? (
-                  <div className="mt-6 rounded-[20px] border border-[#E5322A]/40 bg-[#E5322A]/[0.08] p-6">
-                    <div className="flex items-center gap-2.5 text-[#FF5A4E]">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="text-[13px] font-semibold">Briefing Request Received</span>
-                    </div>
-                    <h3 className="mt-3 font-sans text-[22px] font-medium text-white">
-                      Reference: {confirmation.ref_code}
+                {/* Two-step Consultation Form */}
+                <div className="border border-[#D6CFC0] bg-[#F6F3EC] p-6 sm:p-8">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-serif text-[26px] font-normal leading-[1.15] text-[#17201C]">
+                      Schedule a consultation
                     </h3>
-                    <p className="mt-2 text-[13.5px] text-white/70">
-                      Booked for {confirmation.company_name} on {confirmation.preferred_date} ({confirmation.preferred_slot}).
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      <a
-                        href={confirmation.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] items-center rounded-full bg-[#E5322A] px-5 text-[13px] font-medium text-white no-underline hover:bg-[#FF443A]"
-                      >
-                        Confirm on WhatsApp →
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => { setConfirmation(null); setConsultStep(1); }}
-                        className="inline-flex min-h-[42px] items-center rounded-full border border-white/15 px-5 text-[13px] text-white/75 hover:text-white"
-                      >
-                        New Request
-                      </button>
-                    </div>
+                    <span className="shrink-0 text-[13.5px] text-[#5B635E]">Step {consultStep} of 2</span>
                   </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                    {consultStep === 1 ? (
-                      <>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                  {confirmation ? (
+                    <div className="mt-6 border-t border-[#17201C] pt-6">
+                      <div className="flex items-center gap-2.5 text-[#1E3A34]">
+                        <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                        <span className="text-[14px] font-medium">Briefing request received</span>
+                      </div>
+                      <p className="mt-3 font-serif text-[26px] text-[#17201C]">
+                        Reference: {confirmation.ref_code}
+                      </p>
+                      <p className="mt-2 text-[15px] text-[#3E4642]">
+                        Booked for {confirmation.company_name} on {confirmation.preferred_date} ({confirmation.preferred_slot}).
+                      </p>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <a href={confirmation.whatsappUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+                          Confirm on WhatsApp
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => { setConfirmation(null); setConsultStep(1); }}
+                          className={btnOutline}
+                        >
+                          New request
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                      {consultStep === 1 ? (
+                        <>
+                          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div>
+                              <label htmlFor="company_name" className={label}>Company / Organisation *</label>
+                              <input
+                                id="company_name"
+                                type="text"
+                                required
+                                value={companyName}
+                                onChange={(e) => setCompanyName(e.target.value)}
+                                placeholder="e.g. Rift Valley Logistics Ltd"
+                                className={field}
+                              />
+                            </div>
+                            <div>
+                              <label htmlFor="contact_name" className={label}>Your Name *</label>
+                              <input
+                                id="contact_name"
+                                type="text"
+                                required
+                                value={contactName}
+                                onChange={(e) => setContactName(e.target.value)}
+                                placeholder="e.g. David Kamau"
+                                className={field}
+                              />
+                            </div>
+                            <div>
+                              <label htmlFor="work_email" className={label}>Work Email *</label>
+                              <input
+                                id="work_email"
+                                type="email"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="name@company.co.ke"
+                                className={field}
+                              />
+                            </div>
+                            <div>
+                              <label htmlFor="work_phone" className={label}>Phone / WhatsApp *</label>
+                              <input
+                                id="work_phone"
+                                type="tel"
+                                required
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                placeholder="+254 7XX XXX XXX"
+                                className={field}
+                              />
+                            </div>
+                          </div>
+                          {step1Error && (
+                            <p role="alert" className="text-[13.5px] text-[#8E2F2A]">{step1Error}</p>
+                          )}
+                          <div className="pt-1">
+                            <button type="button" onClick={handleNextStep} className={btnPrimary + " w-full sm:w-auto"}>
+                              Continue to mandate details
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div>
+                              <label htmlFor="practice_area" className={label}>Practice Area</label>
+                              <select
+                                id="practice_area"
+                                value={practiceArea}
+                                onChange={(e) => setPracticeArea(e.target.value)}
+                                className={field}
+                              >
+                                {PRACTICE_AREAS.map((p) => (
+                                  <option key={p.id} value={p.title}>{p.title}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label htmlFor="budget_tier" className={label}>Budget Tier</label>
+                              <select
+                                id="budget_tier"
+                                value={budgetTier}
+                                onChange={(e) => setBudgetTier(e.target.value)}
+                                className={field}
+                              >
+                                {BUDGET_TIERS.map((tier) => (
+                                  <option key={tier} value={tier}>{tier}</option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label htmlFor="preferred_date" className={label}>Preferred Date</label>
+                              <input
+                                id="preferred_date"
+                                type="date"
+                                value={preferredDate}
+                                onChange={(e) => setPreferredDate(e.target.value)}
+                                className={field}
+                              />
+                            </div>
+                            <div>
+                              <label htmlFor="preferred_slot" className={label}>Nairobi Time Slot</label>
+                              <select
+                                id="preferred_slot"
+                                value={preferredSlot}
+                                onChange={(e) => setPreferredSlot(e.target.value)}
+                                className={field}
+                              >
+                                {NAIROBI_SLOTS.map((slot) => (
+                                  <option key={slot} value={slot}>{slot}</option>
+                                ))}
+                              </select>
+                            </div>
+                          </div>
                           <div>
-                            <label htmlFor="company_name" className="block text-[12px] font-medium text-white/70">
-                              Company / Organisation *
-                            </label>
-                            <input
-                              id="company_name"
-                              type="text"
-                              required
-                              value={companyName}
-                              onChange={(e) => setCompanyName(e.target.value)}
-                              placeholder="e.g. Rift Valley Logistics Ltd"
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13.5px] text-white outline-none focus:border-[#E5322A]"
+                            <label htmlFor="brief" className={label}>Mandate Brief (optional)</label>
+                            <textarea
+                              id="brief"
+                              rows={3}
+                              value={brief}
+                              onChange={(e) => setBrief(e.target.value)}
+                              placeholder="Key entities, markets, or compliance deadlines..."
+                              className={field}
                             />
                           </div>
-                          <div>
-                            <label htmlFor="contact_name" className="block text-[12px] font-medium text-white/70">
-                              Your Name *
-                            </label>
-                            <input
-                              id="contact_name"
-                              type="text"
-                              required
-                              value={contactName}
-                              onChange={(e) => setContactName(e.target.value)}
-                              placeholder="e.g. David Kamau"
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13.5px] text-white outline-none focus:border-[#E5322A]"
-                            />
+                          {submitError && (
+                            <p role="alert" className="text-[13.5px] text-[#8E2F2A]">{submitError}</p>
+                          )}
+                          <div className="flex flex-wrap gap-3 pt-1">
+                            <button type="button" onClick={() => setConsultStep(1)} className={btnOutline}>
+                              Back
+                            </button>
+                            <button type="submit" disabled={submitting} className={btnPrimary + " flex-1"}>
+                              {submitting ? "Submitting…" : "Confirm partner briefing"}
+                            </button>
                           </div>
-                          <div>
-                            <label htmlFor="work_email" className="block text-[12px] font-medium text-white/70">
-                              Work Email *
-                            </label>
-                            <input
-                              id="work_email"
-                              type="email"
-                              required
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              placeholder="name@company.co.ke"
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13.5px] text-white outline-none focus:border-[#E5322A]"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="work_phone" className="block text-[12px] font-medium text-white/70">
-                              Phone / WhatsApp *
-                            </label>
-                            <input
-                              id="work_phone"
-                              type="tel"
-                              required
-                              value={phone}
-                              onChange={(e) => setPhone(e.target.value)}
-                              placeholder="+254 7XX XXX XXX"
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13.5px] text-white outline-none focus:border-[#E5322A]"
-                            />
-                          </div>
-                        </div>
-                        {step1Error && (
-                          <p role="alert" className="text-[12.5px] text-[#FF6B63]">{step1Error}</p>
-                        )}
-                        <div className="pt-2">
-                          <button
-                            type="button"
-                            onClick={handleNextStep}
-                            className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-[#E5322A] px-6 text-[13.5px] font-medium text-white shadow-[0_0_28px_rgba(229,50,42,0.45)] transition-colors hover:bg-[#FF443A]"
-                          >
-                            Continue to Mandate Details →
-                          </button>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div>
-                            <label htmlFor="practice_area" className="block text-[12px] font-medium text-white/70">
-                              Practice Area
-                            </label>
-                            <select
-                              id="practice_area"
-                              value={practiceArea}
-                              onChange={(e) => setPracticeArea(e.target.value)}
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                            >
-                              {PRACTICE_AREAS.map((p) => (
-                                <option key={p.id} value={p.title}>{p.title}</option>
-                              ))}
-                            </select>
-                          </div>
-                          <div>
-                            <label htmlFor="budget_tier" className="block text-[12px] font-medium text-white/70">
-                              Budget Tier
-                            </label>
-                            <select
-                              id="budget_tier"
-                              value={budgetTier}
-                              onChange={(e) => setBudgetTier(e.target.value)}
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                            >
-                              {BUDGET_TIERS.map((tier) => (
-                                <option key={tier} value={tier}>{tier}</option>
-                              ))}
-                            </select>
-                          </div>
-                          <div>
-                            <label htmlFor="preferred_date" className="block text-[12px] font-medium text-white/70">
-                              Preferred Date
-                            </label>
-                            <input
-                              id="preferred_date"
-                              type="date"
-                              value={preferredDate}
-                              onChange={(e) => setPreferredDate(e.target.value)}
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="preferred_slot" className="block text-[12px] font-medium text-white/70">
-                              Nairobi Time Slot
-                            </label>
-                            <select
-                              id="preferred_slot"
-                              value={preferredSlot}
-                              onChange={(e) => setPreferredSlot(e.target.value)}
-                              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                            >
-                              {NAIROBI_SLOTS.map((slot) => (
-                                <option key={slot} value={slot}>{slot}</option>
-                              ))}
-                            </select>
-                          </div>
-                        </div>
-                        <div>
-                          <label htmlFor="brief" className="block text-[12px] font-medium text-white/70">
-                            Mandate Brief (optional)
-                          </label>
-                          <textarea
-                            id="brief"
-                            rows={3}
-                            value={brief}
-                            onChange={(e) => setBrief(e.target.value)}
-                            placeholder="Key entities, markets, or compliance deadlines..."
-                            className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#060607] px-3.5 py-2.5 text-[13px] text-white outline-none focus:border-[#E5322A]"
-                          />
-                        </div>
-                        {submitError && (
-                          <p role="alert" className="text-[12.5px] text-[#FF6B63]">{submitError}</p>
-                        )}
-                        <div className="flex flex-wrap gap-3 pt-2">
-                          <button
-                            type="button"
-                            onClick={() => setConsultStep(1)}
-                            className="inline-flex min-h-[46px] items-center rounded-full border border-white/15 px-5 text-[13px] text-white/75 hover:text-white"
-                          >
-                            ← Back
-                          </button>
-                          <button
-                            type="submit"
-                            disabled={submitting}
-                            className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full bg-[#E5322A] px-6 text-[13.5px] font-medium text-white shadow-[0_0_28px_rgba(229,50,42,0.45)] transition-colors hover:bg-[#FF443A] disabled:opacity-50"
-                          >
-                            {submitting ? "Submitting…" : "Confirm Partner Briefing"}
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </form>
-                )}
+                        </>
+                      )}
+                    </form>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -802,13 +690,35 @@ export default function HomeClient() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.08] bg-[#060607] py-10 text-[12.5px] text-white/45">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p>Meridian East Africa · Delta Corner, Westlands, Nairobi</p>
-          <div className="flex items-center gap-5">
-            <Link href="/portal" className="text-white/60 no-underline hover:text-white">Client Portal</Link>
-            <Link href="/admin" className="text-white/60 no-underline hover:text-white">Partner Desk</Link>
+      <footer className="bg-[#17201C] py-14 text-[#F6F3EC]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 gap-10 border-b border-[#F6F3EC]/15 pb-10 md:grid-cols-12">
+            <div className="md:col-span-6">
+              <p className="font-serif text-[30px] leading-none">Meridian East Africa</p>
+              <p className="mt-4 max-w-[380px] text-[15px] leading-[1.65] text-[#F6F3EC]/70">
+                Corporate &amp; regulatory advisory, led from Delta Corner, Westlands, Nairobi.
+              </p>
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-[13.5px] text-[#F6F3EC]/55">Explore</p>
+              <ul className="m-0 mt-3 list-none space-y-2 p-0 text-[15px]">
+                <li><a href="#practice" className="text-[#F6F3EC]/85 no-underline hover:text-white">Practice areas</a></li>
+                <li><a href="#corridors" className="text-[#F6F3EC]/85 no-underline hover:text-white">Regional desks</a></li>
+                <li><a href="#cases" className="text-[#F6F3EC]/85 no-underline hover:text-white">Illustrative briefs</a></li>
+                <li><a href="#consult" className="text-[#F6F3EC]/85 no-underline hover:text-white">Consultation</a></li>
+              </ul>
+            </div>
+            <div className="md:col-span-3">
+              <p className="text-[13.5px] text-[#F6F3EC]/55">Clients &amp; partners</p>
+              <ul className="m-0 mt-3 list-none space-y-2 p-0 text-[15px]">
+                <li><Link href="/portal" className="text-[#F6F3EC]/85 no-underline hover:text-white">Client Portal</Link></li>
+                <li><Link href="/admin" className="text-[#F6F3EC]/85 no-underline hover:text-white">Partner Desk</Link></li>
+              </ul>
+            </div>
           </div>
+          <p className="pt-6 text-[13px] text-[#F6F3EC]/50">
+            Demonstration website. Briefs shown here are illustrative scenarios.
+          </p>
         </div>
       </footer>
 
@@ -817,19 +727,20 @@ export default function HomeClient() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          aria-label={activeBrief.client}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#17201C]/70 p-4"
           onClick={() => setActiveBrief(null)}
         >
           <div
-            className="w-full max-w-lg rounded-[24px] border border-white/15 bg-[#0F0F13] p-6 text-white shadow-2xl"
+            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-none bg-[#F6F3EC] p-6 text-[#17201C] shadow-2xl sm:p-9"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF5A4E]">
-                  {activeBrief.sector} · {activeBrief.corridor}
+                <p className="text-[13.5px] text-[#5B635E]">
+                  Illustrative brief <span className="mx-1.5 text-[#A39C8C]">/</span> {activeBrief.sector}
                 </p>
-                <h3 className="mt-2 font-sans text-[22px] font-medium text-white">
+                <h3 className="mt-2 font-serif text-[28px] font-normal leading-[1.15] text-[#17201C]">
                   {activeBrief.client}
                 </h3>
               </div>
@@ -837,18 +748,18 @@ export default function HomeClient() {
                 type="button"
                 aria-label="Close brief"
                 onClick={() => setActiveBrief(null)}
-                className="rounded-full border border-white/15 p-1.5 text-white/70 hover:text-white"
+                className="rounded-none border border-[#CFC8B8] p-2 text-[#3E4642] hover:text-[#17201C]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-4 text-[13.5px] leading-[1.6] text-white/70">{activeBrief.challenge}</p>
-            <p className="mt-3 text-[13.5px] leading-[1.6] text-white/85">{activeBrief.headline}</p>
-            <ul className="mt-4 space-y-2">
-              {activeBrief.outcomes.map((o) => (
-                <li key={o.label} className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[13px]">
-                  <span className="text-white/70">{o.label}</span>
-                  <span className="font-medium text-[#FF5A4E]">{o.value}</span>
+            <p className="mt-5 text-[15px] leading-[1.7] text-[#3E4642]">{activeBrief.challenge}</p>
+            <p className="mt-6 text-[13.5px] font-medium text-[#17201C]">Approach</p>
+            <ul className="mt-3 space-y-2.5 text-[15px] leading-[1.6] text-[#17201C]">
+              {activeBrief.intervention.map((step) => (
+                <li key={step} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-[12px] h-px w-4 shrink-0 bg-[#8C8574]" />
+                  <span>{step}</span>
                 </li>
               ))}
             </ul>
