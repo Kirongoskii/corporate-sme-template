@@ -159,11 +159,11 @@ export default function EastAfricaNetwork3D({
     const ambient = new THREE.AmbientLight(0xffffff, 1.35);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfffdf9, 0.95);
+    const keyLight = new THREE.DirectionalLight(0xff4d3f, 1.35);
     keyLight.position.set(3.5, 4.0, 5.0);
     scene.add(keyLight);
 
-    const coolRim = new THREE.DirectionalLight(0xd7e2f7, 0.7);
+    const coolRim = new THREE.DirectionalLight(0xe5322a, 1.15);
     coolRim.position.set(-4.0, -2.0, 2.5);
     scene.add(coolRim);
 
@@ -176,7 +176,7 @@ export default function EastAfricaNetwork3D({
     // 1. Crisp alabaster/newsprint paper sphere core
     const coreGeo = new THREE.SphereGeometry(RADIUS * 0.992, 64, 64);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0xfcfbf8,
+      color: 0x110607,
       roughness: 0.88,
       metalness: 0.02,
     });
@@ -187,8 +187,8 @@ export default function EastAfricaNetwork3D({
       transparent: true,
       depthWrite: false,
       uniforms: {
-        uColorInner: { value: new THREE.Color(0xd7e2f7) },
-        uColorEdge: { value: new THREE.Color(0x6d93d6) },
+        uColorInner: { value: new THREE.Color(0x5a0d0b) },
+        uColorEdge: { value: new THREE.Color(0xff3b30) },
       },
       vertexShader: `
         varying vec3 vNormalView;
@@ -222,12 +222,12 @@ export default function EastAfricaNetwork3D({
 
     // 3. Delicate architectural graticule (15-degree latitude & longitude)
     const graticuleMat = new THREE.LineBasicMaterial({
-      color: 0x64748b,
+      color: 0x5c1816,
       transparent: true,
       opacity: 0.2,
     });
     const accentMeridianMat = new THREE.LineBasicMaterial({
-      color: 0x1d3e8a,
+      color: 0xff3b30,
       transparent: true,
       opacity: 0.24,
     });
@@ -269,11 +269,11 @@ export default function EastAfricaNetwork3D({
       globeGroup.add(new THREE.Line(geo, mat));
     };
 
-    addCoastline(AFRICA_OUTLINE, 0x1f2937, 0.72, 1.006);
-    addCoastline(MADAGASCAR_OUTLINE, 0x1f2937, 0.65, 1.006);
-    addCoastline(LAKE_VICTORIA_OUTLINE, 0x1d3e8a, 0.55, 1.007);
-    addCoastline(ARABIA_OUTLINE, 0x475569, 0.42, 1.005);
-    addCoastline(EUROPE_SOUTH_OUTLINE, 0x64748b, 0.34, 1.005);
+    addCoastline(AFRICA_OUTLINE, 0xff4d3f, 0.88, 1.006);
+    addCoastline(MADAGASCAR_OUTLINE, 0xff4d3f, 0.75, 1.006);
+    addCoastline(LAKE_VICTORIA_OUTLINE, 0xff7b72, 0.8, 1.007);
+    addCoastline(ARABIA_OUTLINE, 0x8f221d, 0.5, 1.005);
+    addCoastline(EUROPE_SOUTH_OUTLINE, 0x6b1a16, 0.4, 1.005);
 
     // 5. Outer architectural silhouette ring (fixed in camera-facing plane)
     const silhouettePts: THREE.Vector3[] = [];
@@ -283,7 +283,7 @@ export default function EastAfricaNetwork3D({
     }
     const silhouetteRing = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(silhouettePts),
-      new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.45 })
+      new THREE.LineBasicMaterial({ color: 0x7a1c18, transparent: true, opacity: 0.45 })
     );
     scene.add(silhouetteRing);
 
@@ -302,7 +302,7 @@ export default function EastAfricaNetwork3D({
       // White crisp collar beneath pin so it pops over coastlines
       const collarGeo = new THREE.RingGeometry(hub.isHq ? 0.036 : 0.025, hub.isHq ? 0.05 : 0.036, 28);
       const collarMat = new THREE.MeshBasicMaterial({
-        color: 0xf9f8f5,
+        color: 0xffffff,
         side: THREE.DoubleSide,
       });
       const collar = new THREE.Mesh(collarGeo, collarMat);
@@ -313,7 +313,7 @@ export default function EastAfricaNetwork3D({
       // Cobalt pin sphere
       const pinGeo = new THREE.SphereGeometry(hub.isHq ? 0.036 : 0.024, 20, 20);
       const pinMat = new THREE.MeshBasicMaterial({
-        color: 0x1d3e8a,
+        color: 0xff3b30,
       });
       const pin = new THREE.Mesh(pinGeo, pinMat);
       pin.position.copy(pos);
@@ -339,7 +339,7 @@ export default function EastAfricaNetwork3D({
         32
       );
       const ringMat = new THREE.MeshBasicMaterial({
-        color: 0x1d3e8a,
+        color: 0xff3b30,
         transparent: true,
         opacity: hub.isHq ? 0.72 : 0.42,
         side: THREE.DoubleSide,
@@ -372,7 +372,7 @@ export default function EastAfricaNetwork3D({
       const arcPts = curve.getPoints(36);
       const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPts);
       const arcMat = new THREE.LineBasicMaterial({
-        color: isPrimary ? 0x1d3e8a : 0x4b6cb7,
+        color: isPrimary ? 0xff3b30 : 0xb91c1c,
         transparent: true,
         opacity: isPrimary ? 0.7 : 0.38,
       });
@@ -380,7 +380,7 @@ export default function EastAfricaNetwork3D({
 
       const packet = new THREE.Mesh(
         new THREE.SphereGeometry(isPrimary ? 0.015 : 0.011, 10, 10),
-        new THREE.MeshBasicMaterial({ color: 0x1d3e8a })
+        new THREE.MeshBasicMaterial({ color: 0xff6b63 })
       );
       globeGroup.add(packet);
       travelPackets.push({
@@ -584,7 +584,7 @@ export default function EastAfricaNetwork3D({
       {/* Interactive Light-Mode 3D Blueprint Globe Stage */}
       <div className="relative h-[280px] w-full select-none sm:h-[310px] lg:h-[292px] xl:h-[340px]">
         {webglFailed ? (
-          <div className="flex h-full items-center justify-center border border-[rgba(13,13,13,0.14)] bg-[#F9F8F5] px-6 text-center font-tabular text-xs text-[#4A4E57]">
+          <div className="flex h-full items-center justify-center border border-[rgba(13,13,13,0.14)] bg-[#0B0B0D] px-6 text-center font-tabular text-xs text-white/60">
             Our six offices across East Africa
           </div>
         ) : (
@@ -608,7 +608,7 @@ export default function EastAfricaNetwork3D({
                     y1={lbl.y}
                     x2={lbl.lx}
                     y2={lbl.ly}
-                    stroke="#1D3E8A"
+                    stroke="#E5322A"
                     strokeWidth={isSelected ? 1.4 : 0.9}
                     strokeOpacity={isSelected ? 0.95 : 0.65}
                   />
@@ -616,17 +616,17 @@ export default function EastAfricaNetwork3D({
                     cx={lbl.x}
                     cy={lbl.y}
                     r={lbl.isHq ? 3.5 : 2.5}
-                    fill="#1D3E8A"
+                    fill="#E5322A"
                   />
                   <text
                     x={lbl.align === "left" ? lbl.lx + 5 : lbl.lx - 5}
                     y={lbl.ly + 3}
                     textAnchor={lbl.align === "left" ? "start" : "end"}
-                    fill={isSelected ? "#1D3E8A" : "#0D0D0D"}
+                    fill={isSelected ? "#FF3B30" : "#FFFFFF"}
                     fontSize={canvasSize.w < 340 ? "10" : "11"}
                     fontWeight={lbl.isHq || isSelected ? "700" : "600"}
                     letterSpacing="0"
-                    stroke="#F9F8F5"
+                    stroke="#060607"
                     strokeWidth="3"
                     paintOrder="stroke"
                     className="font-sans"
@@ -644,14 +644,14 @@ export default function EastAfricaNetwork3D({
       <div className="border-t border-[rgba(13,13,13,0.14)] pt-2.5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-[13px] font-semibold text-[#0D0D0D] ">
+            <span className="text-[13px] font-semibold text-white ">
               {activeHub.name}
             </span>
-            <span className="text-[12px] text-[#4A4E57]">— {activeHub.role}</span>
+            <span className="text-[12px] text-white/60">— {activeHub.role}</span>
           </div>
         </div>
 
-        <p className="mt-1 text-[11.5px] leading-snug text-[#4A4E57]">
+        <p className="mt-1 text-[11.5px] leading-snug text-white/55">
           {activeHub.corridorMetric} · Lead: {activeHub.leadPartner}
         </p>
 
@@ -667,8 +667,8 @@ export default function EastAfricaNetwork3D({
                 className={
                   "cursor-pointer border px-2 py-1 text-[12px] font-medium transition-colors " +
                   (isSelected
-                    ? "border-[#1D3E8A] bg-[#1D3E8A] text-[#F9F8F5]"
-                    : "border-[rgba(13,13,13,0.16)] bg-transparent text-[#0D0D0D] hover:border-[#1D3E8A] hover:text-[#1D3E8A]")
+                    ? "border-[#E5322A] bg-[#E5322A] text-white"
+                    : "border-white/15 bg-white/[0.04] text-white/75 hover:border-[#E5322A] hover:text-white")
                 }
               >
                 {hub.name.replace(" HQ", "")}
